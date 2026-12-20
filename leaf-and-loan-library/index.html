@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaf &amp; Loan Library — mgriffin designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+
+    :root {
+      --color-violet-500: #6A53FE;
+      --color-violet-100: #CAC8F3;
+      --color-ink-900: #0B0A10;
+      --color-ink-800: #1A191F;
+
+      --color-bg-base: var(--color-ink-900);
+      --color-bg-surface: var(--color-ink-800);
+      --color-bg-primary: var(--color-violet-500);
+      --color-bg-primary-hover: rgba(106, 83, 254, 0.9);
+      --color-bg-primary-active: rgba(106, 83, 254, 0.8);
+      --color-bg-secondary: transparent;
+      --color-bg-hover: rgba(202, 200, 243, 0.06);
+
+      --color-text-primary: var(--color-violet-100);
+      --color-text-muted: var(--color-violet-100);
+      --color-text-on-primary: #ffffff;
+
+      --color-border-subtle: rgba(202, 200, 243, 0.18);
+      --color-border-strong: var(--color-violet-100);
+      --color-border-accent: var(--color-violet-500);
+      --color-border-focus: var(--color-violet-100);
+
+      --font-display: "Barlow Condensed", sans-serif;
+      --font-body: "Manrope", sans-serif;
+
+      /* Fluid type scale (rem) — scales with responsive root below */
+      --type-display-lg: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      --type-display-md: clamp(2rem, 1.625rem + 1.5vw, 2.5rem);
+      --type-heading: clamp(1.5rem, 1.3rem + 0.75vw, 1.75rem);
+      --type-subheading: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+      --type-body: 1rem;
+      --type-body-sm: 0.875rem;
+      --type-label: 0.875rem;
+      --type-caption: 0.75rem;
+
+      --leading-relaxed: 1.625;
+      --prose-max-width: 70ch;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+
+      --radius-none: 0;
+      --radius-md: 12px;
+
+      --button-padding-default: 0.75em 1.5em;
+      --transition-default: all 150ms cubic-bezier(0.2, 0, 0, 1);
+
+      --z-dropdown: 1000;
+      --z-sticky: 1100;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: clamp(1rem, 0.9375rem + 0.35vw, 1.25rem);
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-bg-base);
+      color: var(--color-text-primary);
+      font-family: var(--font-body);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: var(--leading-relaxed);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: var(--space-4);
+      z-index: 9999;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-bg-primary);
+      color: var(--color-text-on-primary);
+      font-family: var(--font-body);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+    }
+
+    .skip-link:focus { top: var(--space-4); }
+
+    .type-display-lg {
+      font-family: var(--font-display);
+      font-size: var(--type-display-lg);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .type-display-md {
+      font-family: var(--font-display);
+      font-size: var(--type-display-md);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .type-subheading {
+      font-family: var(--font-display);
+      font-size: var(--type-subheading);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .type-body {
+      font-family: var(--font-body);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: var(--leading-relaxed);
+      margin: 0;
+    }
+
+    .type-label {
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .type-caption {
+      font-family: var(--font-body);
+      font-size: var(--type-caption);
+      font-weight: 400;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .case-caps {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .text-muted { color: var(--color-text-muted); }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: var(--space-4);
+      padding-right: var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: var(--space-6);
+        padding-right: var(--space-6);
+      }
+    }
+
+    .section {
+      padding-top: var(--space-5);
+      padding-bottom: var(--space-5);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-top: var(--space-6);
+        padding-bottom: var(--space-6);
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-family: var(--font-body);
+      font-weight: 600;
+      line-height: 1.3;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition-default);
+      white-space: nowrap;
+    }
+
+    .btn--default {
+      font-size: var(--type-body);
+      padding: var(--button-padding-default);
+    }
+
+    .btn--secondary {
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      border-color: var(--color-border-strong);
+    }
+
+    .btn--secondary:hover { background: var(--color-bg-hover); }
+
+    .btn--primary {
+      background: var(--color-bg-primary);
+      color: var(--color-text-on-primary);
+      border-color: transparent;
+    }
+
+    .btn--primary:hover { background: var(--color-bg-primary-hover); }
+    .btn--primary:active { background: var(--color-bg-primary-active); }
+
+    .btn [data-lucide] {
+      width: 1.125em;
+      height: 1.125em;
+      flex-shrink: 0;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      background: var(--color-bg-base);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      gap: var(--space-4);
+    }
+
+    .nav__wordmark {
+      display: block;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 0;
+    }
+
+    .nav__wordmark img {
+      display: block;
+      height: 36px;
+      width: auto;
+    }
+
+    .nav__wordmark:focus-visible { outline-offset: 4px; }
+
+    .nav__toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: var(--color-text-primary);
+      cursor: pointer;
+    }
+
+    .nav__menu {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: var(--space-1);
+    }
+
+    .nav__menu.is-open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding: var(--space-3) var(--space-4);
+      z-index: var(--z-dropdown);
+    }
+
+    .nav__link {
+      display: flex;
+      align-items: center;
+      padding: var(--space-3) var(--space-4);
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      font-weight: 500;
+      line-height: 1.3;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition-default);
+      min-height: 44px;
+    }
+
+    .nav__link:hover {
+      color: var(--color-text-primary);
+      background: var(--color-bg-hover);
+    }
+
+    .nav__link--active {
+      color: var(--color-text-primary);
+      border-bottom-color: var(--color-border-accent);
+    }
+
+    @media (min-width: 768px) {
+      .nav__toggle { display: none; }
+
+      .nav__menu,
+      .nav__menu.is-open {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+    }
+
+    .nav__wrapper { position: relative; }
+
+    .project-hero {
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-5);
+    }
+
+    .project-hero__tagline {
+      margin-top: var(--space-3);
+      color: var(--color-text-muted);
+    }
+
+    .project-hero__summary {
+      margin-top: var(--space-5);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+    }
+
+    .project-meta__item {
+      min-width: 140px;
+    }
+
+    @media (min-width: 768px) {
+      .project-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        gap: var(--space-6) var(--space-8);
+        text-align: left;
+      }
+
+      .project-meta__item {
+        min-width: 0;
+      }
+    }
+
+    .project-meta__label {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .project-meta__value {
+      margin-top: var(--space-1);
+    }
+
+    .project-meta__item--tools {
+      flex: 1 1 100%;
+    }
+
+    @media (min-width: 768px) {
+      .project-meta__item--tools {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .project-tools {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-5);
+      max-width: 26rem;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-tools--assets {
+      grid-template-columns: repeat(2, minmax(0, 7.5rem));
+      max-width: 16rem;
+      margin-top: var(--space-4);
+    }
+
+    .project-tools__assets-label {
+      margin-top: var(--space-5);
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .project-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .project-tool__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .project-tool__icon img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .project-tool__icon--light {
+      background: var(--color-violet-100);
+      border-radius: var(--radius-md);
+    }
+
+    .project-tool__icon--light img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .project-tool__name {
+      max-width: 7.5rem;
+    }
+
+    .project-hero__actions {
+      margin-top: var(--space-5);
+    }
+
+    .project-hero__media {
+      margin-top: var(--space-6);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .project-hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+    }
+
+    .section__header { margin-bottom: var(--space-6); }
+
+    .section__body + .section__body { margin-top: var(--space-4); }
+
+    .section__list {
+      margin: var(--space-4) 0 0;
+      padding-left: 1.25em;
+    }
+
+    .section__list li + li { margin-top: var(--space-3); }
+
+    .section__list--numbered {
+      list-style: decimal;
+      padding-left: 1.5em;
+    }
+
+    .feature-list {
+      margin: var(--space-5) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li + li { margin-top: var(--space-4); }
+
+    .feature-list li .theme-card__figure {
+      margin-top: var(--space-4);
+    }
+
+    .feature-list li .theme-gallery__figure-title + .theme-card__figure {
+      margin-top: 0;
+    }
+
+    .feature-list li .theme-gallery__figure-title {
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .theme-card__body > .theme-gallery__figure-title {
+      margin-top: var(--space-4);
+    }
+
+    .theme-card__body > .theme-gallery__figure-title:first-child,
+    .theme-card__body > .type-subheading:first-child + .theme-gallery__figure-title {
+      margin-top: 0;
+    }
+
+    .prose-card .theme-card__body > .theme-gallery__figure-title {
+      margin-bottom: var(--space-4);
+    }
+
+    .prose-card .theme-card__body > .theme-gallery__figure-title + .theme-card__figure {
+      margin-top: 0;
+    }
+
+    /* Content flow — one gap between blocks (matches hero media → meta at space.6) */
+    .prose-card .theme-card__body > .theme-card__figure + :is(.feature-list, .section__list, p.type-body) {
+      margin-top: var(--space-6);
+    }
+
+    .prose-card .theme-card__body > :is(.feature-list, p.type-body) + .theme-gallery__figure-title {
+      margin-top: var(--space-6);
+    }
+
+    .demo-panel {
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-none);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    /* Full-width content column — hero media, lilac cards, and visuals share aligned edges */
+    .project-hero__media,
+    .demo-panel,
+    .demo-panel > .prose-card,
+    .demo-panel > .case-study-visual,
+    .demo-panel > .theme-gallery,
+    #process > .container > .case-study-visual,
+    #process > .container > .theme-gallery {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+    }
+
+    .prose-card {
+      width: 100%;
+    }
+
+    .case-study-visual {
+      width: 100%;
+    }
+
+    .case-study-visual .theme-card__figure--full-width {
+      --figure-card-inset: 0;
+      width: 100%;
+      margin-inline: 0;
+    }
+
+    .prose-card .theme-card__body {
+      display: flex;
+      flex-direction: column;
+      max-width: none;
+      width: 100%;
+    }
+
+    .prose-card .theme-card__body > p,
+    .prose-card .theme-card__body > ul,
+    .prose-card .theme-card__body > .section__list,
+    .prose-card .theme-card__body > h3,
+    .prose-card .theme-card__body > .feature-list,
+    .prose-card .theme-card__body .feature-list > li {
+      max-width: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .project-hero__summary,
+    .section__body {
+      max-width: none;
+      text-align: left;
+    }
+
+    .section__body a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .section__body a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .case-study-visual--night .theme-gallery__figure-title,
+    #process > .container .case-study-visual .theme-gallery__figure-title,
+    #process > .container > .theme-gallery .theme-gallery__figure-title {
+      color: var(--color-violet-100);
+    }
+
+    #final-concept .demo-panel .case-study-visual .theme-gallery__figure-title,
+    #solution .demo-panel .case-study-visual .theme-gallery__figure-title {
+      color: var(--color-violet-100);
+    }
+
+    .theme-card {
+      padding: var(--space-5);
+      border-radius: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .theme-card {
+        padding: 30px;
+      }
+    }
+
+    .theme-card--lavender {
+      background: #CAC8F3;
+      color: #1A191F;
+    }
+
+    .theme-card--night {
+      background: #0B0A10;
+      color: #D1D2E0;
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .theme-card.prose-card {
+        padding: var(--space-5);
+      }
+
+      .theme-card.prose-card.theme-card--lavender {
+        background: #CAC8F3;
+        color: #1A191F;
+      }
+
+      .theme-card.prose-card.theme-card--lavender .theme-card__body,
+      .theme-card.prose-card.theme-card--lavender .theme-card__body .section__list,
+      .theme-card.prose-card.theme-card--lavender .theme-card__body .feature-list li {
+        color: rgba(26, 25, 31, 0.85);
+      }
+
+      .theme-card.prose-card.theme-card--lavender .theme-card__body .type-subheading,
+      .theme-card.prose-card.theme-card--lavender .theme-card__body .feature-list strong {
+        color: #1A191F;
+      }
+
+      .theme-card.prose-card.theme-card--night {
+        background: #0B0A10;
+        border: 1px solid var(--color-border-subtle);
+      }
+    }
+
+    .theme-card__body {
+      font-family: var(--font-body);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: var(--leading-relaxed);
+      margin: 0;
+      max-width: none;
+      width: 100%;
+    }
+
+    .theme-card--lavender .theme-card__body {
+      color: rgba(26, 25, 31, 0.75);
+    }
+
+    .theme-card--night .theme-card__body {
+      color: rgba(209, 210, 224, 0.75);
+    }
+
+    .theme-card__body p + p { margin-top: var(--space-4); }
+
+    .theme-card__body .section__list + p { margin-top: var(--space-5); }
+
+    .theme-card__body .feature-list + p { margin-top: var(--space-5); }
+
+    .theme-card__body .section__list {
+      color: rgba(26, 25, 31, 0.75);
+    }
+
+    .theme-card--night .theme-card__body .section__list {
+      color: rgba(209, 210, 224, 0.75);
+    }
+
+    .theme-card__body .type-subheading {
+      color: #1A191F;
+      margin-top: var(--space-5);
+      margin-bottom: var(--space-3);
+    }
+
+    .theme-card__body > .type-subheading:first-child {
+      margin-top: 0;
+    }
+
+    .theme-card--night .theme-card__body .type-subheading {
+      color: #D1D2E0;
+    }
+
+    .theme-card__body .feature-list li {
+      color: inherit;
+    }
+
+    .theme-card__images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 639px) {
+      .theme-card__images { grid-template-columns: 1fr; }
+    }
+
+    .theme-card__figure {
+      aspect-ratio: 16 / 9;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .theme-card__figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+    }
+
+    .theme-card__figure--contain {
+      aspect-ratio: auto;
+      overflow: visible;
+      display: flex;
+      justify-content: center;
+    }
+
+    .theme-card__figure--contain img {
+      width: 68.4%;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .theme-card__figure--contain.theme-card__figure--larger img {
+      width: 78.66%;
+    }
+
+    .theme-card__figure--full-width {
+      --figure-card-inset: var(--space-3);
+      width: calc(100% + 2 * (var(--space-5) - var(--figure-card-inset)));
+      margin-inline: calc(-1 * (var(--space-5) - var(--figure-card-inset)));
+    }
+
+    @media (min-width: 768px) {
+      .theme-card__figure--full-width {
+        width: calc(100% + 2 * (30px - var(--figure-card-inset)));
+        margin-inline: calc(-1 * (30px - var(--figure-card-inset)));
+      }
+    }
+
+    .theme-card__figure--full-width img {
+      object-fit: cover;
+      object-position: left center;
+    }
+
+    .theme-card__placeholder {
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      margin: var(--space-4) 0 0;
+      width: 100%;
+    }
+
+    .theme-card--lavender .theme-card__placeholder {
+      background: rgba(26, 25, 31, 0.08);
+      border: 1px dashed rgba(26, 25, 31, 0.25);
+      color: rgba(26, 25, 31, 0.70);
+    }
+
+    .theme-card--night .theme-card__placeholder {
+      background: rgba(209, 210, 224, 0.06);
+      border: 1px dashed rgba(209, 210, 224, 0.25);
+      color: rgba(209, 210, 224, 0.55);
+    }
+
+    .theme-card__body .theme-gallery {
+      margin-top: var(--space-4);
+    }
+
+    .theme-gallery__slide.theme-card__placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .theme-gallery {
+      position: relative;
+    }
+
+    .theme-gallery--compact .theme-gallery__frame {
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .theme-gallery--compact .theme-gallery__viewport {
+      max-width: 84%;
+      margin-inline: auto;
+    }
+
+    .theme-gallery--compact-lg .theme-gallery__viewport {
+      max-width: 96.6%;
+    }
+
+    .theme-gallery--compact .theme-gallery__slide {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .theme-gallery--compact .theme-gallery__slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @media (min-width: 768px) {
+      .theme-gallery--compact .theme-gallery__slide {
+        background: var(--color-ink-900);
+      }
+
+      /* Trim subpixel slide peek and screenshot edge padding on desktop */
+      .theme-gallery--compact .theme-gallery__slide img {
+        width: calc(100% + 4px);
+        max-width: none;
+        margin-left: -2px;
+        object-position: center center;
+      }
+    }
+
+    .theme-gallery__frame {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .theme-gallery__viewport {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .theme-gallery__hint {
+      display: none;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0 0 var(--space-3);
+    }
+
+    .theme-card--lavender .theme-gallery__hint {
+      color: rgba(26, 25, 31, 0.6);
+    }
+
+    .theme-card--night .theme-gallery__hint,
+    .case-study-visual--night .theme-gallery__hint,
+    #process > .container > .theme-gallery .theme-gallery__hint {
+      color: rgba(209, 210, 224, 0.6);
+    }
+
+    #process > .container > .type-subheading {
+      margin-top: var(--space-7);
+      margin-bottom: var(--space-4);
+    }
+
+    #process > .container > .section__header + .type-subheading {
+      margin-top: 0;
+    }
+
+    /* Uncontained content flow — Process (matches hero media → meta at space.6) */
+    #process > .container > .section__body + .case-study-visual,
+    #process > .container > .section__body + .theme-gallery,
+    #process > .container > .section__list + .case-study-visual,
+    #process > .container > .section__list + .theme-gallery,
+    #process > .container > .type-subheading + .case-study-visual,
+    #process > .container > .type-subheading + .theme-gallery {
+      margin-top: var(--space-6);
+    }
+
+    #process > .container > .case-study-visual + .section__body,
+    #process > .container > .case-study-visual + .section__list,
+    #process > .container > .case-study-visual + .theme-gallery,
+    #process > .container > .theme-gallery + .section__body,
+    #process > .container > .theme-gallery + .section__list,
+    #process > .container > .theme-gallery + .case-study-visual {
+      margin-top: var(--space-6);
+    }
+
+    #process > .container > .case-study-visual + .type-subheading,
+    #process > .container > .theme-gallery + .type-subheading {
+      margin-top: var(--space-7);
+    }
+
+    .theme-gallery__hint [data-lucide] {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .theme-gallery__hint {
+        display: flex;
+      }
+    }
+
+    .theme-gallery__viewport {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+
+    .theme-gallery__viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .theme-gallery__viewport {
+        cursor: grab;
+      }
+
+      .theme-gallery__viewport.is-dragging {
+        cursor: grabbing;
+        scroll-behavior: auto;
+        user-select: none;
+      }
+
+      .theme-gallery__viewport::before,
+      .theme-gallery__viewport::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 40px;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity var(--transition-default);
+      }
+
+      .theme-gallery__viewport::before {
+        left: 0;
+        background: linear-gradient(to right, rgba(11, 10, 16, 0.45), transparent);
+      }
+
+      .theme-gallery__viewport::after {
+        right: 0;
+        background: linear-gradient(to left, rgba(11, 10, 16, 0.45), transparent);
+      }
+
+      .theme-card--lavender .theme-gallery__viewport::before {
+        background: linear-gradient(to right, rgba(202, 200, 243, 0.9), transparent);
+      }
+
+      .theme-card--lavender .theme-gallery__viewport::after {
+        background: linear-gradient(to left, rgba(202, 200, 243, 0.9), transparent);
+      }
+
+      .theme-gallery__viewport.can-scroll-prev::before,
+      .theme-gallery__viewport.can-scroll-next::after {
+        opacity: 1;
+      }
+    }
+
+    .theme-gallery__track {
+      display: flex;
+      flex-wrap: nowrap;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .theme-gallery__slide {
+      flex: 0 0 auto;
+      margin: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(209, 210, 224, 0.04);
+    }
+
+    .theme-gallery__figure-title {
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      font-weight: 700;
+      line-height: 1.5;
+      margin: var(--space-4) 0 var(--space-5);
+      text-align: left;
+    }
+
+    .theme-card--night .theme-gallery__figure-title {
+      color: var(--color-violet-100);
+    }
+
+    .theme-card--lavender .theme-gallery__figure-title {
+      color: rgba(26, 25, 31, 0.75);
+    }
+
+    .theme-gallery__figure-label {
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .theme-card--lavender .theme-gallery__slide {
+      background: rgba(26, 25, 31, 0.04);
+    }
+
+    .theme-gallery__slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+    }
+
+    .theme-gallery__btn {
+      display: inline-flex;
+      position: static;
+      grid-row: 1;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(202, 200, 243, 0.45);
+      background: var(--color-violet-500);
+      color: #ffffff;
+      cursor: pointer;
+      transition: var(--transition-default);
+    }
+
+    .theme-gallery__btn--prev { grid-column: 1; }
+    .theme-gallery__btn--next { grid-column: 3; }
+
+    .theme-card--lavender .theme-gallery__btn {
+      background: #1A191F;
+      color: #CAC8F3;
+      border-color: rgba(26, 25, 31, 0.35);
+    }
+
+    #process > .container > .theme-gallery .theme-gallery__btn,
+    .container > .theme-gallery .theme-gallery__btn,
+    .case-study-visual--night .theme-gallery__btn {
+      background: var(--color-violet-100);
+      color: var(--color-ink-900);
+      border-color: var(--color-violet-500);
+    }
+
+    .theme-gallery__btn:hover {
+      background: var(--color-bg-primary-hover);
+      color: #ffffff;
+    }
+
+    .theme-card--lavender .theme-gallery__btn:hover {
+      background: rgba(26, 25, 31, 0.95);
+      color: #CAC8F3;
+    }
+
+    #process > .container > .theme-gallery .theme-gallery__btn:hover,
+    .container > .theme-gallery .theme-gallery__btn:hover,
+    .case-study-visual--night .theme-gallery__btn:hover {
+      background: #ffffff;
+      color: var(--color-ink-900);
+      border-color: var(--color-violet-500);
+    }
+
+    .theme-gallery__btn:focus-visible {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: 2px;
+    }
+
+    .theme-gallery__btn [data-lucide] {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .theme-gallery__dots {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .theme-gallery__caption {
+      margin: var(--space-3) 0 0;
+    }
+
+    .theme-card--night .theme-gallery__caption {
+      color: rgba(209, 210, 224, 0.75);
+    }
+
+    .theme-card--lavender .theme-gallery__caption {
+      color: rgba(26, 25, 31, 0.75);
+    }
+
+    .theme-gallery__dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: var(--transition-default);
+      background: rgba(209, 210, 224, 0.35);
+    }
+
+    .theme-card--lavender .theme-gallery__dot {
+      background: rgba(26, 25, 31, 0.25);
+    }
+
+    .theme-gallery__dot.is-active {
+      background: var(--color-border-accent);
+      transform: scale(1.15);
+    }
+
+    .theme-card--lavender .theme-gallery__dot.is-active {
+      background: #1A191F;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-gallery__viewport {
+        scroll-behavior: auto;
+      }
+    }
+
+    .project-back {
+      padding-top: 0;
+      padding-bottom: var(--space-6);
+    }
+
+    .footer {
+      border-top: 1px solid var(--color-border-subtle);
+      padding: var(--space-6) 0;
+    }
+  
+
+    .theme-card__figure.theme-card__placeholder,
+    .case-study-visual .theme-card__placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-5);
+    }
+
+    .project-hero .container {
+      container-type: inline-size;
+    }
+
+    .project-hero__media--phones {
+      --phone-w: calc(100cqw * 349.236 / 1512);
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 1512 / 982;
+      height: auto;
+      padding: 0;
+      background: #C3D0C8;
+      border: none;
+      border-radius: 20px;
+      container-type: inline-size;
+    }
+
+    .project-hero__intro {
+      position: absolute;
+      left: 6.8783%;
+      top: 16.3951%;
+      width: 38.5582%;
+      z-index: 3;
+    }
+
+    .project-hero__eyebrow {
+      margin: 0;
+      color: #000000;
+      font-family: "Poppins", var(--font-body);
+      font-size: calc(100cqw * 28 / 1512);
+      line-height: 1.5;
+    }
+
+    .project-hero__eyebrow-strong,
+    .project-hero__eyebrow-sub {
+      display: block;
+    }
+
+    .project-hero__eyebrow-strong {
+      font-weight: 600;
+    }
+
+    .project-hero__eyebrow-sub {
+      font-weight: 400;
+    }
+
+    .project-hero__rule {
+      position: absolute;
+      left: 6.8783%;
+      top: 30.1426%;
+      width: 36.1111%;
+      height: 0;
+      margin: 0;
+      border: 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.72);
+    }
+
+    .project-hero__pills {
+      position: absolute;
+      left: 6.8783%;
+      top: 36.0489%;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(100cqw * 26 / 1512);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-hero__pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(100cqw * 48 / 1512);
+      padding: 0 calc(100cqw * 12 / 1512);
+      border-radius: calc(100cqw * 20 / 1512);
+      background: #DBFEFF;
+      color: #000000;
+      font-family: "Poppins", var(--font-body);
+      font-size: calc(100cqw * 20 / 1512);
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .project-hero__pill:nth-child(1) { width: calc(100cqw * 356 / 1512); }
+    .project-hero__pill:nth-child(2) { width: calc(100cqw * 374 / 1512); }
+    .project-hero__pill:nth-child(3) { width: calc(100cqw * 349 / 1512); }
+    .project-hero__pill:nth-child(4) { width: calc(100cqw * 365 / 1512); }
+
+    .project-hero__phones {
+      position: absolute;
+      inset: 0;
+    }
+
+    .project-hero__media--phones img {
+      position: absolute;
+      display: block;
+      height: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .project-hero__media--phones .project-hero__phone--full {
+      position: absolute;
+      width: var(--phone-w);
+      height: auto;
+      aspect-ratio: 708 / 1432;
+      left: 47.7513%;
+      top: 19.1446%;
+      overflow: visible;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.22));
+      z-index: 2;
+    }
+
+    .project-hero__phone-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 13.56% / 6.7%;
+    }
+
+    .project-hero__media--phones .project-hero__phone-frame img {
+      position: absolute;
+      width: calc(100% * 1492 / 708);
+      height: auto;
+      max-width: none;
+      left: calc(100% * -590 / 708);
+      top: calc(100% * -267 / 1432);
+    }
+
+    .project-hero__media--phones .project-hero__phone--top,
+    .project-hero__media--phones .project-hero__phone--bottom {
+      z-index: 1;
+    }
+
+    .project-hero__media--phones .project-hero__phone--top {
+      width: calc(var(--phone-w) * 1402 / 708);
+      left: calc(73.2804% - var(--phone-w) * 590 / 708);
+      top: 0;
+    }
+
+    .project-hero__media--phones .project-hero__phone--bottom {
+      width: calc(var(--phone-w) * 1398 / 708);
+      left: calc(73.4127% - var(--phone-w) * 590 / 708);
+      bottom: 0;
+    }
+
+    @media (max-width: 1023px) {
+      .project-hero__eyebrow {
+        font-size: max(13px, calc(100cqw * 28 / 1512));
+      }
+
+      .project-hero__pills {
+        gap: max(8px, calc(100cqw * 26 / 1512));
+      }
+
+      .project-hero__pill {
+        width: auto;
+        height: auto;
+        min-height: max(28px, calc(100cqw * 48 / 1512));
+        padding: 4px 12px;
+        border-radius: max(12px, calc(100cqw * 20 / 1512));
+        font-size: max(11px, calc(100cqw * 20 / 1512));
+      }
+
+      .project-hero__pill:nth-child(1),
+      .project-hero__pill:nth-child(2),
+      .project-hero__pill:nth-child(3),
+      .project-hero__pill:nth-child(4) {
+        width: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .project-hero__media--phones {
+        display: flex;
+        flex-direction: column;
+        aspect-ratio: auto;
+        height: auto;
+        padding: 24px 16px 0;
+        border-radius: 16px;
+      }
+
+      .project-hero__intro,
+      .project-hero__rule,
+      .project-hero__pills {
+        position: static;
+        width: auto;
+      }
+
+      .project-hero__eyebrow {
+        font-size: 1rem;
+      }
+
+      .project-hero__rule {
+        width: min(100%, 280px);
+        margin: 14px 0 16px;
+      }
+
+      .project-hero__pills {
+        gap: 8px;
+      }
+
+      .project-hero__pill {
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 0.8125rem;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .project-hero__phones {
+        position: relative;
+        inset: auto;
+        width: calc(100% + 32px);
+        margin: 18px -16px 0;
+        height: 420px;
+      }
+
+      .project-hero__media--phones .project-hero__phone--full {
+        width: 42%;
+        left: 6%;
+        top: 10%;
+      }
+
+      .project-hero__media--phones .project-hero__phone--top {
+        width: calc(42% * 1402 / 708);
+        left: calc(54% - 42% * 590 / 708);
+        top: 0;
+      }
+
+      .project-hero__media--phones .project-hero__phone--bottom {
+        width: calc(42% * 1398 / 708);
+        left: calc(54.2% - 42% * 590 / 708);
+        bottom: 0;
+      }
+    }
+
+    .case-study-visual .theme-card__placeholder,
+    #process .theme-card__placeholder,
+    #outcome .theme-card__placeholder {
+      aspect-ratio: 16 / 9;
+      margin: 0;
+      width: 100%;
+      background: rgba(202, 200, 243, 0.06);
+      border: 1px dashed rgba(202, 200, 243, 0.25);
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+    }
+
+    .theme-card--lavender .theme-card__figure.theme-card__placeholder {
+      aspect-ratio: 16 / 9;
+      margin: 0;
+      background: rgba(26, 25, 31, 0.08);
+      border: 1px dashed rgba(26, 25, 31, 0.25);
+      color: rgba(26, 25, 31, 0.70);
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+    }
+
+    .theme-card--lavender .theme-card__figure--contain.theme-card__placeholder {
+      aspect-ratio: auto;
+      min-height: 220px;
+      width: 68.4%;
+      margin-inline: auto;
+    }
+
+    #outcome > .container > .section__body + .case-study-visual,
+    #outcome > .container > .section__list + .case-study-visual,
+    #outcome > .container > .type-subheading + .case-study-visual {
+      margin-top: var(--space-6);
+    }
+
+    #outcome > .container > .case-study-visual + .section__body,
+    #outcome > .container > .case-study-visual + .section__list {
+      margin-top: var(--space-6);
+    }
+
+    #outcome > .container > .type-subheading {
+      margin-top: var(--space-7);
+      margin-bottom: var(--space-4);
+    }
+
+    #outcome > .container > .section__header + .type-subheading {
+      margin-top: 0;
+    }
+
+    #outcome > .container > .case-study-visual + .type-subheading {
+      margin-top: var(--space-7);
+    }
+
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="nav">
+    <div class="container nav__wrapper">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__wordmark" aria-label="mgriffin designs — home">
+          <img src="../assets/mgriffin-designs.png?v=final2" alt="mgriffin designs" width="144" height="48">
+        </a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu" id="nav-toggle">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+        <ul class="nav__menu" id="nav-menu" role="list">
+          <li><a href="../index.html" class="nav__link">Home</a></li>
+          <li><a href="../index.html#work" class="nav__link nav__link--active">Work</a></li>
+          <li><a href="../index.html#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="project-hero section">
+      <div class="container">
+        <h1 class="type-display-lg case-caps">Leaf &amp; Loan Library</h1>
+        <p class="project-hero__tagline type-subheading">Softening the edges of digital library lending.</p>
+        <p class="project-hero__summary type-body text-muted">Leaf &amp; Loan Library is a mobile e-books and audiobooks app that reduces waitlist friction, preserves reading context, and warns patrons before a digital loan expires.</p>
+        <figure class="project-hero__media project-hero__media--phones">
+          <div class="project-hero__intro">
+            <p class="project-hero__eyebrow">
+              <span class="project-hero__eyebrow-strong">UX CASE STUDY</span>
+              <span class="project-hero__eyebrow-sub">E-BOOKS &amp; AUDIOBOOKS APPLICATION</span>
+            </p>
+          </div>
+          <hr class="project-hero__rule">
+          <ul class="project-hero__pills">
+            <li class="project-hero__pill">Community-Driven Lending</li>
+            <li class="project-hero__pill">AI-assisted Spoiler-Free Recaps</li>
+            <li class="project-hero__pill">Patron-Centered Mobile UX</li>
+            <li class="project-hero__pill">Sunset-Mode &amp; Expiration UX</li>
+          </ul>
+          <div class="project-hero__phones">
+            <div class="project-hero__phone project-hero__phone--full">
+              <div class="project-hero__phone-frame">
+                <img src="hero-phone-1.png" alt="Leaf and Loan Library My Bookshelf screen on a full phone mockup">
+              </div>
+            </div>
+            <img class="project-hero__phone project-hero__phone--top" src="hero-phone-2.png" alt="Archived Collection and Available Now screens on a top-cropped phone mockup">
+            <img class="project-hero__phone project-hero__phone--bottom" src="hero-phone-3.png" alt="Spoiler-Free Recap screen on a bottom-cropped phone mockup">
+          </div>
+        </figure>
+        <dl class="project-meta">
+          <div class="project-meta__item">
+            <dt class="project-meta__label type-label">Role</dt>
+            <dd class="project-meta__value type-body text-muted">UX/UI Designer</dd>
+          </div>
+          <div class="project-meta__item">
+            <dt class="project-meta__label type-label">Timeline</dt>
+            <dd class="project-meta__value type-body text-muted">7 weeks · 40+ app screens</dd>
+          </div>
+          <div class="project-meta__item project-meta__item--tools">
+            <dt class="project-meta__label type-label">Tools</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools" aria-label="Tools used">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/figma.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Figma &amp; Figma Make</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/google-forms.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Google Forms</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/gemini.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Gemini Pro</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/stark.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Stark</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/otter.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Otter.ai</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon project-tool__icon--light">
+                    <img src="assets/icons/grok-build.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Grok Build</span>
+                </li>
+              </ul>
+              <p class="project-tools__assets-label type-label">UI Assets</p>
+              <ul class="project-tools project-tools--assets" aria-label="UI assets">
+                <li class="project-tool">
+                  <span class="project-tool__icon project-tool__icon--light">
+                    <img src="assets/icons/iconify.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Iconify</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/tailwind.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Tailwind CSS</span>
+                </li>
+              </ul>
+            </dd>
+          </div>
+          <div class="project-meta__item">
+            <dt class="project-meta__label type-label">Team</dt>
+            <dd class="project-meta__value type-body text-muted">Solo independent project</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="challenge">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Challenge</h2>
+        </header>
+        <div class="demo-panel">
+          <div class="theme-card theme-card--lavender prose-card">
+            <div class="theme-card__body">
+              <h3 class="type-subheading">Problem statement</h3>
+              <p class="type-body">While digital library lending helps patrons save both time and money, structural barriers such as months-long hold queues, strict hold limits, and hard expiration cutoff dates create user friction. As a direct result, users resort to purchasing books, borrowing books from family members, digital library card stacking, and forced mid-book drop-offs.</p>
+              <h3 class="type-subheading">Project goals</h3>
+              <ul class="section__list type-body">
+                <li><strong>Reduce borrowing and waitlist friction</strong> so patrons can stay inside the library system instead of buying the same titles.</li>
+                <li><strong>Preserve reading momentum and context</strong> when a loan ends mid-book and the wait to borrow again begins.</li>
+                <li><strong>Create proactive expiration awareness</strong> through sunset mode, so readers can finish, save quotes, and plan a return before access disappears.</li>
+              </ul>
+              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 1.</span> Problem space and sunset-mode expiration screens</p>
+              <figure class="theme-card__figure theme-card__figure--full-width theme-card__placeholder" role="img" aria-label="Placeholder for Your Books and sunset-mode phone mockups">
+                Drop in phone mockups for Your Books and sunset-mode expiration
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Process</h2>
+        </header>
+
+        <h3 class="type-subheading">Research and discovery</h3>
+        <p class="section__body type-body text-muted">Primary research targeted three questions: how library constraints affect decisions to purchase versus borrow e-books and audiobooks, which workarounds patrons use when immediate access is blocked, and which missing details keep them from planning ahead.</p>
+        <ul class="section__list type-body text-muted">
+          <li><strong>How do library constraints impact patrons’ reading and decisions regarding purchasing vs. borrowing e-books and audiobooks?</strong></li>
+          <li><strong>What workarounds do patrons use when faced with barriers to immediate access?</strong></li>
+          <li><strong>Are there specific pieces of information that are missing that prevent patrons from being able to plan accordingly?</strong></li>
+        </ul>
+
+        <h3 class="type-subheading">Exploratory research</h3>
+        <p class="section__body type-body text-muted">I interviewed people who had checked out e-books and audiobooks, or paid for access through services such as Kindle Unlimited, Audible, or Spotify, within the last year.</p>
+        <ul class="section__list type-body text-muted">
+          <li><strong>100% of participants</strong> — 4/4 reported bypassing library hold queues by purchasing titles out of pocket and actively adjusting browsing and hold behavior around waitlists.</li>
+          <li><strong>75% of participants</strong> — 3/4 reported expiration anxiety and post-return lockouts, including notification gaps and a shift to physical books or dual-format reading when digital access fell short.</li>
+          <li><strong>10 instances</strong> — The most prevalent themes were managing hold limits, suspending digital deliveries, and avoiding popular releases because of limited availability and long hold queues.</li>
+        </ul>
+        <div class="case-study-visual case-study-visual--night">
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 2.</span> Exploratory research snapshot</p>
+          <div class="theme-card__placeholder" role="img" aria-label="Placeholder for exploratory research diagram or participant summary visual">
+            Drop in research diagram or participant summary visual
+          </div>
+        </div>
+
+        <h3 class="type-subheading">Research findings and proposed solutions</h3>
+        <p class="section__body type-body text-muted">Interview findings mapped four recurring pain points to product responses:</p>
+        <ul class="section__list type-body text-muted">
+          <li><strong>Long waits for new and popular releases —</strong> Patrons skip those titles and spend credits to buy them instead. Proposed solution: Library Friends sponsored copies.</li>
+          <li><strong>Lost access mid-read —</strong> Readers forget the plot during the wait and abandon the book even after access returns. Proposed solution: spoiler-free AI recaps and FAQs.</li>
+          <li><strong>Loan loss, re-queued holds, and giving up —</strong> After losing a loan, some patrons rejoin the waitlist and eventually buy a physical copy. Proposed solution: sunset mode and audio speed metrics.</li>
+          <li><strong>Late-night deadline rushes —</strong> Readers race a return cutoff and can no longer view saved quotes even when the book still appears on their digital shelf. Proposed solution: local branch routing and persistent notes.</li>
+        </ul>
+
+        <h3 class="type-subheading">Codebook and qualitative evidence</h3>
+        <p class="section__body type-body text-muted">Transcripts were mapped to a codebook using Gemini Pro for synthesis, identifying 22 iterative codes and 68 coded excerpts. I verified that synthesis against the interview transcripts to keep the evidence accurate.</p>
+        <ul class="section__list type-body text-muted">
+          <li><strong>Participant 1 —</strong> “I don’t even really try to get a new book… a more recent popular book at the library because I know it would be a really long wait.”</li>
+          <li><strong>Participant 2 —</strong> “I bought Raymond Chandler’s The Big Sleep ultimately because I kept stalling out in the book, having it returned, and then waiting to get it back. So then I just bought the book.”</li>
+          <li><strong>Participant 3 —</strong> “I can’t really go back to it because I don’t really remember what happened, yet and I don’t know where I left off.”</li>
+          <li><strong>Participant 4 —</strong> “I was like, I really—like when the new Ann Patchett came out, I just really wanted to read it, so I went ahead and bought it.”</li>
+        </ul>
+
+        <h3 class="type-subheading">Key insights and How Might We statements</h3>
+        <ul class="section__list type-body text-muted">
+          <li><strong>Offline workarounds —</strong> Library users purchase physical copies, obtain memberships to multiple libraries to maximize hold queues, and use multiple formats to avoid lengthy wait times.</li>
+          <li><strong>Lost shelf visibility and late-night binge reading —</strong> Readers lament their inability to revisit important notes after digital loans lapse and rush to finish books when notified that loans are expiring soon.</li>
+          <li><strong>Post-return falloff —</strong> Library users struggle to remember important plot details after a checkout expires and tend to abandon the title rather than picking it back up when it becomes available again.</li>
+        </ul>
+        <p class="section__body type-body text-muted">Those insights became three How Might We statements:</p>
+        <ul class="section__list type-body text-muted">
+          <li><strong>How might we</strong> bridge the access gap for new, buzzed-about releases without forcing patrons to spend personal funds outside the library system?</li>
+          <li><strong>How might we</strong> eliminate the late-night panic caused by looming, inflexible expiration dates and ensure readers retain lifelong value, memorable passages, and personal notes even after a borrowed digital file returns to the collection?</li>
+          <li><strong>How might we</strong> help readers resume unfinished books after long waits without losing plot context?</li>
+        </ul>
+
+        <h3 class="type-subheading">Design process</h3>
+        <p class="section__body type-body text-muted">Over 7 weeks I moved through discover, define, ideate, design, test, and refine, producing 40+ app screens. Discover used semi-structured interviews to uncover hold-queue bottlenecks, expiration anxiety, and offline reading workarounds. Define used Gemini Pro to synthesize insights and draft How Might We statements around digital access, expiration, and re-entry. Ideate explored reading and note-taking apps for features such as sunset mode, sponsored copies, and spoiler-free recaps. Design moved from low-fidelity wireframes into high-fidelity Figma prototypes and an interactive React demo with standard and 24-hour sunset modes. Test ran moderated comparative usability sessions across four participants, measuring task completion times, SEQ ease ratings, and UEQ scores. Refine used that feedback to improve information architecture.</p>
+        <div class="case-study-visual case-study-visual--night">
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 3.</span> Process overview</p>
+          <div class="theme-card__placeholder" role="img" aria-label="Placeholder for process diagram">
+            Drop in process diagram
+          </div>
+        </div>
+
+        <h3 class="type-subheading">Design inspiration and ideation</h3>
+        <p class="section__body type-body text-muted">I explored reading interfaces on Dribbble and existing apps, pulling 13 design examples and carrying four core patterns into Leaf &amp; Loan:</p>
+        <ul class="section__list type-body text-muted">
+          <li><strong>Circular progress bar —</strong> Integrated into Leaf &amp; Loan as an intuitive way to track reading momentum.</li>
+          <li><strong>Persistent quote details —</strong> Note stacking made it easy to swipe through, view, and edit a reader’s favorite quotes.</li>
+          <li><strong>Realistic shelf display —</strong> Warm bookshelves and cover-facing images create a personalized reading space.</li>
+          <li><strong>Spoiler-free recaps —</strong> AI-generated synopsis notes make it easier to return to the story after losing digital access.</li>
+        </ul>
+        <div class="case-study-visual case-study-visual--night">
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 4.</span> Inspiration patterns</p>
+          <div class="theme-card__placeholder" role="img" aria-label="Placeholder for inspiration and ideation visuals">
+            Drop in inspiration screenshots or pattern board
+          </div>
+        </div>
+
+        <h3 class="type-subheading">Ideation and lo-fi wireframes</h3>
+        <p class="section__body type-body text-muted">Five user flows shaped the first wireframes:</p>
+        <ul class="section__list type-body text-muted">
+          <li><strong>Cozy scrollable shelf —</strong> A quaint bookshelf that can be styled with personalized accessories and seasonal decor.</li>
+          <li><strong>Deadline relief —</strong> Displays time remaining, reading progress, and alternative options like picking up a physical copy.</li>
+          <li><strong>Digital notes and quotes —</strong> Permanent access to notes, bookmarks, and highlighted content.</li>
+          <li><strong>Spoiler-free recap —</strong> Helps readers remember key takeaways and characters after borrowing breaks.</li>
+          <li><strong>Sponsored copies —</strong> Enables library users to borrow high-demand, community-sponsored digital copies.</li>
+        </ul>
+        <div class="case-study-visual case-study-visual--night">
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 5.</span> Lo-fi wireframes for the five user flows</p>
+          <div class="theme-card__placeholder" role="img" aria-label="Placeholder for lo-fi wireframe screens">
+            Drop in lo-fi wireframe screens
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solution">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Solution</h2>
+        </header>
+        <div class="demo-panel">
+          <div class="theme-card theme-card--lavender prose-card">
+            <div class="theme-card__body">
+              <h3 class="type-subheading">Key features</h3>
+              <ul class="feature-list type-body">
+                <li><strong>Community-driven lending —</strong> Library Friends sponsored copies help patrons borrow high-demand titles without leaving the library system.</li>
+                <li><strong>Sunset-mode expiration UX —</strong> A 24-hour sunset mode surfaces time remaining, reading progress, and next-step options before a loan disappears.</li>
+                <li><strong>AI-assisted spoiler-free recaps —</strong> Recaps and FAQs restore plot context after a borrowing break, without revealing unread twists.</li>
+                <li><strong>Patron-centered mobile UX —</strong> Persistent notes, swipeable quotes, customizable bookshelves, and local branch routing keep reading artifacts available after return.</li>
+              </ul>
+              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 6.</span> Hi-fi feature screens</p>
+              <figure class="theme-card__figure theme-card__figure--full-width theme-card__placeholder" role="img" aria-label="Placeholder for hi-fi phone mockups of key features">
+                Drop in hi-fi phone mockups for bookshelf, sunset mode, recaps, and notes
+              </figure>
+              <ul class="feature-list type-body">
+                <li><strong>Customizable bookshelves —</strong> Readers can swipe to personalize their bookshelf by season or interest, reinforcing the cozy library atmosphere.</li>
+                <li><strong>Saved quotes and persistent notes —</strong> Users can scroll saved quotes from a designated book and add or edit notes that remain available after the loan ends.</li>
+              </ul>
+              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 7.</span> Saved quotes and persistent notes</p>
+              <figure class="theme-card__figure theme-card__figure--full-width theme-card__placeholder" role="img" aria-label="Placeholder for saved quotes and notes phone mockups">
+                Drop in phone mockups for saved quotes and notes
+              </figure>
+
+              <h3 class="type-subheading">Design system</h3>
+              <p class="type-body">The visual language is built around the line “Softening the edges of digital library lending,” with four principles: friction-free digital lending, librarian-led UX, community-backed access, and atmospheric reading. The palette uses Deep Spruce Library (#004A4D) as the primary color, Soft Seafoam Blanket (#B7D5D0) as the secondary color, and Mustard Seed Mug (#AA9F6E) as the accent.</p>
+              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 8.</span> Mood board and color palette</p>
+              <figure class="theme-card__figure theme-card__figure--contain theme-card__placeholder" role="img" aria-label="Placeholder for design system mood board">
+                Drop in mood board
+              </figure>
+              <p class="type-body">Typography uses Sora across body and heading scales. The mobile layout sits on a 4-column grid with 16px margins and gutters, plus a spacing scale that keeps cards, shelves, and reading tools aligned. Components include quote cards, primary and sunset-mode buttons, library cards, labeled action cards, search, navigation, and a notes-saved success modal.</p>
+              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 9.</span> Components and contrast audit</p>
+              <figure class="theme-card__figure theme-card__figure--full-width theme-card__placeholder" role="img" aria-label="Placeholder for design system components and contrast audit visual">
+                Drop in component sheet or contrast audit visual
+              </figure>
+              <p class="type-body">A Stark accessibility audit tested WCAG 2.1 compliance across fonts, components, and surfaces. Pale seafoam text on dark spruce backgrounds passed AAA. After a failed back-arrow contrast check at 2.27:1, the low-contrast color scheme was updated to the same high-contrast treatment used for primary buttons and passed at 18.03:1. Touch targets meet a 44 × 44 minimum, and multi-modal buttons pair icons with informational text.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="outcome">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Outcome</h2>
+        </header>
+        <h3 class="type-subheading">Usability testing and outcomes</h3>
+        <p class="section__body type-body text-muted">I ran a within-group comparative study with 4 participants who tested both standard mode and sunset mode across two core tasks: reviewing an expiring library loan, and placing a branch hold. Sessions combined moderated observation with Time on Task, Error Counts, SEQ, and UEQ.</p>
+        <p class="section__body type-body text-muted">All 4 participants preferred clicking the book on the shelf (1 click) over opening the profile notifications menu (3 steps) when reviewing an expiring library loan. During the second core task, 3 of 4 participants clicked the explanatory text (“click here to place your hold”) before clicking the actual button, so I reworded the control to “Click the button to the left to place a physical hold.”</p>
+        <div class="case-study-visual case-study-visual--night">
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 10.</span> Expiration review and hold-placement screens</p>
+          <div class="theme-card__placeholder" role="img" aria-label="Placeholder for usability testing phone mockups">
+            Drop in testing mockups for expiration review and branch hold
+          </div>
+        </div>
+        <p class="section__body type-body text-muted">Average time on task dropped by approximately 58% on task 1 (6 seconds to 2.5 seconds) and 52% on task 2 (15 seconds to 7.25 seconds) in sunset mode, though the results were not statistically significant (p = 0.29, p = 0.27). A moderator oversight meant 3 of 4 participants tested standard mode first, which likely contributed to faster times on their second attempt.</p>
+        <ul class="section__list type-body text-muted">
+          <li><strong>SEQ —</strong> Average score 7/7. All 4 participants rated tasks as a 7 (very easy) across both sunset and standard modes.</li>
+          <li><strong>Task completion —</strong> 100%. All 4 participants completed both tasks, with only a couple of navigation slips during task 2.</li>
+          <li><strong>UEQ —</strong> Both modes scored in the excellent range on the overall scale. Standard mode scored slightly higher in attractiveness (3.00 vs. 2.83) and dependability (2.94 vs. 1.94). Sunset mode scored higher in perspicuity (3.00 vs. 2.25) and stimulation (2.63 vs. 2.38).</li>
+        </ul>
+        <p class="section__body type-body text-muted">Participants described both modes as straightforward and easy to understand. They praised sunset mode for realistic images, text legibility, and clear physical and digital hold options, and they appreciated standard mode’s aesthetic, bright colors, and perceived low complexity.</p>
+        <div class="case-study-visual case-study-visual--night">
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 11.</span> Customizable bookshelves and testing artifacts</p>
+          <div class="theme-card__placeholder" role="img" aria-label="Placeholder for customizable bookshelf mockups">
+            Drop in customizable bookshelf phone mockups
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project-back">
+      <div class="container">
+        <a href="../index.html#work" class="btn btn--default btn--secondary">Back to Featured Projects</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="type-caption text-muted">&copy; 2026 Molly Griffin. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      const icon = toggle.querySelector('[data-lucide]');
+      icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    menu.querySelectorAll('.nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+          menu.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open menu');
+          const icon = toggle.querySelector('[data-lucide]');
+          icon.setAttribute('data-lucide', 'menu');
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
