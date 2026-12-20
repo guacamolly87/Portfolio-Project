@@ -4,7 +4,7 @@ A precise implementation guide for generating interface screens consistently. **
 
 **Reference implementation:** `test-2.html` — canonical homepage/demo page demonstrating tokens, components, layout patterns, theme showcases, motion utilities, and WCAG patterns below. **`stockandstem/index.html`** — canonical project case-study page (theme galleries, feature lists, deployment CTA).
 
-**Global defaults** (unless a component explicitly overrides): dark surfaces only · `radius.none` on structural UI (buttons use `radius.md`) · flat elevation (no drop shadows except modals) · a single violet accent governed by the Accent Budget · content-based `em` padding inside controls · px `space.*` for layout gaps.
+**Global defaults** (unless a component explicitly overrides): dark surfaces only · `radius.none` on structural UI (buttons use `radius.md`, content imagery uses `radius.image`) · flat elevation (no drop shadows except modals) · a single violet accent governed by the Accent Budget · content-based `em` padding inside controls · px `space.*` for layout gaps.
 
 <style>
   /* Pop-in entrance utilities — fade + slide-up (motion.duration.slow + motion.easing.entrance) */
@@ -69,7 +69,7 @@ Do **not** use earlier logo iterations with smaller “designs” text or the li
 2. **Spend the violet accent by budget, not by feel.** `#6A53FE` has four allowed jobs only (see Accent Budget). Everything else is neutral.
 3. **Use exactly two button variants** — solid violet primary, outlined secondary. No third fill variant, no gradients, no pills.
 4. **Split typography into two locked roles.** Barlow Condensed for all headings; Manrope for all functional text. Never swap roles. Case follows heading case rules (caps only on H1/H2 ≤ 3 words).
-5. **Keep structural UI rectilinear; soften buttons only.** Cards, inputs, badges, and frames use `radius.none`. Buttons use `radius.md` (12px). Curves on imagery and avatars come from content, not chrome.
+5. **Keep structural UI rectilinear; soften buttons and content imagery.** Inputs, badges, and demo panels use `radius.none`. Buttons use `radius.md` (12px). Content images — project heroes, case-study figures, galleries, videos, homepage hero art, and card covers — use `radius.image` (20px; 16px below 560px). Avatars use `radius.full`.
 6. **Express depth with value, not shadows.** Separate layers via surface color or a hairline. No drop shadows (modal overlay excepted).
 7. **Pack media edge-to-edge; give text room.** Media grids use 0–4px gutters; reading content uses generous padding. On **homepage and demo pages**, body copy is capped at ≈ 65ch (`.measure`). On **project case-study pages**, body copy spans the full container width — padding comes from the container and theme-card interiors, not a character measure.
 8. **Constrain imagery to two treatments** — saturated violet/lilac or high-contrast black-and-white, both dark and dramatically lit.
@@ -168,8 +168,8 @@ Two alternate section treatments for hero blocks, feature panels, or case-study 
   <h3 style="color: #1A191F; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; margin: 0 0 12px 0; line-height: 1.3;">Research at the intersection of clarity</h3>
   <p style="color: rgba(26, 25, 31, 0.75); font-size: 16px; line-height: 1.5; margin: 0 0 32px 0; max-width: 65ch;">A light lavender panel for editorial intros and feature callouts. High contrast ink text on a soft lilac field keeps the mood bright without breaking the brand palette.</p>
   <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
-    <div style="flex: 1 1 200px; aspect-ratio: 16 / 9; background: rgba(26, 25, 31, 0.08); border: 1px dashed rgba(26, 25, 31, 0.25); display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(26, 25, 31, 0.70);">Image placeholder</div>
-    <div style="flex: 1 1 200px; aspect-ratio: 16 / 9; background: rgba(26, 25, 31, 0.08); border: 1px dashed rgba(26, 25, 31, 0.25); display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(26, 25, 31, 0.70);">Image placeholder</div>
+    <div style="flex: 1 1 200px; aspect-ratio: 16 / 9; background: rgba(26, 25, 31, 0.08); border: 1px dashed rgba(26, 25, 31, 0.25); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(26, 25, 31, 0.70);">Image placeholder</div>
+    <div style="flex: 1 1 200px; aspect-ratio: 16 / 9; background: rgba(26, 25, 31, 0.08); border: 1px dashed rgba(26, 25, 31, 0.25); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(26, 25, 31, 0.70);">Image placeholder</div>
   </div>
 </div>
 
@@ -203,8 +203,8 @@ Two alternate section treatments for hero blocks, feature panels, or case-study 
   <h3 style="color: #D1D2E0; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; margin: 0 0 12px 0; line-height: 1.3;">Strategy rooted in evidence</h3>
   <p style="color: rgba(209, 210, 224, 0.75); font-size: 16px; line-height: 1.5; margin: 0 0 32px 0; max-width: 65ch;">A deep night panel for immersive storytelling and project deep-dives. Cool neutral text on ink-black ground extends the default dark UI into full-bleed section moments.</p>
   <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
-    <div style="flex: 1 1 200px; aspect-ratio: 16 / 9; background: rgba(209, 210, 224, 0.06); border: 1px dashed rgba(209, 210, 224, 0.25); display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(209, 210, 224, 0.55);">Image placeholder</div>
-    <div style="flex: 1 1 200px; aspect-ratio: 16 / 9; background: rgba(209, 210, 224, 0.06); border: 1px dashed rgba(209, 210, 224, 0.25); display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(209, 210, 224, 0.55);">Image placeholder</div>
+    <div style="flex: 1 1 200px; aspect-ratio: 16 / 9; background: rgba(209, 210, 224, 0.06); border: 1px dashed rgba(209, 210, 224, 0.25); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(209, 210, 224, 0.55);">Image placeholder</div>
+    <div style="flex: 1 1 200px; aspect-ratio: 16 / 9; background: rgba(209, 210, 224, 0.06); border: 1px dashed rgba(209, 210, 224, 0.25); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(209, 210, 224, 0.55);">Image placeholder</div>
   </div>
 </div>
 
@@ -446,7 +446,7 @@ Relative to the button's `font-size`. Shared by primary and secondary variants.
 - **Container max-width:** 1200px, centered, `space.pad.page` horizontal padding.
 - **Content grid:** 12 columns, `space.gutter.grid` (24px). 1 col < `bp.sm` · 2 cols `bp.sm`–`bp.md` · 12 cols `bp.lg`+.
 - **Media mosaic:** irregular masonry, `gutter.tile` or `gutter.media`; may bleed to viewport edge.
-- **Card media aspect ratio:** `16 / 9` to match cover artwork; `object-fit: cover`; `object-position: left center` to preserve left-aligned titles in cover images.
+- **Card media aspect ratio:** `16 / 9` to match cover artwork; `object-fit: cover`; `object-position: left center` to preserve left-aligned titles in cover images. Cover media and the card shell that clips it use `radius.image`.
 
 ### Z-index scale
 | Token | Value | Usage |
@@ -467,8 +467,9 @@ Lucide line icons only. Sizes 12 / 16 / 20 / 24px, aligned to adjacent text. Str
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `radius.none` | 0px | Cards, inputs, badges, image frames, demo panels |
+| `radius.none` | 0px | Inputs, badges, demo panels, and structural frames that are not image media |
 | `radius.md` | 12px | **Buttons only** — soft rounded rectangle, not pill |
+| `radius.image` | 20px (16px below 560px) | Content imagery: project heroes, figures, galleries, videos, homepage hero art, and card covers |
 | `radius.sm` | 2px | Optional hairline softening |
 | `radius.full` | 9999px | Avatars only |
 
@@ -515,7 +516,7 @@ All components inherit global defaults unless noted. Every interactive component
 - **Style:** `elevation.2` on `bg.base`; `elevation.1` only when parent is already `bg.surface`.
 - **States (interactive):** hover `bg.hover` · focus `border.focus` · selected `border.accent` (2px).
 - **Spacing:** text padding `space.5`; grid gap `space.gutter.grid`.
-- **Rules:** media edge-to-edge, text padded; square corners; no shadow.
+- **Rules:** media edge-to-edge, text padded; `radius.image` on the card shell and cover media so image corners are not clipped square; no shadow.
 
 ### Theme Card
 Alternate editorial panels for hero blocks, feature callouts, and case-study intros. See **Color theme showcases** for tokens. Not interchangeable with project Cards.
@@ -526,9 +527,9 @@ Alternate editorial panels for hero blocks, feature callouts, and case-study int
 - **Padding:** `space.5` (24px) all sides below `bp.md`; `30px` all sides at `bp.md`+. Text must never touch the colored card edge.
 - **Grid anatomy (project pages):** body (`type.body` @ 75% opacity theme color) → optional `type.subheading` → figures, galleries, or lists. Stack vertically — no side-by-side text/image columns.
 - **Figure modifiers (project pages):**
-  - `.theme-card__figure` — default 16:9, `object-fit: cover`, `object-position: left center`
-  - `.theme-card__figure--full-width` — bleeds toward card edge, leaving `space.3` (12px) lavender/night frame visible; use for hero mockups and feature screenshots inside cards
-  - `.theme-card__figure--contain` — no fixed aspect ratio; image centered at 68.4% width; use for mood boards and tall assets
+  - `.theme-card__figure` — default 16:9, `object-fit: cover`, `object-position: left center`, `radius.image`, `overflow: hidden`
+  - `.theme-card__figure--full-width` — bleeds toward card edge, leaving `space.3` (12px) lavender/night frame visible; use for hero mockups and feature screenshots inside cards; keep `radius.image`
+  - `.theme-card__figure--contain` — no fixed aspect ratio; image centered at 68.4% width; use for mood boards and tall assets. The figure stays unclipped (`overflow: visible`); apply `radius.image` on the `<img>` itself
 - **Split anatomy (showcase only):** lavender = content left + tall image right · night = tall image left + content right; placeholder spans ≈ `300px` height. Reserved for `test-2.html` theme demos — not for generated case-study pages.
 - **Spacing (grid):** paragraph stack inside body `space.4` · image gap in `.theme-card__images` `16px` · images↔card bottom `16px` · `.theme-card__body` uses `margin: 0` — card padding alone controls inset on all sides; do not add extra `margin-bottom` on the body wrapper
 - **Image ↔ text spacing (project pages — required CSS):** theme-card body copy must never sit flush against figures or galleries. Copy these rules into every `{slug}/index.html`:
@@ -576,6 +577,7 @@ Horizontal image carousel inside theme cards (Process / Solution sections). Copy
 - **Figure labels:** `<p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure N.</span> Title</p>` before each gallery
 - **Compact variant:** `.theme-gallery--compact` — viewport `max-width: 84%`, centered inside the frame; slides `aspect-ratio: 16/9`, images `object-fit: contain`. Use for user flows, prompt screenshots, and dense process artifacts. On desktop (≥ `bp.md`), slide fill matches `ink.900` and images use a 2px horizontal inset crop (`width: calc(100% + 4px); margin-left: -2px`) to hide subpixel slide peek and screenshot edge padding; gallery JS must use one rounded `slideWidth` for layout and scroll snapping.
 - **Full-width variant:** default `.theme-gallery` — slides span viewport width; images `object-fit: contain`
+- **Slide radius:** `.theme-gallery__slide` and its image use `radius.image` with `overflow: hidden` so carousel media matches project heroes
 - **Navigation layout (required):** prev/next buttons sit **outside** the slide viewport so they never cover readable content (prompt text, diagrams). `.theme-gallery__frame` is a 3-column CSS grid (`auto minmax(0, 1fr) auto`) with `gap: space.3`; buttons are `position: static` in columns 1 and 3; viewport is column 2. Buttons are 40×40px, `radius.md`, Lucide chevrons at 1.25rem.
 - **Navigation colors (by surface):**
   - **Dark page background** (`.container > .theme-gallery`, `#process` galleries, `.case-study-visual--night`): fill `violet.100` (`#CAC8F3`), icon `ink.900`, border `violet.500`; hover → white fill, `ink.900` icon
@@ -746,7 +748,7 @@ Nested project pages (`{slug}/index.html`) extend the homepage design system wit
 | Section | H-level | Surface | Key components |
 |---------|---------|---------|----------------|
 | Nav | — | `bg.base` | Navigation; Work link active; wordmark links to `../index.html` |
-| Project hero | H1 | `bg.base` | `type.display.lg` + `case.caps`, tagline (`type.subheading`), summary (`type.body text-muted`), 16:9 `.project-hero__media`, meta row (`dl.project-meta`), optional `btn--default btn--primary` when `externalUrl` set |
+| Project hero | H1 | `bg.base` | `type.display.lg` + `case.caps`, tagline (`type.subheading`), summary (`type.body text-muted`), `.project-hero__media` with `radius.image`, meta row (`dl.project-meta`), optional `btn--default btn--primary` when `externalUrl` set |
 | Challenge | H2 | `theme.lavender` | `.prose-card` theme card: body paragraphs + optional `section__list` |
 | Process | H2 | `bg.base` | `h3.type-subheading` + `section__body` paragraphs and lists (uncontained); `.theme-gallery` / `.case-study-visual` siblings in `.container` — **no** `demo-panel`, **no** night theme card |
 | Solution | H2 | `theme.lavender` | **One** `.prose-card` containing all Solution copy, `.feature-list` bullets, and supporting figures — no alternating dark `.case-study-visual` siblings |
@@ -824,7 +826,7 @@ Smooth fade-in + slide-up for staged content reveals. Defined in the `<style>` b
 <div class="animate-pop-in animate-pop-in--card" style="background: rgba(26, 25, 31, 0.06); border: 1px solid rgba(26, 25, 31, 0.12); border-radius: 8px; padding: 24px; margin-bottom: 16px;">
   <p style="font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; margin: 0 0 16px 0; color: #1A191F;">Featured project</p>
 
-  <div class="animate-pop-in animate-pop-in--image" style="aspect-ratio: 16 / 9; background: rgba(26, 25, 31, 0.08); border: 1px dashed rgba(26, 25, 31, 0.25); display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(26, 25, 31, 0.70); margin-bottom: 16px;">Image placeholder</div>
+  <div class="animate-pop-in animate-pop-in--image" style="aspect-ratio: 16 / 9; background: rgba(26, 25, 31, 0.08); border: 1px dashed rgba(26, 25, 31, 0.25); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(26, 25, 31, 0.70); margin-bottom: 16px;">Image placeholder</div>
 
   <div class="animate-pop-in animate-pop-in--text">
     <h3 style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; margin: 0 0 8px 0; color: #1A191F;">Research at the intersection of clarity</h3>
@@ -946,6 +948,7 @@ Map tokens to CSS custom properties in implementation files:
   /* Radius & button padding */
   --radius-none: 0;
   --radius-md: 12px;
+  --radius-image: 20px;
   --button-padding-default: 0.75em 1.5em;
   --button-padding-compact: 0.5em 1.25em;
 }
@@ -991,12 +994,12 @@ Map tokens to CSS custom properties in implementation files:
 **Do**
 - Build on `bg.base`; raise with `bg.surface` and `border.subtle`.
 - Keep violet within the Accent Budget (≤1 primary button + ≤1 location indicator + focus + selection per view).
-- Use `radius.none` on cards, inputs, badges; `radius.md` on buttons; `radius.full` on avatars only; **`8px` only on theme cards**.
+- Use `radius.none` on inputs, badges, and demo panels; `radius.md` on buttons; `radius.image` on content imagery and the card shells that clip cover media; `radius.full` on avatars only; **`8px` only on theme cards**.
 - Apply `case.caps` only to H1/H2 with ≤3 words; `case.sentence` on all H3/H4 and long H1/H2.
 - Use `button.padding.default` for standard buttons; `button.compact` in dense UI only.
 - Use `text.onPrimary` (`#ffffff`) on all primary buttons and accent badges.
 - Render every Contact Item with icon + label + content.
-- Match card media to 16:9 with `object-position: left center`.
+- Match card media to 16:9 with `object-position: left center`, and apply `radius.image` to heroes, figures, galleries, videos, and covers.
 - Use the dark-background logo (`assets/mgriffin-designs.png`) in nav on `bg.base`.
 - Wrap theme showcases in `demo-panel` (`bg.surface` + `border.subtle`); use all four theme variants (grid + split) on demo pages where appropriate.
 - On project case-study pages, use single-column theme cards only; let body copy span full container width; keep `space.5` / `30px` padding inside theme cards; copy theme-gallery CSS/JS from `stockandstem/index.html` when carousels are needed.
@@ -1023,3 +1026,4 @@ Map tokens to CSS custom properties in implementation files:
 - Don't remove horizontal padding from theme cards — text must not touch the colored card edge.
 - Don't use `btn--primary` or `btn--secondary` without `btn--default` — size tokens live on the default modifier.
 - Don't apply `8px` border-radius outside theme cards and pop-in demo shells.
+- Don't leave content images with square corners; match `radius.image` (20px, 16px below 560px) on heroes, figures, galleries, videos, and card covers. Do not round the nav wordmark, tool icons, or avatars with this token.

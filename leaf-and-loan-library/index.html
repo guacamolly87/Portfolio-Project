@@ -60,6 +60,7 @@
 
       --radius-none: 0;
       --radius-md: 12px;
+      --radius-image: 20px;
 
       --button-padding-default: 0.75em 1.5em;
       --transition-default: all 150ms cubic-bezier(0.2, 0, 0, 1);
@@ -1202,7 +1203,7 @@
 
     .project-hero__media--image {
       aspect-ratio: 3024 / 1964;
-      border-radius: 20px;
+      border-radius: var(--radius-image);
       background: #C3D0C8;
     }
 
@@ -1212,8 +1213,8 @@
     }
 
     @media (max-width: 560px) {
-      .project-hero__media--image {
-        border-radius: 16px;
+      :root {
+        --radius-image: 16px;
       }
     }
 
@@ -1314,14 +1315,7 @@
 
     #challenge .challenge-card .theme-card__figure,
     #challenge .challenge-card .theme-card__figure img {
-      border-radius: 20px;
-    }
-
-    @media (max-width: 560px) {
-      #challenge .challenge-card .theme-card__figure,
-      #challenge .challenge-card .theme-card__figure img {
-        border-radius: 16px;
-      }
+      border-radius: var(--radius-image);
     }
 
     #process .case-study-visual .theme-card__figure--slide,
@@ -1333,8 +1327,33 @@
     #solution .theme-card__figure--slide,
     #solution .theme-card__figure--slide img,
     #outcome .case-study-visual .theme-card__figure--slide,
-    #outcome .case-study-visual .theme-card__figure--slide img {
-      border-radius: 20px;
+    #outcome .case-study-visual .theme-card__figure--slide img,
+    #outcome .case-study-visual .theme-gallery__slide,
+    #outcome .case-study-visual .theme-gallery__slide img {
+      border-radius: var(--radius-image);
+    }
+
+    #outcome .case-study-visual .theme-gallery__slide {
+      aspect-ratio: 3024 / 1964;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    #outcome .case-study-visual .theme-gallery__slide img {
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #outcome .case-study-visual .theme-gallery__caption {
+      color: rgba(209, 210, 224, 0.75);
+    }
+
+    #outcome .case-study-visual .theme-gallery__dot {
+      background: rgba(209, 210, 224, 0.35);
+    }
+
+    #outcome .case-study-visual .theme-gallery__dot.is-active {
+      background: var(--color-border-accent);
     }
 
     /* My Process graphic is 1999×1545, so keep the native ratio and show the full diagram */
@@ -1356,7 +1375,7 @@
 
     #solution .theme-card__figure--hi-fi,
     #solution .theme-card__figure--hi-fi img {
-      border-radius: 20px;
+      border-radius: var(--radius-image);
     }
 
     #solution .theme-card__figure--hi-fi img {
@@ -1367,21 +1386,19 @@
       transform-origin: top center;
     }
 
-    @media (max-width: 560px) {
-      #process .case-study-visual .theme-card__figure--slide,
-      #process .case-study-visual .theme-card__figure--slide img,
-      #process .case-study-visual .theme-card__figure--native,
-      #process .case-study-visual .theme-card__figure--native img,
-      #design-system .theme-card__figure--slide,
-      #design-system .theme-card__figure--slide img,
-      #solution .theme-card__figure--slide,
-      #solution .theme-card__figure--slide img,
-      #solution .theme-card__figure--hi-fi,
-      #solution .theme-card__figure--hi-fi img,
-      #outcome .case-study-visual .theme-card__figure--slide,
-      #outcome .case-study-visual .theme-card__figure--slide img {
-        border-radius: 16px;
-      }
+    /* Content imagery — radius.image (20px; 16px below 560px) */
+    .project-hero__media,
+    .theme-card__figure:not(.theme-card__figure--contain),
+    .theme-gallery__slide {
+      overflow: hidden;
+      border-radius: var(--radius-image);
+    }
+
+    .project-hero__media img,
+    .theme-card__figure img,
+    .theme-card__placeholder,
+    .theme-gallery__slide img {
+      border-radius: var(--radius-image);
     }
 
     /* Design system and Solution cards match the Challenge card surface and type colors */
@@ -1740,10 +1757,33 @@
         </ul>
         <p class="section__body type-body text-muted">Participants described both modes as straightforward and easy to understand. They praised sunset mode for realistic images, text legibility, and clear physical and digital hold options, and they appreciated standard mode’s aesthetic, bright colors, and perceived low complexity.</p>
         <div class="case-study-visual case-study-visual--night">
-          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 12.</span> Customizable bookshelves and testing artifacts</p>
-          <figure class="theme-card__figure theme-card__figure--slide">
-            <img src="MacBook%20Pro%2014_%20-%2021.png" alt="Hi-Fi Design and Testing slide. Key findings: both standard and sunset modes scored in the excellent range across 11 of 12 scale scores, with sunset mode dependability just below at 1.94. Standard mode scored slightly higher in attractiveness (3.00 vs. 2.83) and dependability (2.94 vs. 1.94). Sunset mode scored higher in perspicuity (3.00 vs. 2.25) and stimulation (2.63 vs. 2.38). Three phone mockups show seasonal My Bookshelf designs, with a Customizable Bookshelves note about swiping to personalize the shelf by season or interests.">
-          </figure>
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 12.</span> Customizable bookshelves, saved quotes, and persistent notes</p>
+          <div class="theme-gallery" data-gallery>
+            <p class="theme-gallery__hint type-caption">
+              <i data-lucide="move-horizontal" aria-hidden="true"></i>
+              Swipe or drag to browse
+            </p>
+            <div class="theme-gallery__frame">
+              <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Hi-fi design slides for customizable bookshelves, saved quotes, and notes" aria-roledescription="carousel">
+                <div class="theme-gallery__track">
+                  <figure class="theme-gallery__slide" data-caption="Testing findings and seasonal customizable bookshelves.">
+                    <img src="MacBook%20Pro%2014_%20-%2021.png" alt="Hi-Fi Design and Testing slide. Key findings: both standard and sunset modes scored in the excellent range across 11 of 12 scale scores, with sunset mode dependability just below at 1.94. Standard mode scored slightly higher in attractiveness (3.00 vs. 2.83) and dependability (2.94 vs. 1.94). Sunset mode scored higher in perspicuity (3.00 vs. 2.25) and stimulation (2.63 vs. 2.38). Three phone mockups show seasonal My Bookshelf designs, with a Customizable Bookshelves note about swiping to personalize the shelf by season or interests.">
+                  </figure>
+                  <figure class="theme-gallery__slide" data-caption="Saved quotes and persistent notes from a designated book.">
+                    <img src="MacBook%20Pro%2014_%20-%2022.png" alt="Hi-Fi Design slide. Saved Quotes and Persistent Notes. Users can scroll through saved notes and quotes from a designated book, and add or edit notes. Two examples show saved quotes from Heart the Lover, and a phone mockup shows Your Quotes from Heart the Lover with a highlighted passage and a Your Notes field.">
+                  </figure>
+                </div>
+              </div>
+              <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+              </button>
+              <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="theme-gallery__caption type-body" aria-live="polite"></p>
+            <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1763,6 +1803,175 @@
   </footer>
 
   <script>
+    document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+      const viewport = gallery.querySelector('.theme-gallery__viewport');
+      const track = gallery.querySelector('.theme-gallery__track');
+      const slides = Array.from(gallery.querySelectorAll('.theme-gallery__slide'));
+      const prevBtn = gallery.querySelector('.theme-gallery__btn--prev');
+      const nextBtn = gallery.querySelector('.theme-gallery__btn--next');
+      const dotsContainer = gallery.querySelector('.theme-gallery__dots');
+      const captionEl = gallery.querySelector('.theme-gallery__caption');
+      if (!viewport || slides.length === 0) return;
+
+      let activeIndex = 0;
+      let slideWidth = 0;
+      let dragStartX = 0;
+      let dragScrollLeft = 0;
+      let isDragging = false;
+      let touchStartX = 0;
+      let scrollSnapTimer;
+
+      if (dotsContainer) {
+        slides.forEach((_, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'theme-gallery__dot' + (index === 0 ? ' is-active' : '');
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `Image ${index + 1} of ${slides.length}`);
+          dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+          dot.addEventListener('click', () => goTo(index));
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.theme-gallery__dot')) : [];
+
+      function layoutSlides() {
+        slideWidth = Math.round(viewport.clientWidth);
+        if (slideWidth <= 0) return;
+        slides.forEach((slide) => {
+          slide.style.flex = `0 0 ${slideWidth}px`;
+          slide.style.width = `${slideWidth}px`;
+        });
+        if (track) {
+          track.style.width = `${slideWidth * slides.length}px`;
+        }
+      }
+
+      function refreshGallery() {
+        layoutSlides();
+        goTo(activeIndex);
+        updateState();
+      }
+
+      function slideOffset(index) {
+        return index * slideWidth;
+      }
+
+      function snapToActiveSlide() {
+        if (isDragging || slideWidth <= 0) return;
+        const target = slideOffset(activeIndex);
+        if (Math.abs(viewport.scrollLeft - target) > 1) {
+          viewport.scrollLeft = target;
+        }
+      }
+
+      function goTo(index) {
+        activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+        const target = slideOffset(activeIndex);
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) {
+          viewport.scrollLeft = target;
+          updateState();
+          return;
+        }
+        viewport.scrollTo({ left: target, behavior: 'smooth' });
+      }
+
+      function updateState() {
+        if (slideWidth <= 0) return;
+        activeIndex = Math.round(viewport.scrollLeft / slideWidth);
+        activeIndex = Math.max(0, Math.min(activeIndex, slides.length - 1));
+
+        dots.forEach((dot, index) => {
+          const isActive = index === activeIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-selected', String(isActive));
+        });
+
+        viewport.classList.toggle('can-scroll-prev', activeIndex > 0);
+        viewport.classList.toggle('can-scroll-next', activeIndex < slides.length - 1);
+
+        if (captionEl) {
+          const caption = slides[activeIndex]?.dataset.caption || '';
+          captionEl.textContent = caption;
+          captionEl.hidden = !caption;
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+
+      viewport.addEventListener('scroll', () => {
+        updateState();
+        clearTimeout(scrollSnapTimer);
+        scrollSnapTimer = setTimeout(snapToActiveSlide, 80);
+      }, { passive: true });
+      window.addEventListener('resize', refreshGallery);
+
+      viewport.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          goTo(activeIndex - 1);
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          goTo(activeIndex + 1);
+        }
+      });
+
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse') {
+          isDragging = true;
+          dragStartX = event.clientX;
+          dragScrollLeft = viewport.scrollLeft;
+          viewport.classList.add('is-dragging');
+          viewport.setPointerCapture(event.pointerId);
+        }
+      });
+
+      viewport.addEventListener('pointermove', (event) => {
+        if (!isDragging) return;
+        const delta = event.clientX - dragStartX;
+        viewport.scrollLeft = dragScrollLeft - delta;
+      });
+
+      function endDrag(event) {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
+        if (event.pointerId !== undefined && viewport.hasPointerCapture(event.pointerId)) {
+          viewport.releasePointerCapture(event.pointerId);
+        }
+        const targetIndex = slideWidth > 0 ? Math.round(viewport.scrollLeft / slideWidth) : activeIndex;
+        goTo(targetIndex);
+      }
+
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      viewport.addEventListener('touchstart', (event) => {
+        touchStartX = event.touches[0].clientX;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', (event) => {
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) > 40) {
+          goTo(activeIndex + (delta < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      gallery.querySelectorAll('img').forEach((img) => {
+        if (!img.complete) {
+          img.addEventListener('load', refreshGallery, { once: true });
+        }
+      });
+
+      refreshGallery();
+      requestAnimationFrame(refreshGallery);
+      window.addEventListener('load', refreshGallery);
+    });
+
     if (typeof lucide !== 'undefined') {
       lucide.createIcons();
     }

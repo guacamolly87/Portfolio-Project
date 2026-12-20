@@ -53,6 +53,7 @@
       --radius-none: 0;
       --radius-sm: 2px;
       --radius-md: 12px;
+      --radius-image: 20px;
       --radius-full: 9999px;
 
       --button-padding-default: 0.75em 1.5em;
@@ -458,7 +459,7 @@
     .card {
       background: var(--color-bg-surface);
       border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-none);
+      border-radius: var(--radius-image);
       overflow: hidden;
       transition: var(--transition-default);
       text-decoration: none;
@@ -475,6 +476,7 @@
       aspect-ratio: 16 / 9;
       overflow: hidden;
       margin: 0;
+      border-radius: var(--radius-image);
     }
 
     .card__media img,
@@ -483,6 +485,7 @@
       height: 100%;
       object-fit: cover;
       object-position: left center;
+      border-radius: var(--radius-image);
     }
 
     .card__placeholder {
@@ -748,6 +751,7 @@
       justify-content: center;
       font-family: var(--font-body);
       font-size: 14px;
+      border-radius: var(--radius-image);
     }
 
     .theme-card--lavender .theme-card__placeholder {
@@ -909,6 +913,12 @@
       line-height: 1.5;
       margin: 0;
       color: rgba(26, 25, 31, 0.75);
+    }
+
+    @media (max-width: 560px) {
+      :root {
+        --radius-image: 16px;
+      }
     }
   </style>
 </head>

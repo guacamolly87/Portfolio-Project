@@ -59,6 +59,7 @@
 
       --radius-none: 0;
       --radius-md: 12px;
+      --radius-image: 20px;
 
       --button-padding-default: 0.75em 1.5em;
       --transition-default: all 150ms cubic-bezier(0.2, 0, 0, 1);
@@ -1106,6 +1107,35 @@
     .footer {
       border-top: 1px solid var(--color-border-subtle);
       padding: var(--space-6) 0;
+    }
+
+    /* Content imagery — radius.image (20px; 16px below 560px) */
+    .project-hero__media,
+    .theme-card__figure:not(.theme-card__figure--contain),
+    .theme-gallery__slide {
+      overflow: hidden;
+      border-radius: var(--radius-image);
+    }
+
+    .theme-card__figure--contain {
+      overflow: visible;
+      border-radius: var(--radius-none);
+    }
+
+    .project-hero__media img,
+    .theme-card__figure img,
+    .theme-card__placeholder,
+    .theme-gallery__slide img,
+    .case-study-visual img,
+    .case-study-visual video,
+    .theme-card__figure video {
+      border-radius: var(--radius-image);
+    }
+
+    @media (max-width: 560px) {
+      :root {
+        --radius-image: 16px;
+      }
     }
   </style>
 </head>
