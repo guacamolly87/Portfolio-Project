@@ -940,6 +940,10 @@
       margin-top: var(--space-7);
     }
 
+    #process .case-study-visual > .section__body {
+      margin-top: var(--space-4);
+    }
+
     .theme-gallery__hint [data-lucide] {
       width: 1em;
       height: 1em;
@@ -1613,9 +1617,9 @@
         <h3 class="type-subheading">Research and discovery</h3>
         <p class="section__body type-body text-muted">Primary research targeted three questions:</p>
         <ul class="section__list type-body text-muted">
-          <li><strong>How do library constraints impact patrons’ reading and decisions regarding purchasing vs. borrowing e-books and audiobooks?</strong></li>
-          <li><strong>What workarounds do patrons use when faced with barriers to immediate access?</strong></li>
-          <li><strong>Are there specific pieces of information that are missing that prevent patrons from being able to plan accordingly?</strong></li>
+          <li>How do library constraints impact patrons’ reading and decisions regarding purchasing vs. borrowing e-books and audiobooks?</li>
+          <li>What workarounds do patrons use when faced with barriers to immediate access?</li>
+          <li>Are there specific pieces of information that are missing that prevent patrons from being able to plan accordingly?</li>
         </ul>
 
         <h3 class="type-subheading">Exploratory research</h3>
@@ -1630,18 +1634,13 @@
         <div class="case-study-visual case-study-visual--night">
           <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 3.</span> User pain points mapped to proposed solutions</p>
           <figure class="theme-card__figure theme-card__figure--slide">
-            <img src="MacBook%20Pro%2014_%20-%205.png" alt="Research findings and proposed solutions slide. Avoiding new and popular releases due to long wait times maps to Library Friends sponsored copies. Losing access mid-read and forgetting the plot maps to spoiler-free AI recaps and FAQs. Losing a loan, rejoining the waitlist, and giving up maps to sunset mode and audio speed metrics. Rushing late at night to beat a return deadline and losing saved quotes maps to local branch routing and persistent notes.">
+            <img src="MacBook%20Pro%2014_%20-%205-no-caption.png" alt="Research findings and proposed solutions slide. Avoiding new and popular releases due to long wait times maps to Library Friends sponsored copies. Losing access mid-read and forgetting the plot maps to spoiler-free AI recaps and FAQs. Losing a loan, rejoining the waitlist, and giving up maps to sunset mode and audio speed metrics. Rushing late at night to beat a return deadline and losing saved quotes maps to local branch routing and persistent notes.">
           </figure>
+          <p class="section__body type-body text-muted">Click <a href="https://drive.google.com/drive/folders/1Cs_8kFMbyvX1LeONV2FQKVnLTeGhmC5w?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View exploratory research questions, interview transcripts, the research codebook, and key findings">here</a> to view exploratory research questions, interview transcripts, the research codebook, and key findings.*</p>
         </div>
 
         <h3 class="type-subheading">Codebook and qualitative evidence</h3>
         <p class="section__body type-body text-muted">Transcripts were mapped to a codebook using Gemini Pro for synthesis, identifying 22 iterative codes and 68 coded excerpts. I verified that synthesis against the interview transcripts to keep the evidence accurate.</p>
-        <ul class="section__list type-body text-muted">
-          <li><strong>Participant 1 —</strong> “I don’t even really try to get a new book… a more recent popular book at the library because I know it would be a really long wait.”</li>
-          <li><strong>Participant 2 —</strong> “I bought Raymond Chandler’s The Big Sleep ultimately because I kept stalling out in the book, having it returned, and then waiting to get it back. So then I just bought the book.”</li>
-          <li><strong>Participant 3 —</strong> “I can’t really go back to it because I don’t really remember what happened, yet and I don’t know where I left off.”</li>
-          <li><strong>Participant 4 —</strong> “I was like, I really—like when the new Ann Patchett came out, I just really wanted to read it, so I went ahead and bought it.”</li>
-        </ul>
 
         <h3 class="type-subheading">Key insights and How Might We statements</h3>
         <div class="case-study-visual case-study-visual--night">
@@ -1741,7 +1740,7 @@
           <figure class="theme-card__figure theme-card__figure--slide">
             <img src="MacBook%20Pro%2014_%20-%2017-no-caption.png" alt="Hi-Fi Design and Testing slide. Testing details: within-group comparative study with 4 participants testing standard mode and sunset mode across two core tasks; mixed-methods evaluation combining moderated sessions with Time on Task, Error Counts, SEQ, and UEQ. Core tasks: reviewing an expiring library loan, and placing a branch hold. Key finding: all 4 participants preferred clicking the book on the shelf (1 click) over opening the profile notifications menu (3 steps). Phone mockup shows Archived Collection with a bookshelf of saved titles, a search field, and Memorable Quotes.">
           </figure>
-          <p class="section__body type-body text-muted"><a href="https://drive.google.com/drive/folders/1OFPo5h4DB9ApgDoxOsU_MFCBwte4jYlu?usp=drive_link" target="_blank" rel="noopener noreferrer">Click here to view screen recordings of each testing session.*</a></p>
+          <p class="section__body type-body text-muted">Click <a href="https://drive.google.com/drive/folders/1OFPo5h4DB9ApgDoxOsU_MFCBwte4jYlu?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View screen recordings of each testing session">here</a> to view screen recordings of each testing session.*</p>
         </div>
         <div class="case-study-visual case-study-visual--night">
           <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 11.</span> Usability testing error analysis, copy iteration, and time-on-task results</p>
@@ -1785,6 +1784,30 @@
             <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="deployment">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Deployment</h2>
+        </header>
+        <p class="section__body type-body text-muted">By translating user research into an interactive React prototype, Leaf &amp; Loan demonstrates how targeted UX interventions can ease the stress of digital library lending. Rather than building out a full production catalog, this phase deliberately scopes development to the core user flows validated during testing including reviewing expiring loans in Standard and Sunset Mode, navigating customizable bookshelves, placing branch holds, and revisiting saved quotes.</p>
+        <p class="project-hero__actions">
+          <a href="https://leaf-and-loan-library.netlify.app/" class="btn btn--default btn--primary" target="_blank" rel="noopener noreferrer">
+            Open published app
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="reflection">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Reflection</h2>
+        </header>
+        <p class="section__body type-body text-muted">One of the most rewarding parts of this project was bridging my background as a librarian with hands-on usability testing to solve everyday friction points patrons genuinely care about. Seeing participants rate both Standard and Sunset Mode a 7/7 on ease of use—while catching a subtle microcopy issue that led 3 of 4 testers to click explanatory text before the hold button—reinforced how much small wording choices matter.</p>
+        <p class="section__body type-body text-muted">Moving forward, I would counterbalance test order in a follow-up round to isolate Sunset Mode’s speed gains without a learning effect, and continue refining the Friends-sponsored copy claim flow and spoiler-free recap experience to make returning to long-wait titles even smoother.</p>
       </div>
     </section>
 

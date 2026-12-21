@@ -396,6 +396,60 @@
       margin-top: var(--space-1);
     }
 
+    .project-meta__item--tools {
+      flex: 1 1 100%;
+    }
+
+    @media (min-width: 768px) {
+      .project-meta__item--tools {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .project-tools {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-5);
+      max-width: 34rem;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (max-width: 479px) {
+      .project-tools {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 26rem;
+      }
+    }
+
+    .project-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .project-tool__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .project-tool__icon img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .project-tool__name {
+      max-width: 7.5rem;
+    }
+
     .project-hero__actions {
       margin-top: var(--space-5);
     }
@@ -1180,9 +1234,60 @@
             <dt class="project-meta__label type-label">Timeline</dt>
             <dd class="project-meta__value type-body text-muted">8 weeks · 2026</dd>
           </div>
-          <div class="project-meta__item">
+          <div class="project-meta__item project-meta__item--tools">
             <dt class="project-meta__label type-label">Tools</dt>
-            <dd class="project-meta__value type-body text-muted">Figma, HTML/CSS, React, Supabase, Vite, Tailwind CSS, Cursor, Git/GitHub</dd>
+            <dd class="project-meta__value">
+              <ul class="project-tools" aria-label="Tools used">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/figma.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Figma</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/html-css.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">HTML/CSS</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/react.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">React</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/supabase.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Supabase</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/vite.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Vite</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/tailwind.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Tailwind CSS</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/cursor.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Cursor</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/github.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Git/GitHub</span>
+                </li>
+              </ul>
+            </dd>
           </div>
           <div class="project-meta__item">
             <dt class="project-meta__label type-label">Team</dt>
@@ -1439,7 +1544,7 @@
         <header class="section__header">
           <h2 class="type-display-md case-caps">Deployment</h2>
         </header>
-        <p class="section__body type-body text-muted">By applying Human-Computer Interaction (HCI) principles to reactive state management, Stock &amp; Stem successfully translates complex kitchen logistical challengess into a zero-friction front-end interface. Consolidating the daily planning workflows into a single calendar view significantly reduced task fragmentation.</p>
+        <p class="section__body type-body text-muted">By applying Human-Computer Interaction (HCI) principles to reactive state management, Stock &amp; Stem successfully translates complex kitchen logistical challenges into a zero-friction front-end interface. Consolidating the daily planning workflows into a single calendar view significantly reduced task fragmentation.</p>
         <p class="section__body type-body text-muted">The live, responsive application achieves a glanceable hierarchy, allowing meal planners to successfully manage their schedule, track meal prep progress, and audit inventory with intermittent attention.</p>
         <p class="project-hero__actions">
           <a href="https://stockandstem.netlify.app/" class="btn btn--default btn--primary" target="_blank" rel="noopener noreferrer">
