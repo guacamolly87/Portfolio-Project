@@ -492,6 +492,8 @@
       padding-left: 1.25em;
     }
 
+    .section__list + .section__body { margin-top: var(--space-4); }
+
     .section__list li + li { margin-top: var(--space-3); }
 
     .section__list--numbered {
@@ -1690,10 +1692,10 @@
               <figure class="theme-card__figure theme-card__figure--full-width theme-card__figure--slide">
                 <img src="MacBook%20Pro%2014_%20-%2011.png" alt="Design System slide. Mood board with bookshelves, book-spine titles, a typewriter, armchair, mug, and textiles. Colors: Deep Spruce Library #004A4D primary, Soft Seafoam Blanket #B7D5D0 secondary, and Mustard Seed Mug #AA9F6E accent, with primary, secondary, and accent tint scales. Principles: Softening the edges of digital library lending, friction-free digital lending, librarian-led UX, community-backed access, and atmospheric reading.">
               </figure>
-              <p class="type-body">Typography uses Sora across body and heading scales. The mobile layout sits on a 4-column grid with 16px margins and gutters, plus a spacing scale that keeps cards, shelves, and reading tools aligned. Components include quote cards, primary and sunset-mode buttons, library cards, labeled action cards, search, navigation, and a notes-saved success modal.</p>
+              <p class="type-body">The type system pairs Sora across headings and body text for a clean, readable hierarchy. The mobile layout sits on a 4-column grid with 16px margins and gutters, plus a spacing scale that keeps cards, shelves, and reading tools aligned. Components include quote cards, primary and sunset-mode buttons, library cards, labeled action cards, search, navigation, and a notes-saved success modal.</p>
               <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 8.</span> Components and contrast audit</p>
               <figure class="theme-card__figure theme-card__figure--full-width theme-card__figure--slide">
-                <img src="MacBook%20Pro%2014_%20-%2016.png" alt="Design System slide. Components panel shows user profiles, default and hover back arrows, a search bar, Home/Archives/Loans navigation, and a notes-saved success modal with Go Back to Archived Collection and Return Home actions. Contrast audit with Stark Accessibility: pale seafoam text (#DBFEFF) on dark spruce (#003B3E and #003335) passes at 11.55:1 to 12.84:1, dark spruce text on a sunset gradient passes at 11.43:1, all combinations pass WCAG AAA. The back button was updated from 2.27:1 fail to 18.03:1 pass. Touch targets hit 44 × 44 minimum with icons alongside informational text.">
+                <img src="MacBook%20Pro%2014_%20-%2016%20new.png" alt="Design System slide. Components panel shows user profiles, default and hover back arrows, a search bar, Home/Archives/Loans navigation, and a notes-saved success modal with Go Back to Archived Collection and Return Home actions. Contrast audit with Stark Accessibility: pale seafoam text (#DBFEFF) on dark spruce (#003B3E and #003335) passes at 11.55:1 to 12.84:1, dark spruce text on a sunset gradient passes at 11.43:1, all combinations pass WCAG AAA. The back button was updated from 2.27:1 fail to 18.03:1 pass. Touch targets hit 44 × 44 minimum with icons alongside informational text.">
               </figure>
               <p class="type-body">A Stark accessibility audit tested WCAG 2.1 compliance across fonts, components, and surfaces. Pale seafoam text on dark spruce backgrounds passed AAA. After a failed back-arrow contrast check at 2.27:1, the low-contrast color scheme was updated to the same high-contrast treatment used for primary buttons and passed at 18.03:1. Touch targets meet a 44 × 44 minimum, and multi-modal buttons pair icons with informational text.</p>
             </div>
@@ -1711,9 +1713,9 @@
           <div class="theme-card theme-card--lavender prose-card">
             <div class="theme-card__body">
               <h3 class="type-subheading">Key features</h3>
-              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 9.</span> Sunset Mode expiration alerts, customizable bookshelves, and sponsored-copy claims</p>
-              <figure class="theme-card__figure theme-card__figure--full-width theme-card__figure--hi-fi">
-                <img src="Hi-fi%20Images.png" alt="Hi-fi phone mockups. Left: sunset-mode expiration for A Memoir with estimated time remaining, a 7-hour reading estimate, and physical or digital hold options. Center: My Bookshelf with seasonal decor, a globe, and Popular E-Books. Right: Your Books with a congratulations note for finishing a sponsored copy, Claim Your Copy, Active Check Outs, and You Might Also Like.">
+              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 9.</span> High-fidelity mobile screens pairing cozy shelf discovery with persistent post-loan artifacts.</p>
+              <figure class="theme-card__figure theme-card__figure--full-width theme-card__figure--slide">
+                <img src="Introducing%20Hi-Fi%20Design.png" alt="Introducing Leaf &amp; Loan. Core flows: Personalized Shelves, Saved Quotes &amp; Expiration Alerts. Two phone mockups on a sage background. Left callouts: Customizable Bookshelves with personalized seasonal and interest-based themes, and Sunset Mode Expiration with 24-hour proactive alerts, reading progress, and quick hold placement. Right callout: Persistent Saved Notes &amp; Quotes, accessible reading artifacts retained after loan expiration. Top phone shows My Bookshelf with seasonal decor and Popular E-Books. Bottom phone shows My Quotes with swipeable quote cards.">
               </figure>
               <ul class="feature-list type-body">
                 <li><strong>Community-driven lending —</strong> Library Friends sponsored copies help patrons borrow high-demand titles without leaving the library system.</li>
@@ -1736,7 +1738,7 @@
         </header>
         <h3 class="type-subheading">Usability testing and outcomes</h3>
         <div class="case-study-visual case-study-visual--night">
-          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 10.</span> Hi-fi design and testing</p>
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 10.</span> Within-group moderated testing setup comparing Standard and Sunset Mode across two core loan tasks.</p>
           <figure class="theme-card__figure theme-card__figure--slide">
             <img src="MacBook%20Pro%2014_%20-%2017-no-caption.png" alt="Hi-Fi Design and Testing slide. Testing details: within-group comparative study with 4 participants testing standard mode and sunset mode across two core tasks; mixed-methods evaluation combining moderated sessions with Time on Task, Error Counts, SEQ, and UEQ. Core tasks: reviewing an expiring library loan, and placing a branch hold. Key finding: all 4 participants preferred clicking the book on the shelf (1 click) over opening the profile notifications menu (3 steps). Phone mockup shows Archived Collection with a bookshelf of saved titles, a search field, and Memorable Quotes.">
           </figure>
