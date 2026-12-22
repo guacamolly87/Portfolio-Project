@@ -378,7 +378,7 @@
     @media (min-width: 768px) {
       .project-meta {
         display: grid;
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--space-6) var(--space-8);
         text-align: left;
       }
@@ -535,12 +535,14 @@
       margin-bottom: var(--space-4);
     }
 
-    .prose-card .theme-card__body > .theme-gallery__figure-title + .theme-card__figure {
+    .prose-card .theme-card__body > .theme-gallery__figure-title + .theme-card__figure,
+    .prose-card .theme-card__body > .theme-gallery__figure-title + .theme-gallery {
       margin-top: 0;
     }
 
     /* Content flow — one gap between blocks (matches hero media → meta at space.6) */
-    .prose-card .theme-card__body > .theme-card__figure + :is(.feature-list, .section__list, p.type-body) {
+    .prose-card .theme-card__body > .theme-card__figure + :is(.feature-list, .section__list, p.type-body),
+    .prose-card .theme-card__body > .theme-gallery + :is(.feature-list, .section__list, p.type-body) {
       margin-top: var(--space-6);
     }
 
@@ -1330,6 +1332,8 @@
     #process .case-study-visual .theme-card__figure--native img,
     #design-system .theme-card__figure--slide,
     #design-system .theme-card__figure--slide img,
+    #design-system .theme-gallery__slide,
+    #design-system .theme-gallery__slide img,
     #solution .theme-card__figure--slide,
     #solution .theme-card__figure--slide img,
     #outcome .case-study-visual .theme-card__figure--slide,
@@ -1339,25 +1343,46 @@
       border-radius: var(--radius-image);
     }
 
+    #design-system .theme-gallery__slide,
     #outcome .case-study-visual .theme-gallery__slide {
       aspect-ratio: 3024 / 1964;
       background: transparent;
       overflow: hidden;
     }
 
+    #design-system .theme-gallery__slide img,
     #outcome .case-study-visual .theme-gallery__slide img {
       height: 100%;
       object-fit: contain;
     }
 
+    #design-system .theme-gallery__hint {
+      color: rgba(209, 210, 224, 0.6);
+    }
+
+    #design-system .theme-gallery__btn {
+      background: var(--color-violet-100);
+      color: var(--color-ink-900);
+      border-color: var(--color-violet-500);
+    }
+
+    #design-system .theme-gallery__btn:hover {
+      background: #ffffff;
+      color: var(--color-ink-900);
+      border-color: var(--color-violet-500);
+    }
+
+    #design-system .theme-gallery__caption,
     #outcome .case-study-visual .theme-gallery__caption {
       color: rgba(209, 210, 224, 0.75);
     }
 
+    #design-system .theme-gallery__dot,
     #outcome .case-study-visual .theme-gallery__dot {
       background: rgba(209, 210, 224, 0.35);
     }
 
+    #design-system .theme-gallery__dot.is-active,
     #outcome .case-study-visual .theme-gallery__dot.is-active {
       background: var(--color-border-accent);
     }
@@ -1526,6 +1551,10 @@
             <dt class="project-meta__label type-label">Timeline</dt>
             <dd class="project-meta__value type-body text-muted">7 weeks · 40+ app screens</dd>
           </div>
+          <div class="project-meta__item">
+            <dt class="project-meta__label type-label">Team</dt>
+            <dd class="project-meta__value type-body text-muted">Solo independent project</dd>
+          </div>
           <div class="project-meta__item project-meta__item--tools">
             <dt class="project-meta__label type-label">Tools</dt>
             <dd class="project-meta__value">
@@ -1584,10 +1613,6 @@
               </ul>
             </dd>
           </div>
-          <div class="project-meta__item">
-            <dt class="project-meta__label type-label">Team</dt>
-            <dd class="project-meta__value type-body text-muted">Solo independent project</dd>
-          </div>
         </dl>
       </div>
     </section>
@@ -1636,7 +1661,7 @@
         <div class="case-study-visual case-study-visual--night">
           <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 3.</span> User pain points mapped to proposed solutions</p>
           <figure class="theme-card__figure theme-card__figure--slide">
-            <img src="MacBook%20Pro%2014_%20-%205-no-caption.png" alt="Research findings and proposed solutions slide. Avoiding new and popular releases due to long wait times maps to Library Friends sponsored copies. Losing access mid-read and forgetting the plot maps to spoiler-free AI recaps and FAQs. Losing a loan, rejoining the waitlist, and giving up maps to sunset mode and audio speed metrics. Rushing late at night to beat a return deadline and losing saved quotes maps to local branch routing and persistent notes.">
+            <img src="MacBook%20Pro%2014_%20-%205.png" alt="Research findings and proposed solutions slide. Avoiding new and popular releases due to long wait times maps to Library Friends sponsored copies. Losing access mid-read and forgetting the plot maps to spoiler-free AI recaps and FAQs. Losing a loan, rejoining the waitlist, and giving up maps to sunset mode and audio speed metrics. Rushing late at night to beat a return deadline and losing saved quotes maps to local branch routing and persistent notes.">
           </figure>
           <p class="section__body type-body text-muted">Click <a href="https://drive.google.com/drive/folders/1Cs_8kFMbyvX1LeONV2FQKVnLTeGhmC5w?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View exploratory research questions, interview transcripts, the research codebook, and key findings">here</a> to view exploratory research questions, interview transcripts, the research codebook, and key findings.*</p>
         </div>
@@ -1661,9 +1686,9 @@
         </div>
 
         <h3 class="type-subheading">Design inspiration and ideation</h3>
-        <p class="section__body type-body text-muted">I explored reading interfaces on Dribbble and existing apps, pulling 13 design examples and carrying four core patterns into Leaf &amp; Loan:</p>
+        <p class="section__body type-body text-muted">I explored reading interfaces on Dribbble and existing apps, pulling 13 design examples and carrying four core patterns into Leaf &amp; Loan Library:</p>
         <ul class="section__list type-body text-muted">
-          <li><strong>Circular progress bar —</strong> Integrated into Leaf &amp; Loan as an intuitive way to track reading momentum.</li>
+          <li><strong>Circular progress bar —</strong> Integrated into the app as an intuitive way to track reading progress.</li>
           <li><strong>Persistent quote details —</strong> Note stacking made it easy to swipe through, view, and edit a reader’s favorite quotes.</li>
           <li><strong>Realistic shelf display —</strong> Warm bookshelves and cover-facing images create a personalized reading space.</li>
           <li><strong>Spoiler-free recaps —</strong> AI-generated synopsis notes make it easier to return to the story after losing digital access.</li>
@@ -1688,10 +1713,36 @@
           <div class="theme-card theme-card--lavender prose-card">
             <div class="theme-card__body">
               <p class="type-body">The palette uses Deep Spruce Library (#004A4D) as the primary color, Soft Seafoam Blanket (#B7D5D0) as the secondary color, and Mustard Seed Mug (#AA9F6E) as the accent.</p>
-              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 7.</span> Mood board and color palette</p>
-              <figure class="theme-card__figure theme-card__figure--full-width theme-card__figure--slide">
-                <img src="MacBook%20Pro%2014_%20-%2011.png" alt="Design System slide. Mood board with bookshelves, book-spine titles, a typewriter, armchair, mug, and textiles. Colors: Deep Spruce Library #004A4D primary, Soft Seafoam Blanket #B7D5D0 secondary, and Mustard Seed Mug #AA9F6E accent, with primary, secondary, and accent tint scales. Principles: Softening the edges of digital library lending, friction-free digital lending, librarian-led UX, community-backed access, and atmospheric reading.">
-              </figure>
+              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 7.</span> Mood board, color system, typography, and components</p>
+              <div class="theme-gallery" data-gallery>
+                <p class="theme-gallery__hint type-caption">
+                  <i data-lucide="move-horizontal" aria-hidden="true"></i>
+                  Swipe or drag to browse
+                </p>
+                <div class="theme-gallery__frame">
+                  <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Design system slides for mood board, color system, typography, and components" aria-roledescription="carousel">
+                    <div class="theme-gallery__track">
+                      <figure class="theme-gallery__slide" data-caption="Mood board and brand color palette.">
+                        <img src="MacBook%20Pro%2014_%20-%2011.png" alt="Design System slide. Mood board with bookshelves, book-spine titles, a typewriter, armchair, mug, and textiles. Colors: Deep Spruce Library #004A4D primary, Soft Seafoam Blanket #B7D5D0 secondary, and Mustard Seed Mug #AA9F6E accent, with primary, secondary, and accent tint scales. Principles: Softening the edges of digital library lending, friction-free digital lending, librarian-led UX, community-backed access, and atmospheric reading.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Gray, positive, and negative color scales with body typography sizes.">
+                        <img src="MacBook%20Pro%2014_%20-%2012.png" alt="Design System slide. Colors: gray scale, system positive green scale, and system negative red scale from 900 to 50. Typography – Body: XXS through L in regular, semi-bold, and bold with sizes 10–18 and matching line heights.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Buttons, library cards, and labeled action cards.">
+                        <img src="MacBook%20Pro%2014_%20-%2015.png" alt="Design System slide. Components: default and sunset-mode primary and secondary buttons with hover and disabled states; small action cards; library cards with address and ETA; spoiler-free recap, suspend hold, continue reading, and view all quotes labeled cards in default and hover states.">
+                      </figure>
+                    </div>
+                  </div>
+                  <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
+                    <i data-lucide="chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
+                    <i data-lucide="chevron-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p class="theme-gallery__caption type-body" aria-live="polite"></p>
+                <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
+              </div>
               <p class="type-body">The type system pairs Sora across headings and body text for a clean, readable hierarchy. The mobile layout sits on a 4-column grid with 16px margins and gutters, plus a spacing scale that keeps cards, shelves, and reading tools aligned. Components include quote cards, primary and sunset-mode buttons, library cards, labeled action cards, search, navigation, and a notes-saved success modal.</p>
               <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 8.</span> Components and contrast audit</p>
               <figure class="theme-card__figure theme-card__figure--full-width theme-card__figure--slide">
@@ -1808,7 +1859,7 @@
         <header class="section__header">
           <h2 class="type-display-md case-caps">Reflection</h2>
         </header>
-        <p class="section__body type-body text-muted">One of the most rewarding parts of this project was bridging my background as a librarian with hands-on usability testing to solve everyday friction points patrons genuinely care about. Seeing participants rate both Standard and Sunset Mode a 7/7 on ease of use—while catching a subtle microcopy issue that led 3 of 4 testers to click explanatory text before the hold button—reinforced how much small wording choices matter.</p>
+        <p class="section__body type-body text-muted">One of the most rewarding parts of this project was bridging my background as a librarian with hands-on usability testing to solve everyday friction points patrons genuinely care about. Seeing participants rate both Standard and Sunset Mode a 7/7 on ease of use, while catching a subtle microcopy issue that led 3 of 4 testers to click explanatory text before the hold button—reinforced how much small wording choices matter.</p>
         <p class="section__body type-body text-muted">Moving forward, I would counterbalance test order in a follow-up round to isolate Sunset Mode’s speed gains without a learning effect, and continue refining the Friends-sponsored copy claim flow and spoiler-free recap experience to make returning to long-wait titles even smoother.</p>
       </div>
     </section>
