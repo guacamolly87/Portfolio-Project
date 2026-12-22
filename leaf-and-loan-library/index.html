@@ -397,13 +397,25 @@
       margin: var(--space-1) 0 0;
     }
 
-    .project-meta__item--tools {
+    .project-meta__item--tools,
+    .project-meta__item--assets {
       flex: 1 1 100%;
     }
 
+    .project-meta__item--assets {
+      order: 1;
+    }
+
     @media (min-width: 768px) {
+      .project-meta__item--assets {
+        grid-column: 1;
+        grid-row: 2;
+        order: 0;
+      }
+
       .project-meta__item--tools {
-        grid-column: 1 / -1;
+        grid-column: 2 / -1;
+        grid-row: 2;
       }
     }
 
@@ -420,13 +432,13 @@
     .project-tools--assets {
       grid-template-columns: repeat(2, minmax(0, 7.5rem));
       max-width: 16rem;
-      margin-top: var(--space-4);
     }
 
-    .project-tools__assets-label {
-      margin-top: var(--space-5);
-      font-weight: 600;
-      color: var(--color-text-primary);
+    @media (min-width: 768px) {
+      .project-tools--assets {
+        grid-template-columns: minmax(0, 7.5rem);
+        max-width: 7.5rem;
+      }
     }
 
     .project-tool {
@@ -1596,7 +1608,11 @@
                   <span class="project-tool__name type-caption text-muted">Grok Build</span>
                 </li>
               </ul>
-              <p class="project-tools__assets-label type-label">UI Assets</p>
+            </dd>
+          </div>
+          <div class="project-meta__item project-meta__item--assets">
+            <dt class="project-meta__label type-label">UI Assets</dt>
+            <dd class="project-meta__value">
               <ul class="project-tools project-tools--assets" aria-label="UI assets">
                 <li class="project-tool">
                   <span class="project-tool__icon project-tool__icon--light">
