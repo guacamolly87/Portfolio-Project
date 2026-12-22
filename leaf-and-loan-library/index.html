@@ -1348,6 +1348,8 @@
     #design-system .theme-gallery__slide img,
     #solution .theme-card__figure--slide,
     #solution .theme-card__figure--slide img,
+    #solution .theme-gallery__slide,
+    #solution .theme-gallery__slide img,
     #outcome .case-study-visual .theme-card__figure--slide,
     #outcome .case-study-visual .theme-card__figure--slide img,
     #outcome .case-study-visual .theme-gallery__slide,
@@ -1356,6 +1358,7 @@
     }
 
     #design-system .theme-gallery__slide,
+    #solution .theme-gallery__slide,
     #outcome .case-study-visual .theme-gallery__slide {
       aspect-ratio: 3024 / 1964;
       background: transparent;
@@ -1363,38 +1366,45 @@
     }
 
     #design-system .theme-gallery__slide img,
+    #solution .theme-gallery__slide img,
     #outcome .case-study-visual .theme-gallery__slide img {
       height: 100%;
       object-fit: contain;
     }
 
-    #design-system .theme-gallery__hint {
+    #design-system .theme-gallery__hint,
+    #solution .theme-gallery__hint {
       color: rgba(209, 210, 224, 0.6);
     }
 
-    #design-system .theme-gallery__btn {
+    #design-system .theme-gallery__btn,
+    #solution .theme-gallery__btn {
       background: var(--color-violet-100);
       color: var(--color-ink-900);
       border-color: var(--color-violet-500);
     }
 
-    #design-system .theme-gallery__btn:hover {
+    #design-system .theme-gallery__btn:hover,
+    #solution .theme-gallery__btn:hover {
       background: #ffffff;
       color: var(--color-ink-900);
       border-color: var(--color-violet-500);
     }
 
     #design-system .theme-gallery__caption,
+    #solution .theme-gallery__caption,
     #outcome .case-study-visual .theme-gallery__caption {
       color: rgba(209, 210, 224, 0.75);
     }
 
     #design-system .theme-gallery__dot,
+    #solution .theme-gallery__dot,
     #outcome .case-study-visual .theme-gallery__dot {
       background: rgba(209, 210, 224, 0.35);
     }
 
     #design-system .theme-gallery__dot.is-active,
+    #solution .theme-gallery__dot.is-active,
     #outcome .case-study-visual .theme-gallery__dot.is-active {
       background: var(--color-border-accent);
     }
@@ -1781,9 +1791,32 @@
             <div class="theme-card__body">
               <h3 class="type-subheading">Key features</h3>
               <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 9.</span> High-fidelity mobile screens pairing cozy shelf discovery with persistent post-loan artifacts.</p>
-              <figure class="theme-card__figure theme-card__figure--full-width theme-card__figure--slide">
-                <img src="Introducing%20Hi-Fi%20Design.png" alt="Introducing Leaf &amp; Loan. Core flows: Personalized Shelves, Saved Quotes &amp; Expiration Alerts. Two phone mockups on a sage background. Left callouts: Customizable Bookshelves with personalized seasonal and interest-based themes, and Sunset Mode Expiration with 24-hour proactive alerts, reading progress, and quick hold placement. Right callout: Persistent Saved Notes &amp; Quotes, accessible reading artifacts retained after loan expiration. Top phone shows My Bookshelf with seasonal decor and Popular E-Books. Bottom phone shows My Quotes with swipeable quote cards.">
-              </figure>
+              <div class="theme-gallery" data-gallery>
+                <p class="theme-gallery__hint type-caption">
+                  <i data-lucide="move-horizontal" aria-hidden="true"></i>
+                  Swipe or drag to browse
+                </p>
+                <div class="theme-gallery__frame">
+                  <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="High-fidelity slides for Leaf and Loan Library core flows and saved quotes" aria-roledescription="carousel">
+                    <div class="theme-gallery__track">
+                      <figure class="theme-gallery__slide" data-caption="Introducing Leaf and Loan Library core flows.">
+                        <img src="Introducing%20Hi-Fi%20Design.png" alt="Introducing Leaf &amp; Loan. Core flows: Personalized Shelves, Saved Quotes &amp; Expiration Alerts. Two phone mockups on a sage background. Left callouts: Customizable Bookshelves with personalized seasonal and interest-based themes, and Sunset Mode Expiration with 24-hour proactive alerts, reading progress, and quick hold placement. Right callout: Persistent Saved Notes &amp; Quotes, accessible reading artifacts retained after loan expiration. Top phone shows My Bookshelf with seasonal decor and Popular E-Books. Bottom phone shows My Quotes with swipeable quote cards.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Saved quotes and persistent notes from a designated book.">
+                        <img src="MacBook%20Pro%2014_%20-%2022.png" alt="Hi-Fi Design slide. Saved Quotes and Persistent Notes. Users can scroll through saved notes and quotes from a designated book, and add or edit notes. Two examples show saved quotes from Heart the Lover, and a phone mockup shows Your Quotes from Heart the Lover with a highlighted passage and a Your Notes field.">
+                      </figure>
+                    </div>
+                  </div>
+                  <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
+                    <i data-lucide="chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
+                    <i data-lucide="chevron-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p class="theme-gallery__caption type-body" aria-live="polite"></p>
+                <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
+              </div>
               <ul class="feature-list type-body">
                 <li><strong>Community-driven lending —</strong> Library Friends sponsored copies help patrons borrow high-demand titles without leaving the library system.</li>
                 <li><strong>Sunset-mode expiration UX —</strong> A 24-hour sunset mode surfaces time remaining, reading progress, and next-step options before a loan disappears.</li>
@@ -1825,33 +1858,10 @@
         </ul>
         <p class="section__body type-body text-muted">Participants described both modes as straightforward and easy to understand. They praised sunset mode for realistic images, text legibility, and clear physical and digital hold options, and they appreciated standard mode’s aesthetic, bright colors, and perceived low complexity.</p>
         <div class="case-study-visual case-study-visual--night">
-          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 12.</span> Customizable bookshelves, saved quotes, and persistent notes</p>
-          <div class="theme-gallery" data-gallery>
-            <p class="theme-gallery__hint type-caption">
-              <i data-lucide="move-horizontal" aria-hidden="true"></i>
-              Swipe or drag to browse
-            </p>
-            <div class="theme-gallery__frame">
-              <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Hi-fi design slides for customizable bookshelves, saved quotes, and notes" aria-roledescription="carousel">
-                <div class="theme-gallery__track">
-                  <figure class="theme-gallery__slide" data-caption="Testing findings and seasonal customizable bookshelves.">
-                    <img src="MacBook%20Pro%2014_%20-%2021.png" alt="Hi-Fi Design and Testing slide. Key findings: both standard and sunset modes scored in the excellent range across 11 of 12 scale scores, with sunset mode dependability just below at 1.94. Standard mode scored slightly higher in attractiveness (3.00 vs. 2.83) and dependability (2.94 vs. 1.94). Sunset mode scored higher in perspicuity (3.00 vs. 2.25) and stimulation (2.63 vs. 2.38). Three phone mockups show seasonal My Bookshelf designs, with a Customizable Bookshelves note about swiping to personalize the shelf by season or interests.">
-                  </figure>
-                  <figure class="theme-gallery__slide" data-caption="Saved quotes and persistent notes from a designated book.">
-                    <img src="MacBook%20Pro%2014_%20-%2022.png" alt="Hi-Fi Design slide. Saved Quotes and Persistent Notes. Users can scroll through saved notes and quotes from a designated book, and add or edit notes. Two examples show saved quotes from Heart the Lover, and a phone mockup shows Your Quotes from Heart the Lover with a highlighted passage and a Your Notes field.">
-                  </figure>
-                </div>
-              </div>
-              <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
-                <i data-lucide="chevron-left" aria-hidden="true"></i>
-              </button>
-              <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
-                <i data-lucide="chevron-right" aria-hidden="true"></i>
-              </button>
-            </div>
-            <p class="theme-gallery__caption type-body" aria-live="polite"></p>
-            <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
-          </div>
+          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 12.</span> Testing findings and seasonal customizable bookshelves</p>
+          <figure class="theme-card__figure theme-card__figure--slide">
+            <img src="MacBook%20Pro%2014_%20-%2021.png" alt="Hi-Fi Design and Testing slide. Key findings: both standard and sunset modes scored in the excellent range across 11 of 12 scale scores, with sunset mode dependability just below at 1.94. Standard mode scored slightly higher in attractiveness (3.00 vs. 2.83) and dependability (2.94 vs. 1.94). Sunset mode scored higher in perspicuity (3.00 vs. 2.25) and stimulation (2.63 vs. 2.38). Three phone mockups show seasonal My Bookshelf designs, with a Customizable Bookshelves note about swiping to personalize the shelf by season or interests.">
+          </figure>
         </div>
       </div>
     </section>
