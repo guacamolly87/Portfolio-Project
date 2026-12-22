@@ -554,8 +554,68 @@
 
     /* Content flow — one gap between blocks (matches hero media → meta at space.6) */
     .prose-card .theme-card__body > .theme-card__figure + :is(.feature-list, .section__list, p.type-body),
-    .prose-card .theme-card__body > .theme-gallery + :is(.feature-list, .section__list, p.type-body) {
+    .prose-card .theme-card__body > .theme-gallery + :is(.feature-list, .section__list, p.type-body),
+    .prose-card .theme-card__body > .theme-gallery + .solution-features {
       margin-top: var(--space-6);
+    }
+
+    .solution-features {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .solution-features .feature-list {
+      margin-top: 0;
+    }
+
+    .solution-prototype {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .solution-prototype__phone {
+      width: 100%;
+      max-width: 280px;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      background: var(--color-ink-900);
+    }
+
+    .solution-prototype__phone video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--color-ink-900);
+    }
+
+    .solution-prototype__caption {
+      margin: var(--space-3) 0 0;
+      text-align: center;
+      color: rgba(212, 212, 220, 0.72);
+    }
+
+    @media (min-width: 768px) {
+      .solution-features {
+        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+        gap: var(--space-6) var(--space-8);
+      }
+
+      .solution-prototype {
+        margin: 0;
+        align-items: stretch;
+      }
+
+      .solution-prototype__caption {
+        text-align: center;
+      }
     }
 
     .prose-card .theme-card__body > :is(.feature-list, p.type-body) + .theme-gallery__figure-title {
@@ -1817,14 +1877,24 @@
                 <p class="theme-gallery__caption type-body" aria-live="polite"></p>
                 <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
               </div>
-              <ul class="feature-list type-body">
-                <li><strong>Community-driven lending —</strong> Library Friends sponsored copies help patrons borrow high-demand titles without leaving the library system.</li>
-                <li><strong>Sunset-mode expiration UX —</strong> A 24-hour sunset mode surfaces time remaining, reading progress, and next-step options before a loan disappears.</li>
-                <li><strong>AI-assisted spoiler-free recaps —</strong> Recaps and FAQs restore plot context after a borrowing break, without revealing unread twists.</li>
-                <li><strong>Patron-centered mobile UX —</strong> Persistent notes, swipeable quotes, customizable bookshelves, and local branch routing keep reading artifacts available after return.</li>
-                <li><strong>Customizable bookshelves —</strong> Readers can swipe to personalize their bookshelf by season or interest, reinforcing the cozy library atmosphere.</li>
-                <li><strong>Saved quotes and persistent notes —</strong> Users can scroll saved quotes from a designated book and add or edit notes that remain available after the loan ends.</li>
-              </ul>
+              <div class="solution-features">
+                <figure class="solution-prototype">
+                  <div class="solution-prototype__phone">
+                    <video autoplay loop muted playsinline preload="metadata" src="./leaf-loan-demo.mov" aria-label="Interactive prototype walkthrough of the Leaf and Loan Library app">
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                  <figcaption class="solution-prototype__caption type-caption">Interactive prototype walkthrough</figcaption>
+                </figure>
+                <ul class="feature-list type-body">
+                  <li><strong>Community-driven lending —</strong> Library Friends sponsored copies help patrons borrow high-demand titles without leaving the library system.</li>
+                  <li><strong>Sunset-mode expiration UX —</strong> A 24-hour sunset mode surfaces time remaining, reading progress, and next-step options before a loan disappears.</li>
+                  <li><strong>AI-assisted spoiler-free recaps —</strong> Recaps and FAQs restore plot context after a borrowing break, without revealing unread twists.</li>
+                  <li><strong>Patron-centered mobile UX —</strong> Persistent notes, swipeable quotes, customizable bookshelves, and local branch routing keep reading artifacts available after return.</li>
+                  <li><strong>Customizable bookshelves —</strong> Readers can swipe to personalize their bookshelf by season or interest, reinforcing the cozy library atmosphere.</li>
+                  <li><strong>Saved quotes and persistent notes —</strong> Users can scroll saved quotes from a designated book and add or edit notes that remain available after the loan ends.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -2073,6 +2143,17 @@
       requestAnimationFrame(refreshGallery);
       window.addEventListener('load', refreshGallery);
     });
+
+    const prototypeVideo = document.querySelector('#solution .solution-prototype video');
+    if (prototypeVideo) {
+      prototypeVideo.muted = true;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        prototypeVideo.pause();
+        prototypeVideo.removeAttribute('autoplay');
+      } else {
+        prototypeVideo.play().catch(() => {});
+      }
+    }
 
     if (typeof lucide !== 'undefined') {
       lucide.createIcons();
