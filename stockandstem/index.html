@@ -396,13 +396,31 @@
       margin-top: var(--space-1);
     }
 
-    .project-meta__item--tools {
+    .project-meta__item--tools,
+    .project-meta__item--assets,
+    .project-meta__item--recognition {
       flex: 1 1 100%;
     }
 
+    .project-meta__item--assets {
+      order: 1;
+    }
+
     @media (min-width: 768px) {
-      .project-meta__item--tools {
+      .project-meta__item--recognition {
         grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .project-meta__item--assets {
+        grid-column: 1;
+        grid-row: 3;
+        order: 0;
+      }
+
+      .project-meta__item--tools {
+        grid-column: 2 / -1;
+        grid-row: 3;
       }
     }
 
@@ -416,10 +434,27 @@
       list-style: none;
     }
 
+    .project-tools--assets {
+      grid-template-columns: repeat(2, minmax(0, 7.5rem));
+      max-width: 16rem;
+    }
+
+    @media (min-width: 768px) {
+      .project-tools--assets {
+        grid-template-columns: minmax(0, 7.5rem);
+        max-width: 7.5rem;
+      }
+    }
+
     @media (max-width: 479px) {
       .project-tools {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         max-width: 26rem;
+      }
+
+      .project-tools--assets {
+        grid-template-columns: repeat(2, minmax(0, 7.5rem));
+        max-width: 16rem;
       }
     }
 
@@ -444,6 +479,16 @@
       width: 40px;
       height: 40px;
       object-fit: contain;
+    }
+
+    .project-tool__icon--light {
+      background: var(--color-violet-100);
+      border-radius: var(--radius-md);
+    }
+
+    .project-tool__icon--light img {
+      width: 30px;
+      height: 30px;
     }
 
     .project-tool__name {
@@ -1223,7 +1268,7 @@
         <p class="project-hero__tagline type-subheading">Thoughtfully planned. Perfectly plated.</p>
         <p class="project-hero__summary type-body text-muted">Stock & Stem was built to explore what a dedicated meal planning and pantry tool looks like when it prioritizes user focus: fast to scan, accurate about what you have on hand, and structurally aligned with how people actually move through their week.</p>
         <figure class="project-hero__media">
-          <img src="assets/mockup_hero-stock&stem-key_features.png" alt="Stock and Stem dashboard mockup highlighting weekly meal plan, pantry alerts, and grocery list">
+          <img src="assets/mockup_hero-stock&amp;stem-key_features.png" alt="Stock and Stem key features mockup showing the Recipes favorites screen beside Discover Recipes, Inventory Management, Plan with Purpose, and Track and Adapt">
         </figure>
         <dl class="project-meta">
           <div class="project-meta__item">
@@ -1237,6 +1282,10 @@
           <div class="project-meta__item">
             <dt class="project-meta__label type-label">Team</dt>
             <dd class="project-meta__value type-body text-muted">Solo independent project</dd>
+          </div>
+          <div class="project-meta__item project-meta__item--recognition">
+            <dt class="project-meta__label type-label">Recognition</dt>
+            <dd class="project-meta__value type-body text-muted">Selected Exhibitor, 1st Midwestern Graphic Design Biennial — Interactive Design (Gallery 181, Iowa State University, Sept 2026)</dd>
           </div>
           <div class="project-meta__item project-meta__item--tools">
             <dt class="project-meta__label type-label">Tools</dt>
@@ -1274,12 +1323,6 @@
                 </li>
                 <li class="project-tool">
                   <span class="project-tool__icon">
-                    <img src="assets/icons/tailwind.png" alt="" width="40" height="40">
-                  </span>
-                  <span class="project-tool__name type-caption text-muted">Tailwind CSS</span>
-                </li>
-                <li class="project-tool">
-                  <span class="project-tool__icon">
                     <img src="assets/icons/cursor.svg" alt="" width="40" height="40">
                   </span>
                   <span class="project-tool__name type-caption text-muted">Cursor</span>
@@ -1289,6 +1332,25 @@
                     <img src="assets/icons/github.svg" alt="" width="40" height="40">
                   </span>
                   <span class="project-tool__name type-caption text-muted">Git/GitHub</span>
+                </li>
+              </ul>
+            </dd>
+          </div>
+          <div class="project-meta__item project-meta__item--assets">
+            <dt class="project-meta__label type-label">UI Assets</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools project-tools--assets" aria-label="UI assets">
+                <li class="project-tool">
+                  <span class="project-tool__icon project-tool__icon--light">
+                    <img src="assets/icons/iconify.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Iconify</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/tailwind.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Tailwind CSS</span>
                 </li>
               </ul>
             </dd>
@@ -1345,7 +1407,7 @@
             <i data-lucide="move-horizontal" aria-hidden="true"></i>
             Swipe or drag to browse
           </p>
-          <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 2.</span> Examples of User Flows</p>
+          <p class="theme-gallery__figure-title">Key User Flows</p>
           <div class="theme-gallery__frame">
             <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Key userflow images" aria-roledescription="carousel">
               <div class="theme-gallery__track">

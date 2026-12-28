@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medopedia — mgriffin designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+
+    :root {
+      --color-violet-500: #6A53FE;
+      --color-violet-100: #CAC8F3;
+      --color-ink-900: #0B0A10;
+      --color-ink-800: #1A191F;
+
+      --color-bg-base: var(--color-ink-900);
+      --color-bg-surface: var(--color-ink-800);
+      --color-bg-primary: var(--color-violet-500);
+      --color-bg-primary-hover: rgba(106, 83, 254, 0.9);
+      --color-bg-primary-active: rgba(106, 83, 254, 0.8);
+      --color-bg-secondary: transparent;
+      --color-bg-hover: rgba(202, 200, 243, 0.06);
+
+      --color-text-primary: var(--color-violet-100);
+      --color-text-muted: var(--color-violet-100);
+      --color-text-on-primary: #ffffff;
+
+      --color-border-subtle: rgba(202, 200, 243, 0.18);
+      --color-border-strong: var(--color-violet-100);
+      --color-border-accent: var(--color-violet-500);
+      --color-border-focus: var(--color-violet-100);
+
+      --font-display: "Barlow Condensed", sans-serif;
+      --font-body: "Manrope", sans-serif;
+
+      /* Fluid type scale (rem) — scales with responsive root below */
+      --type-display-lg: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      --type-display-md: clamp(2rem, 1.625rem + 1.5vw, 2.5rem);
+      --type-heading: clamp(1.5rem, 1.3rem + 0.75vw, 1.75rem);
+      --type-subheading: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+      --type-body: 1rem;
+      --type-body-sm: 0.875rem;
+      --type-label: 0.875rem;
+      --type-caption: 0.75rem;
+
+      --leading-relaxed: 1.625;
+      --prose-max-width: 70ch;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+
+      --radius-none: 0;
+      --radius-md: 12px;
+      --radius-image: 20px;
+
+      --button-padding-default: 0.75em 1.5em;
+      --transition-default: all 150ms cubic-bezier(0.2, 0, 0, 1);
+
+      --z-dropdown: 1000;
+      --z-sticky: 1100;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: clamp(1rem, 0.9375rem + 0.35vw, 1.25rem);
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-bg-base);
+      color: var(--color-text-primary);
+      font-family: var(--font-body);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: var(--leading-relaxed);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: var(--space-4);
+      z-index: 9999;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-bg-primary);
+      color: var(--color-text-on-primary);
+      font-family: var(--font-body);
+      font-size: 1.1875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+    }
+
+    .skip-link:focus { top: var(--space-4); }
+
+    .type-display-lg {
+      font-family: var(--font-display);
+      font-size: var(--type-display-lg);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .type-display-md {
+      font-family: var(--font-display);
+      font-size: var(--type-display-md);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .type-subheading {
+      font-family: var(--font-display);
+      font-size: var(--type-subheading);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .type-body {
+      font-family: var(--font-body);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: var(--leading-relaxed);
+      margin: 0;
+    }
+
+    .type-label {
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .type-caption {
+      font-family: var(--font-body);
+      font-size: var(--type-caption);
+      font-weight: 400;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .case-caps {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .text-muted { color: var(--color-text-muted); }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: var(--space-4);
+      padding-right: var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: var(--space-6);
+        padding-right: var(--space-6);
+      }
+    }
+
+    .section {
+      padding-top: var(--space-5);
+      padding-bottom: var(--space-5);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-top: var(--space-6);
+        padding-bottom: var(--space-6);
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-family: var(--font-body);
+      font-weight: 600;
+      line-height: 1.3;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition-default);
+      white-space: nowrap;
+    }
+
+    .btn--default {
+      font-size: var(--type-body);
+      padding: var(--button-padding-default);
+    }
+
+    .btn--secondary {
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      border-color: var(--color-border-strong);
+    }
+
+    .btn--secondary:hover { background: var(--color-bg-hover); }
+
+    .btn--primary {
+      background: var(--color-bg-primary);
+      color: var(--color-text-on-primary);
+      border-color: transparent;
+    }
+
+    .btn--primary:hover { background: var(--color-bg-primary-hover); }
+    .btn--primary:active { background: var(--color-bg-primary-active); }
+
+    .btn [data-lucide] {
+      width: 1.125em;
+      height: 1.125em;
+      flex-shrink: 0;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      background: var(--color-bg-base);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      gap: var(--space-4);
+    }
+
+    .nav__wordmark {
+      display: block;
+      text-decoration: none;
+      flex-shrink: 0;
+      line-height: 0;
+    }
+
+    .nav__wordmark img {
+      display: block;
+      height: 36px;
+      width: auto;
+    }
+
+    .nav__wordmark:focus-visible { outline-offset: 4px; }
+
+    .nav__toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: var(--color-text-primary);
+      cursor: pointer;
+    }
+
+    .nav__menu {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: var(--space-1);
+    }
+
+    .nav__menu.is-open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border-subtle);
+      padding: var(--space-3) var(--space-4);
+      z-index: var(--z-dropdown);
+    }
+
+    .nav__link {
+      display: flex;
+      align-items: center;
+      padding: var(--space-3) var(--space-4);
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      font-weight: 500;
+      line-height: 1.3;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition-default);
+      min-height: 44px;
+    }
+
+    .nav__link:hover {
+      color: var(--color-text-primary);
+      background: var(--color-bg-hover);
+    }
+
+    .nav__link--active {
+      color: var(--color-text-primary);
+      border-bottom-color: var(--color-border-accent);
+    }
+
+    @media (min-width: 768px) {
+      .nav__toggle { display: none; }
+
+      .nav__menu,
+      .nav__menu.is-open {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+    }
+
+    .nav__wrapper { position: relative; }
+
+    .project-hero {
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-5);
+    }
+
+    .project-hero__tagline {
+      margin-top: var(--space-3);
+      color: var(--color-text-muted);
+    }
+
+    .project-hero__summary {
+      margin-top: var(--space-5);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+    }
+
+    .project-meta__item {
+      min-width: 140px;
+    }
+
+    @media (min-width: 768px) {
+      .project-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-6) var(--space-8);
+        text-align: left;
+      }
+
+      .project-meta__item {
+        min-width: 0;
+      }
+    }
+
+    .project-meta__label {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .project-meta__value {
+      margin: var(--space-1) 0 0;
+    }
+
+    .project-meta__item--tools,
+    .project-meta__item--assets {
+      flex: 1 1 100%;
+    }
+
+    .project-meta__item--assets {
+      order: 1;
+    }
+
+    @media (min-width: 768px) {
+      .project-meta__item--assets {
+        grid-column: 1;
+        grid-row: 2;
+        order: 0;
+      }
+
+      .project-meta__item--tools {
+        grid-column: 2 / -1;
+        grid-row: 2;
+      }
+    }
+
+    .project-tools {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-5);
+      max-width: 26rem;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-tools--assets {
+      grid-template-columns: repeat(2, minmax(0, 7.5rem));
+      max-width: 16rem;
+    }
+
+    @media (min-width: 768px) {
+      .project-tools--assets {
+        grid-template-columns: minmax(0, 7.5rem);
+        max-width: 7.5rem;
+      }
+    }
+
+    .project-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .project-tool__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .project-tool__icon img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .project-tool__icon--light {
+      background: var(--color-violet-100);
+      border-radius: var(--radius-md);
+    }
+
+    .project-tool__icon--light img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .project-tool__name {
+      max-width: 7.5rem;
+    }
+
+    .project-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+
+    .project-hero__media {
+      margin-top: var(--space-6);
+      height: auto;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .project-hero__media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .section__header { margin-bottom: var(--space-6); }
+
+    .section__body + .section__body { margin-top: var(--space-4); }
+
+    .section__list {
+      margin: var(--space-4) 0 0;
+      padding-left: 1.25em;
+    }
+
+    .section__list + .section__body { margin-top: var(--space-4); }
+
+    .section__list li + li { margin-top: var(--space-3); }
+
+    .section__list--numbered {
+      list-style: decimal;
+      padding-left: 1.5em;
+    }
+
+    .feature-list {
+      margin: var(--space-5) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li + li { margin-top: var(--space-4); }
+
+    .feature-list li .theme-card__figure {
+      margin-top: var(--space-4);
+    }
+
+    .feature-list li .theme-gallery__figure-title + .theme-card__figure {
+      margin-top: 0;
+    }
+
+    .feature-list li .theme-gallery__figure-title {
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .theme-card__body > .theme-gallery__figure-title {
+      margin-top: var(--space-4);
+    }
+
+    .theme-card__body > .theme-gallery__figure-title:first-child,
+    .theme-card__body > .type-subheading:first-child + .theme-gallery__figure-title {
+      margin-top: 0;
+    }
+
+    .prose-card .theme-card__body > .theme-gallery__figure-title {
+      margin-bottom: var(--space-4);
+    }
+
+    .prose-card .theme-card__body > .theme-gallery__figure-title + .theme-card__figure,
+    .prose-card .theme-card__body > .theme-gallery__figure-title + .theme-gallery {
+      margin-top: 0;
+    }
+
+    /* Content flow — one gap between blocks (matches hero media → meta at space.6) */
+    .prose-card .theme-card__body > .theme-card__figure + :is(.feature-list, .section__list, p.type-body),
+    .prose-card .theme-card__body > .theme-gallery + :is(.feature-list, .section__list, p.type-body),
+    .prose-card .theme-card__body > .theme-gallery + .solution-features {
+      margin-top: var(--space-6);
+    }
+
+    .solution-features {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .solution-features .feature-list {
+      margin-top: 0;
+    }
+
+    .solution-prototype {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .solution-prototype__phone {
+      width: 100%;
+      max-width: 280px;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      background: var(--color-ink-900);
+    }
+
+    .solution-prototype__phone video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--color-ink-900);
+    }
+
+    .solution-prototype__caption {
+      margin: var(--space-3) 0 0;
+      text-align: center;
+      color: rgba(212, 212, 220, 0.72);
+    }
+
+    @media (min-width: 768px) {
+      .solution-features {
+        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+        gap: var(--space-6) var(--space-8);
+      }
+
+      .solution-prototype {
+        margin: 0;
+        align-items: stretch;
+      }
+
+      .solution-prototype__caption {
+        text-align: center;
+      }
+    }
+
+    .prose-card .theme-card__body > :is(.feature-list, p.type-body) + .theme-gallery__figure-title {
+      margin-top: var(--space-6);
+    }
+
+    .demo-panel {
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-none);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    /* Full-width content column — hero media, lilac cards, and visuals share aligned edges */
+    .project-hero__media,
+    .demo-panel,
+    .demo-panel > .prose-card,
+    .demo-panel > .case-study-visual,
+    .demo-panel > .theme-gallery,
+    #process > .container > .case-study-visual,
+    #process > .container > .theme-gallery {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+    }
+
+    .prose-card {
+      width: 100%;
+    }
+
+    .case-study-visual {
+      width: 100%;
+    }
+
+    .case-study-visual .theme-card__figure--full-width {
+      --figure-card-inset: 0;
+      width: 100%;
+      margin-inline: 0;
+    }
+
+    .prose-card .theme-card__body {
+      display: flex;
+      flex-direction: column;
+      max-width: none;
+      width: 100%;
+    }
+
+    .prose-card .theme-card__body > p,
+    .prose-card .theme-card__body > ul,
+    .prose-card .theme-card__body > .section__list,
+    .prose-card .theme-card__body > h3,
+    .prose-card .theme-card__body > .feature-list,
+    .prose-card .theme-card__body .feature-list > li {
+      max-width: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .project-hero__summary,
+    .section__body {
+      max-width: none;
+      text-align: left;
+    }
+
+    .section__body a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .section__body a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .case-study-visual--night .theme-gallery__figure-title,
+    #process > .container .case-study-visual .theme-gallery__figure-title,
+    #process > .container > .theme-gallery .theme-gallery__figure-title {
+      color: var(--color-violet-100);
+    }
+
+    #final-concept .demo-panel .case-study-visual .theme-gallery__figure-title,
+    #design-system .demo-panel .case-study-visual .theme-gallery__figure-title,
+    #solution .demo-panel .case-study-visual .theme-gallery__figure-title {
+      color: var(--color-violet-100);
+    }
+
+    .theme-card {
+      padding: var(--space-5);
+      border-radius: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .theme-card {
+        padding: 30px;
+      }
+    }
+
+    .theme-card--lavender {
+      background: #CAC8F3;
+      color: #1A191F;
+    }
+
+    .theme-card--night {
+      background: #0B0A10;
+      color: #D1D2E0;
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .theme-card.prose-card {
+        padding: var(--space-5);
+      }
+
+      .theme-card.prose-card.theme-card--lavender {
+        background: #CAC8F3;
+        color: #1A191F;
+      }
+
+      .theme-card.prose-card.theme-card--lavender .theme-card__body,
+      .theme-card.prose-card.theme-card--lavender .theme-card__body .section__list,
+      .theme-card.prose-card.theme-card--lavender .theme-card__body .feature-list li {
+        color: rgba(26, 25, 31, 0.85);
+      }
+
+      .theme-card.prose-card.theme-card--lavender .theme-card__body .type-subheading,
+      .theme-card.prose-card.theme-card--lavender .theme-card__body .feature-list strong {
+        color: #1A191F;
+      }
+
+      .theme-card.prose-card.theme-card--night {
+        background: #0B0A10;
+        border: 1px solid var(--color-border-subtle);
+      }
+    }
+
+    .theme-card__body {
+      font-family: var(--font-body);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: var(--leading-relaxed);
+      margin: 0;
+      max-width: none;
+      width: 100%;
+    }
+
+    .theme-card--lavender .theme-card__body {
+      color: rgba(26, 25, 31, 0.75);
+    }
+
+    .theme-card--night .theme-card__body {
+      color: rgba(209, 210, 224, 0.75);
+    }
+
+    .theme-card__body p + p { margin-top: var(--space-4); }
+
+    .theme-card__body .section__list + p { margin-top: var(--space-5); }
+
+    .theme-card__body .feature-list + p { margin-top: var(--space-5); }
+
+    .theme-card__body .section__list {
+      color: rgba(26, 25, 31, 0.75);
+    }
+
+    .theme-card--night .theme-card__body .section__list {
+      color: rgba(209, 210, 224, 0.75);
+    }
+
+    .theme-card__body .type-subheading {
+      color: #1A191F;
+      margin-top: var(--space-5);
+      margin-bottom: var(--space-3);
+    }
+
+    .theme-card__body > .type-subheading:first-child {
+      margin-top: 0;
+    }
+
+    .theme-card--night .theme-card__body .type-subheading {
+      color: #D1D2E0;
+    }
+
+    .theme-card__body .feature-list li {
+      color: inherit;
+    }
+
+    .theme-card__images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      background: transparent;
+    }
+
+    @media (max-width: 639px) {
+      .theme-card__images { grid-template-columns: 1fr; }
+    }
+
+    .theme-card__figure {
+      height: auto;
+      margin: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .theme-card__figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .theme-card__figure--contain {
+      aspect-ratio: auto;
+      overflow: visible;
+      display: flex;
+      justify-content: center;
+    }
+
+    .theme-card__figure--contain img {
+      width: 68.4%;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .theme-card__figure--contain.theme-card__figure--larger img {
+      width: 78.66%;
+    }
+
+    .theme-card__figure--full-width {
+      --figure-card-inset: var(--space-3);
+      width: calc(100% + 2 * (var(--space-5) - var(--figure-card-inset)));
+      margin-inline: calc(-1 * (var(--space-5) - var(--figure-card-inset)));
+    }
+
+    @media (min-width: 768px) {
+      .theme-card__figure--full-width {
+        width: calc(100% + 2 * (30px - var(--figure-card-inset)));
+        margin-inline: calc(-1 * (30px - var(--figure-card-inset)));
+      }
+    }
+
+    .theme-card__figure--full-width img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    /* Presentation slides keep their full image so slide text stays uncropped */
+    .theme-card__figure--slide {
+      height: auto;
+      background: transparent;
+    }
+
+    .theme-card__figure--slide img,
+    .theme-card__figure--full-width.theme-card__figure--slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .theme-card__placeholder {
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      margin: var(--space-4) 0 0;
+      width: 100%;
+    }
+
+    .theme-card--lavender .theme-card__placeholder {
+      background: rgba(26, 25, 31, 0.08);
+      border: 1px dashed rgba(26, 25, 31, 0.25);
+      color: rgba(26, 25, 31, 0.70);
+    }
+
+    .theme-card--night .theme-card__placeholder {
+      background: rgba(209, 210, 224, 0.06);
+      border: 1px dashed rgba(209, 210, 224, 0.25);
+      color: rgba(209, 210, 224, 0.55);
+    }
+
+    .theme-card__body .theme-gallery {
+      margin-top: var(--space-4);
+    }
+
+    .theme-gallery__slide.theme-card__placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .theme-gallery {
+      position: relative;
+    }
+
+    .theme-gallery--pair .theme-gallery-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      background: transparent;
+    }
+
+    .theme-gallery--pair .theme-gallery-pair__item {
+      min-width: 0;
+      width: 100%;
+      background: transparent;
+    }
+
+    .theme-gallery--pair .theme-gallery__slide,
+    .theme-gallery--pair .theme-gallery__slide img {
+      width: 100%;
+      max-width: none;
+    }
+
+    .theme-gallery--pair .theme-gallery__slide {
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .theme-gallery--pair .theme-gallery__caption {
+      margin-top: var(--space-3);
+    }
+
+    .theme-gallery--compact .theme-gallery__frame {
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .theme-gallery--compact .theme-gallery__viewport {
+      max-width: 84%;
+      margin-inline: auto;
+    }
+
+    .theme-gallery--compact-lg .theme-gallery__viewport {
+      max-width: 96.6%;
+    }
+
+    .theme-gallery--compact .theme-gallery__slide {
+      height: auto;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .theme-gallery--compact .theme-gallery__slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    @media (min-width: 768px) {
+      .theme-gallery--compact .theme-gallery__slide {
+        background: transparent;
+      }
+
+      .theme-gallery--compact .theme-gallery__slide img {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        object-position: center center;
+      }
+    }
+
+    .theme-gallery__frame {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-3);
+      background: transparent;
+    }
+
+    .theme-gallery__viewport {
+      grid-column: 2;
+      grid-row: 1;
+      background: transparent;
+    }
+
+    .theme-gallery__hint {
+      display: none;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0 0 var(--space-3);
+    }
+
+    .theme-card--lavender .theme-gallery__hint {
+      color: rgba(26, 25, 31, 0.6);
+    }
+
+    .theme-card--night .theme-gallery__hint,
+    .case-study-visual--night .theme-gallery__hint,
+    #process > .container > .theme-gallery .theme-gallery__hint {
+      color: rgba(209, 210, 224, 0.6);
+    }
+
+    #process > .container > .type-subheading {
+      margin-top: var(--space-7);
+      margin-bottom: var(--space-4);
+    }
+
+    #process > .container > .section__header + .type-subheading {
+      margin-top: 0;
+    }
+
+    /* Uncontained content flow — Process (matches hero media → meta at space.6) */
+    #process > .container > .section__body + .case-study-visual,
+    #process > .container > .section__body + .theme-gallery,
+    #process > .container > .section__list + .case-study-visual,
+    #process > .container > .section__list + .theme-gallery,
+    #process > .container > .type-subheading + .case-study-visual,
+    #process > .container > .type-subheading + .theme-gallery {
+      margin-top: var(--space-6);
+    }
+
+    #process > .container > .case-study-visual + .section__body,
+    #process > .container > .case-study-visual + .section__list,
+    #process > .container > .case-study-visual + .theme-gallery,
+    #process > .container > .theme-gallery + .section__body,
+    #process > .container > .theme-gallery + .section__list,
+    #process > .container > .theme-gallery + .case-study-visual {
+      margin-top: var(--space-6);
+    }
+
+    #process > .container > .case-study-visual + .type-subheading,
+    #process > .container > .theme-gallery + .type-subheading {
+      margin-top: var(--space-7);
+    }
+
+    #process .case-study-visual > .section__body {
+      margin-top: var(--space-4);
+    }
+
+    .theme-gallery__hint [data-lucide] {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .theme-gallery__hint {
+        display: flex;
+      }
+    }
+
+    .theme-gallery__viewport {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+
+    .theme-gallery__viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .theme-gallery__viewport {
+        cursor: grab;
+      }
+
+      .theme-gallery__viewport.is-dragging {
+        cursor: grabbing;
+        scroll-behavior: auto;
+        user-select: none;
+      }
+
+      .theme-gallery__viewport::before,
+      .theme-gallery__viewport::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 40px;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity var(--transition-default);
+      }
+
+      .theme-gallery__viewport::before {
+        left: 0;
+        background: linear-gradient(to right, rgba(11, 10, 16, 0.45), transparent);
+      }
+
+      .theme-gallery__viewport::after {
+        right: 0;
+        background: linear-gradient(to left, rgba(11, 10, 16, 0.45), transparent);
+      }
+
+      .theme-card--lavender .theme-gallery__viewport::before {
+        background: linear-gradient(to right, rgba(202, 200, 243, 0.9), transparent);
+      }
+
+      .theme-card--lavender .theme-gallery__viewport::after {
+        background: linear-gradient(to left, rgba(202, 200, 243, 0.9), transparent);
+      }
+
+      .theme-gallery__viewport.can-scroll-prev::before,
+      .theme-gallery__viewport.can-scroll-next::after {
+        opacity: 1;
+      }
+    }
+
+    .theme-gallery__track {
+      display: flex;
+      flex-wrap: nowrap;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .theme-gallery__slide {
+      flex: 0 0 auto;
+      margin: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: block;
+      background: transparent;
+    }
+
+    .theme-gallery__figure-title {
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      font-weight: 700;
+      line-height: 1.5;
+      margin: var(--space-4) 0 var(--space-5);
+      text-align: left;
+    }
+
+    .theme-card--night .theme-gallery__figure-title {
+      color: var(--color-violet-100);
+    }
+
+    .theme-card--lavender .theme-gallery__figure-title {
+      color: rgba(26, 25, 31, 0.75);
+    }
+
+    .theme-gallery__figure-label {
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .theme-card--lavender .theme-gallery__slide {
+      background: transparent;
+    }
+
+    .theme-gallery__slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+    }
+
+    .theme-gallery__btn {
+      display: inline-flex;
+      position: static;
+      grid-row: 1;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(202, 200, 243, 0.45);
+      background: var(--color-violet-500);
+      color: #ffffff;
+      cursor: pointer;
+      transition: var(--transition-default);
+    }
+
+    .theme-gallery__btn--prev { grid-column: 1; }
+    .theme-gallery__btn--next { grid-column: 3; }
+
+    .theme-card--lavender .theme-gallery__btn {
+      background: #1A191F;
+      color: #CAC8F3;
+      border-color: rgba(26, 25, 31, 0.35);
+    }
+
+    #process > .container > .theme-gallery .theme-gallery__btn,
+    .container > .theme-gallery .theme-gallery__btn,
+    .case-study-visual--night .theme-gallery__btn {
+      background: var(--color-violet-100);
+      color: var(--color-ink-900);
+      border-color: var(--color-violet-500);
+    }
+
+    .theme-gallery__btn:hover {
+      background: var(--color-bg-primary-hover);
+      color: #ffffff;
+    }
+
+    .theme-card--lavender .theme-gallery__btn:hover {
+      background: rgba(26, 25, 31, 0.95);
+      color: #CAC8F3;
+    }
+
+    #process > .container > .theme-gallery .theme-gallery__btn:hover,
+    .container > .theme-gallery .theme-gallery__btn:hover,
+    .case-study-visual--night .theme-gallery__btn:hover {
+      background: #ffffff;
+      color: var(--color-ink-900);
+      border-color: var(--color-violet-500);
+    }
+
+    .theme-gallery__btn:focus-visible {
+      outline: 2px solid var(--color-border-focus);
+      outline-offset: 2px;
+    }
+
+    .theme-gallery__btn [data-lucide] {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .theme-gallery__dots {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .theme-gallery__caption {
+      margin: var(--space-3) 0 0;
+    }
+
+    .theme-card--night .theme-gallery__caption {
+      color: rgba(209, 210, 224, 0.75);
+    }
+
+    .theme-card--lavender .theme-gallery__caption {
+      color: rgba(26, 25, 31, 0.75);
+    }
+
+    .theme-gallery__dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: var(--transition-default);
+      background: rgba(209, 210, 224, 0.35);
+    }
+
+    .theme-card--lavender .theme-gallery__dot {
+      background: rgba(26, 25, 31, 0.25);
+    }
+
+    .theme-gallery__dot.is-active {
+      background: var(--color-border-accent);
+      transform: scale(1.15);
+    }
+
+    .theme-card--lavender .theme-gallery__dot.is-active {
+      background: #1A191F;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-gallery__viewport {
+        scroll-behavior: auto;
+      }
+    }
+
+    .project-back {
+      padding-top: 0;
+      padding-bottom: var(--space-6);
+    }
+
+    .footer {
+      border-top: 1px solid var(--color-border-subtle);
+      padding: var(--space-6) 0;
+    }
+  
+
+    .theme-card__figure.theme-card__placeholder,
+    .case-study-visual .theme-card__placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-5);
+    }
+
+    .project-hero__media--image {
+      height: auto;
+      border-radius: var(--radius-image);
+      background: transparent;
+    }
+
+    .project-hero__media--image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    @media (max-width: 560px) {
+      :root {
+        --radius-image: 16px;
+      }
+    }
+
+    .case-study-visual .theme-card__placeholder,
+    #process .theme-card__placeholder,
+    #outcome .theme-card__placeholder {
+      aspect-ratio: 16 / 9;
+      margin: 0;
+      width: 100%;
+      background: rgba(202, 200, 243, 0.06);
+      border: 1px dashed rgba(202, 200, 243, 0.25);
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+    }
+
+    .theme-card--lavender .theme-card__figure.theme-card__placeholder {
+      aspect-ratio: 16 / 9;
+      margin: 0;
+      background: rgba(26, 25, 31, 0.08);
+      border: 1px dashed rgba(26, 25, 31, 0.25);
+      color: rgba(26, 25, 31, 0.70);
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+    }
+
+    .theme-card--lavender .theme-card__figure--contain.theme-card__placeholder {
+      aspect-ratio: auto;
+      min-height: 220px;
+      width: 68.4%;
+      margin-inline: auto;
+    }
+
+    #outcome > .container > .section__body + .case-study-visual,
+    #outcome > .container > .section__list + .case-study-visual,
+    #outcome > .container > .type-subheading + .case-study-visual {
+      margin-top: var(--space-6);
+    }
+
+    #outcome > .container > .case-study-visual + .section__body,
+    #outcome > .container > .case-study-visual + .section__list,
+    #outcome > .container > .case-study-visual + .case-study-visual {
+      margin-top: var(--space-6);
+    }
+
+    #outcome .case-study-visual > .section__body {
+      margin-top: var(--space-4);
+    }
+
+    #outcome > .container > .type-subheading {
+      margin-top: var(--space-7);
+      margin-bottom: var(--space-4);
+    }
+
+    #outcome > .container > .section__header + .type-subheading {
+      margin-top: 0;
+    }
+
+    #outcome > .container > .case-study-visual + .type-subheading {
+      margin-top: var(--space-7);
+    }
+
+  </style>
+
+  <style>
+    /* Content imagery — radius.image (20px; 16px below 560px) */
+    .project-hero__media,
+    .theme-card__figure:not(.theme-card__figure--contain),
+    .theme-gallery__slide {
+      overflow: hidden;
+      border-radius: var(--radius-image);
+    }
+
+    .project-hero__media img,
+    .theme-card__figure img,
+    .theme-card__placeholder,
+    .theme-gallery__slide img {
+      border-radius: var(--radius-image);
+    }
+
+    /* Hero, Figure carousels, and image grids hug each image — no letterbox or white frame */
+    .project-hero__media,
+    .project-hero__media--image,
+    .theme-gallery__frame,
+    .theme-gallery__viewport,
+    .theme-gallery__track,
+    .theme-gallery__slide,
+    .theme-card--lavender .theme-gallery__slide,
+    .theme-card__images,
+    .theme-card__figure {
+      background: transparent;
+    }
+
+    .theme-gallery__track {
+      align-items: flex-start;
+    }
+
+    .project-hero__media,
+    .theme-card__figure,
+    #process .theme-gallery__slide,
+    #solution .theme-gallery__slide {
+      display: block;
+      height: auto;
+      background: transparent;
+      overflow: hidden;
+      border-radius: var(--radius-image);
+    }
+
+    .project-hero__media img,
+    .theme-card__figure img,
+    #process .theme-gallery__slide img,
+    #solution .theme-gallery__slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      border-radius: var(--radius-image);
+    }
+
+    .section__table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-4);
+    }
+
+    /* Image frames hug the artwork. Viewport height stays script-controlled so mixed slide ratios do not letterbox. */
+    figure.project-hero__media,
+    figure.project-hero__media--image,
+    figure.theme-card__figure,
+    figure.theme-gallery__slide,
+    .theme-gallery__frame,
+    .theme-gallery__track,
+    .theme-card__images,
+    picture {
+      background: transparent !important;
+      padding: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: auto !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .theme-gallery__viewport {
+      background: transparent !important;
+      padding: 0 !important;
+      min-height: 0 !important;
+      aspect-ratio: auto !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    figure.project-hero__media img,
+    figure.theme-card__figure img,
+    figure.theme-gallery__slide img,
+    .project-hero__media img,
+    .theme-card__figure img,
+    .theme-gallery__slide img,
+    picture img {
+      background: transparent !important;
+      padding: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: auto !important;
+      display: block;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    figure.project-hero__media::before,
+    figure.project-hero__media::after,
+    figure.theme-card__figure::before,
+    figure.theme-card__figure::after,
+    figure.theme-gallery__slide::before,
+    figure.theme-gallery__slide::after,
+    .project-hero__media img::before,
+    .project-hero__media img::after,
+    .theme-gallery__slide img::before,
+    .theme-gallery__slide img::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    .section__table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-family: var(--font-body);
+      font-size: var(--type-body-sm);
+      line-height: 1.5;
+      color: var(--color-text-muted);
+    }
+
+    .section__table th,
+    .section__table td {
+      text-align: left;
+      vertical-align: top;
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .section__table th {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .section__table td strong {
+      color: var(--color-text-primary);
+    }
+
+    .theme-card--lavender .theme-card__body a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .theme-card--lavender .theme-card__body a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .section__list a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .section__list a:hover {
+      text-decoration-thickness: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="nav">
+    <div class="container nav__wrapper">
+      <div class="nav__inner">
+        <a href="../index.html" class="nav__wordmark" aria-label="mgriffin designs — home">
+          <img src="../assets/mgriffin-designs.png?v=final2" alt="mgriffin designs" width="144" height="48">
+        </a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu" id="nav-toggle">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+        <ul class="nav__menu" id="nav-menu" role="list">
+          <li><a href="../index.html" class="nav__link">Home</a></li>
+          <li><a href="../index.html#work" class="nav__link nav__link--active">Work</a></li>
+          <li><a href="../index.html#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="project-hero section">
+      <div class="container">
+        <h1 class="type-display-lg case-caps">Medopedia</h1>
+        <p class="project-hero__tagline type-subheading">Medical clarity for you and the ones you love.</p>
+        <p class="project-hero__summary type-body text-muted">Medopedia is a mobile health-literacy app designed to help patients and caregivers interpret lab results, connect symptoms with medications, and prepare questions for medical visits.</p>
+        <figure class="project-hero__media project-hero__media--image">
+          <img src="assets/medopedia-hero.png?v=6" alt="Medopedia mobile screens showing digital lab results, symptom tracking, and visit planning">
+        </figure>
+        <dl class="project-meta">
+          <div class="project-meta__item">
+            <dt class="project-meta__label type-label">Role</dt>
+            <dd class="project-meta__value type-body text-muted">UX Designer &amp; Researcher</dd>
+          </div>
+          <div class="project-meta__item">
+            <dt class="project-meta__label type-label">Timeline</dt>
+            <dd class="project-meta__value type-body text-muted">7 weeks · Fall 2026</dd>
+          </div>
+          <div class="project-meta__item">
+            <dt class="project-meta__label type-label">Team</dt>
+            <dd class="project-meta__value type-body text-muted">Solo Independent Project</dd>
+          </div>
+          <div class="project-meta__item project-meta__item--tools">
+            <dt class="project-meta__label type-label">Tools</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools" aria-label="Tools used">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/figma.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Figma</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/figjam.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">FigJam</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/google-forms.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Google Forms</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/google-meet.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Google Meet</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/otter.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Otter.ai</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/stark.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Stark</span>
+                </li>
+              </ul>
+            </dd>
+          </div>
+          <div class="project-meta__item project-meta__item--assets">
+            <dt class="project-meta__label type-label">UI Assets</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools project-tools--assets" aria-label="UI assets">
+                <li class="project-tool">
+                  <span class="project-tool__icon project-tool__icon--light">
+                    <img src="assets/icons/iconify.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Iconify</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/storyset.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Storyset</span>
+                </li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+        <p class="project-hero__actions">
+          <a href="https://www.figma.com/design/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=738-7158&amp;t=wthMYgyK9xRz35pB-1" class="btn btn--default btn--primary" target="_blank" rel="noopener noreferrer">
+            Figma Flows
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="challenge">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Challenge</h2>
+        </header>
+        <div class="demo-panel">
+          <div class="theme-card theme-card--lavender prose-card">
+            <div class="theme-card__body">
+              <p class="type-body">Patients and caregivers struggle to interpret dense medical reports and complex terminology, making it harder to distinguish side effects from symptoms or bring focused questions to rushed appointments.</p>
+              <ul class="section__list type-body">
+                <li><strong>Complex clinical language</strong> – Specialized terms are hard for non-clinicians to parse.</li>
+                <li><strong>Impenetrable lab results</strong> – Raw values lack visual context and normal-range cues.</li>
+                <li><strong>Causality confusion</strong> – Users struggle to separate medication side effects from evolving symptoms.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Process</h2>
+        </header>
+
+        <h3 class="type-subheading">Research &amp; discovery</h3>
+        <p class="section__body type-body text-muted">While supervising the library at Baptist Health Sciences University for nearly five years, I earned my Level II Consumer Health Information Specialist (CHIS) certification and saw firsthand how overwhelming complex medical databases can be, even for doctoral-level nursing students. That insight inspired Medopedia: everyday patients deserve an intuitive interface that translates confusing clinical evidence into clear, individualized health insights.</p>
+        <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 1.</span> Research overview, exploratory findings &amp; affinity synthesis</p>
+        <div class="theme-gallery" data-gallery>
+          <p class="theme-gallery__hint type-caption">
+            <i data-lucide="move-horizontal" aria-hidden="true"></i>
+            Swipe or drag to browse
+          </p>
+          <div class="theme-gallery__frame">
+            <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Research overview, exploratory findings, and affinity synthesis" aria-roledescription="carousel">
+              <div class="theme-gallery__track">
+                      <figure class="theme-gallery__slide" data-caption="Making clinical evidence accessible: CHIS librarian framing and Pew Research benchmarks.">
+                        <img src="assets/medopedia-research-collage.png?v=7" alt="Research and discovery slide titled Making Clinical Evidence Accessible, with CHIS-certified medical librarian background and Pew Research Center 2026 findings that 72% of Americans want health information that is easy to understand and 54% have difficulty determining which information to trust.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Target participants, key findings, and participant quotes from exploratory interviews.">
+                        <img src="assets/medopedia-exploratory-research.png?v=6" alt="Exploratory research slide with target participants, key findings, and participant quotes from interviews with adult family health decision makers and caregivers.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Affinity mapping across authority, lab confusion, and side effects.">
+                        <img src="assets/medopedia-affinity-map.png?v=7" alt="Affinity map grouping interview insights across authority, lab confusion, and side effects.">
+                      </figure>
+              </div>
+            </div>
+            <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="theme-gallery__caption type-body" aria-live="polite"></p>
+          <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
+        </div>
+        <p class="section__body type-body text-muted"><a href="https://drive.google.com/drive/folders/1-54WZKmWwJ_Il70gDy8yqDIfgo3xL5xK?usp=drive_link" target="_blank" rel="noopener noreferrer">View exploratory research questions, interview transcripts, and key findings.</a></p>
+
+        <h3 class="type-subheading">Competitive analysis</h3>
+        <p class="section__body type-body text-muted">Audited four adjacent health and caregiving tools to spot gaps in plain-language translation and multi-user care:</p>
+        <div class="section__table-wrap">
+          <table class="section__table">
+            <thead>
+              <tr>
+                <th scope="col">App</th>
+                <th scope="col">Strengths</th>
+                <th scope="col">Key Gaps for Medopedia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Carrot Care</strong></td>
+                <td>Lab upload/interpretation, critical-value flags, doctor questions, lifestyle prompts</td>
+                <td>No medication, symptom, or side-effect logging; no dual caregiver profile</td>
+              </tr>
+              <tr>
+                <td><strong>Medisafe</strong></td>
+                <td>Rx uploads, reminders, interaction checks, symptom &amp; biometric logs</td>
+                <td>No lab interpretation, lifestyle survey, auto-generated questions, or dual caregiver profile</td>
+              </tr>
+              <tr>
+                <td><strong>Guava</strong></td>
+                <td>Meds, conditions, vitals, records, notes, auto-generated questions</td>
+                <td>No plain-language jargon/lab translation; dual caregiver profile requires a $78/yr plan</td>
+              </tr>
+              <tr>
+                <td><strong>ianacare</strong></td>
+                <td>Shared calendars, task delegation, care-recipient support</td>
+                <td>No lab upload/interpretation, med/side-effect tracking, or auto-generated questions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 2.</span> Competitive analysis slides</p>
+        <div class="theme-gallery theme-gallery--pair">
+          <div class="theme-gallery-pair" role="group" aria-label="Competitive analysis slides">
+            <div class="theme-gallery-pair__item">
+              <figure class="theme-gallery__slide" data-caption="Guava and ianacare comparison.">
+                <img src="assets/medopedia-competitive-1.png?v=6" alt="Competitive analysis slide comparing Guava and ianacare strengths and gaps for lab interpretation, caregiver profiles, and auto-generated doctor questions.">
+              </figure>
+              <p class="theme-gallery__caption type-body">Guava and ianacare comparison.</p>
+            </div>
+            <div class="theme-gallery-pair__item">
+              <figure class="theme-gallery__slide" data-caption="Carrot Care and Medisafe comparison.">
+                <img src="assets/medopedia-competitive-2.png?v=6" alt="Competitive analysis slide comparing Carrot Care and Medisafe strengths and gaps for medication, symptom, and side-effect logging plus dual caregiver profiles.">
+              </figure>
+              <p class="theme-gallery__caption type-body">Carrot Care and Medisafe comparison.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="type-subheading">Personas, IA &amp; lo-fi iteration</h3>
+        <p class="section__body type-body text-muted">I mapped five core user flows, focusing closely on how users navigate lab reports. From there, I developed 25 low-fidelity sketches and validated them with three participants in 25- to 30-minute sessions.</p>
+        <p class="section__body type-body text-muted">To ground the design in real patient needs, I developed user personas capturing the most common frustrations people face when reading medical information. These profiles guided every decision around plain language, navigation, and how lab results are presented.</p>
+        <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 3.</span> Personas</p>
+        <div class="theme-gallery theme-gallery--pair">
+          <div class="theme-gallery-pair" role="group" aria-label="Medopedia personas">
+            <div class="theme-gallery-pair__item">
+              <figure class="theme-gallery__slide" data-caption="Marcus Johnson, 56: A proactive patient who wants clear explanations of his symptoms, labs, and medications.">
+                <img src="assets/persona-marcus.png?v=7" alt="Persona slide for Marcus Johnson, 56, The Proactive Patient, covering bio, goals, frustrations, and a quote about differentiating overlapping symptoms.">
+              </figure>
+              <p class="theme-gallery__caption type-body"><strong>Marcus Johnson, 56:</strong> A proactive patient who wants clear explanations of his symptoms, labs, and medications.</p>
+            </div>
+            <div class="theme-gallery-pair__item">
+              <figure class="theme-gallery__slide" data-caption="Debra Taylor, 70: A dual caregiver balancing her own health with care for her aging father.">
+                <img src="assets/persona-debra.png?v=7" alt="Persona slide for Debra Taylor, 70, Dual Caregiver, covering bio, goals, frustrations, and caregiving context.">
+              </figure>
+              <p class="theme-gallery__caption type-body"><strong>Debra Taylor, 70:</strong> A dual caregiver balancing her own health with care for her aging father.</p>
+            </div>
+          </div>
+        </div>
+        <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 4.</span> Flows &amp; lo-fi fixes</p>
+        <div class="theme-gallery" data-gallery>
+          <p class="theme-gallery__hint type-caption">
+            <i data-lucide="move-horizontal" aria-hidden="true"></i>
+            Swipe or drag to browse
+          </p>
+          <div class="theme-gallery__frame">
+            <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Flows and lo-fi fixes" aria-roledescription="carousel">
+              <div class="theme-gallery__track">
+                      <figure class="theme-gallery__slide" data-caption="Five core screens and information architecture breakdown.">
+                        <img src="assets/medopedia-ia-screens.png?v=6" alt="Ideation and information architecture slide identifying five main screens: Unified Health Dashboard, Digitized Lab Reports Analyzer, Physician Visit Planner, Symptom and Side Effect Log, and Customized Lifestyle Planner.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Five core user flows and /lab_report decision logic.">
+                        <img src="assets/medopedia-user-flows.png?v=6" alt="User flows diagram showing five core user flows and /lab_report decision logic.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Early sketching and 25-concept exploration.">
+                        <img src="assets/medopedia-sketches.png?v=7" alt="Early sketching board showing 25-concept exploration for Medopedia.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Lo-fi before/after slide 1: moving the profile icon out of scroll/bottom-right.">
+                        <img src="assets/medopedia-lofi-before-after-1.png?v=6" alt="Lo-fi before and after slide 1 showing the profile icon moved out of the scroll area and bottom-right placement.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Lo-fi before/after slide 2: clickable medical terms, info icons, and medication popups.">
+                        <img src="assets/medopedia-lofi-before-after-2png.png?v=6" alt="Lo-fi before and after slide 2 adding clickable medical terms, info icons, and medication popups.">
+                      </figure>
+              </div>
+            </div>
+            <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="theme-gallery__caption type-body" aria-live="polite"></p>
+          <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
+        </div>
+
+        <h3 class="type-subheading">Design system &amp; accessibility</h3>
+        <p class="section__body type-body text-muted">Built around SF Pro Rounded for warmth, clinical teal (<code>#03CAAF</code>) and purple (<code>#581C87</code>) tokens, a 4-column mobile grid (16px margin, 20px gutter), and Stark contrast verification (APCA <code>-68</code> on large headers).</p>
+        <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 5.</span> Tokens &amp; contrast audit</p>
+        <div class="theme-gallery" data-gallery>
+          <p class="theme-gallery__hint type-caption">
+            <i data-lucide="move-horizontal" aria-hidden="true"></i>
+            Swipe or drag to browse
+          </p>
+          <div class="theme-gallery__frame">
+            <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Tokens and contrast audit" aria-roledescription="carousel">
+              <div class="theme-gallery__track">
+                      <figure class="theme-gallery__slide" data-caption="Mood board inspired by The Wild Beneath, pairing clinical teal and purple tones.">
+                        <img src="assets/medopedia-moodboard.png?v=6" alt="Design system mood board inspired by The Wild Beneath, pairing Clinical teal #03CAAF as the primary color and Pastel purple #581C87 as the secondary color.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Color palette, typography scale, and component tokens.">
+                        <img src="assets/medopedia-tokens.png?v=3" alt="Design system tokens slide showing gray, system positive, system negative, and semantic color scales with body and heading typography sizes.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Stark APCA contrast check.">
+                        <img src="assets/medopedia-stark-audit.png?v=6" alt="Stark APCA contrast audit slide for Medopedia type and interface colors.">
+                      </figure>
+              </div>
+            </div>
+            <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="theme-gallery__caption type-body" aria-live="polite"></p>
+          <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solution">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Solution</h2>
+        </header>
+        <div class="demo-panel">
+          <div class="theme-card theme-card--lavender prose-card">
+            <div class="theme-card__body">
+              <h3 class="type-subheading">How might we help patients and caregivers turn lab results, symptoms, and medication notes into clear action before medical visits?</h3>
+              <p class="type-body">Validated across 4 hi-fi participants (17-minute average): <strong>97.5/100 AVG SUS</strong> (Grade A+), <strong>100% task completion</strong>, and SEQ scores (1–7) of <strong>7</strong> (Upload Labs), <strong>7</strong> (Add Questions to Planner), <strong>6.25</strong> (Switch Profiles), and <strong>7</strong> (Doctor Planner).</p>
+              <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 6.</span> Hi-fi designs &amp; testing</p>
+        <div class="theme-gallery" data-gallery>
+          <p class="theme-gallery__hint type-caption">
+            <i data-lucide="move-horizontal" aria-hidden="true"></i>
+            Swipe or drag to browse
+          </p>
+          <div class="theme-gallery__frame">
+            <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Hi-fi designs and testing" aria-roledescription="carousel">
+              <div class="theme-gallery__track">
+                      <figure class="theme-gallery__slide" data-caption="High-fidelity lab usability testing flow and interactions.">
+                        <img src="assets/medopedia-hifi-lab-testing.png?v=6" alt="Hi-fi design and testing slide with four core user flows, testing details for 4 participants and a 17-minute average, and key findings on SEQ scores and visual hierarchy.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Color-coded TSH results, digital reports history, and doctor planner.">
+                        <img src="assets/medopedia-hifi-lab-planner.png?v=3" alt="Hi-fi design slide showing color-coded TSH lab results, digital reports history, doctor planner screens, and findings about profile switching.">
+                      </figure>
+                      <figure class="theme-gallery__slide" data-caption="Test results including SUS scores, UEQ scores, and task completion.">
+                        <img src="assets/medopedia-hifi-survey.png?v=6" alt="Hi-fi testing results slide with average SUS score 97.5 out of 100, 100% task completion, participant quotes, and SEQ scores by user flow.">
+                      </figure>
+              </div>
+            </div>
+            <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="theme-gallery__caption type-body" aria-live="polite"></p>
+          <div class="theme-gallery__dots" role="tablist" aria-label="Gallery images"></div>
+        </div>
+              <p class="type-body"><a href="https://drive.google.com/drive/folders/1oRQnQFwSV0SHtZ2Uj8ks5f3vaePd8o69?usp=sharing" target="_blank" rel="noopener noreferrer">Review high-fi research questions, interview transcripts, and key findings</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deployment">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Deployment</h2>
+        </header>
+        <p class="section__body type-body text-muted">Access Prototypes:</p>
+        <ul class="section__list type-body text-muted">
+          <li><a href="https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=929-19593&amp;viewport=148%2C1040%2C0.26&amp;t=vJpOuXb6qsITkWrA-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=929%3A19593&amp;show-proto-sidebar=1&amp;page-id=" target="_blank" rel="noopener noreferrer">Launch User Flow #1 (Upload Lab Results)</a></li>
+          <li><a href="https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=889-4149&amp;viewport=180%2C637%2C0.17&amp;t=HgMYGFvPwxhmfPZa-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=889%3A4149&amp;show-proto-sidebar=1&amp;page-id=" target="_blank" rel="noopener noreferrer">Launch User Flow #2 (Add Symptoms/Questions)</a></li>
+          <li><a href="https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=929-19238&amp;viewport=74%2C695%2C0.29&amp;t=Aq1bEKIn5fS3Anqu-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=929%3A19238&amp;show-proto-sidebar=1&amp;page-id=" target="_blank" rel="noopener noreferrer">Launch User Flow #3 (Switch User Profile)</a></li>
+          <li><a href="https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=929-20178&amp;viewport=98%2C327%2C0.29&amp;t=7hN26fSL9oAkhbLX-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=929%3A20178&amp;show-proto-sidebar=1&amp;page-id=" target="_blank" rel="noopener noreferrer">Launch User Flow #4 (Navigate Doctor Planner Tool)</a></li>
+        </ul>
+        <p class="project-hero__actions">
+          <a href="https://www.figma.com/design/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=738-7158&amp;t=wthMYgyK9xRz35pB-1" class="btn btn--default btn--primary" target="_blank" rel="noopener noreferrer">
+            Figma Flows
+          </a>
+          <a href="https://drive.google.com/file/d/1bhGjQHWMtDziSN7t3JgDTKffOPQGYrAt/view?usp=sharing" class="btn btn--default btn--secondary" target="_blank" rel="noopener noreferrer">
+            Open Slide Deck
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="reflection">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="type-display-md case-caps">Reflection</h2>
+        </header>
+        <p class="section__body type-body text-muted">What worked best wasn't adding more health tracking—it was subtracting clinical friction. Translating jargon into scannable summaries and doctor-visit checklists bridged the gap between raw lab data and real-world care conversations. My biggest takeaway from testing was how quickly small signifiers matter for older or dual-role caregivers: the 6.25/7 SEQ dip on profile switching showed that even a clean layout breaks down when an action relies on icon memory alone. In the next pass, I'd pair an explicit "Change user" text label with clearer active-profile confirmation and re-run a brief moderated check with caregivers.</p>
+      </div>
+    </section>
+
+    <section class="section project-back">
+      <div class="container">
+        <a href="../index.html#work" class="btn btn--default btn--secondary">Back to Featured Projects</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="type-caption text-muted">&copy; 2026 Molly Griffin. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+      const viewport = gallery.querySelector('.theme-gallery__viewport');
+      const track = gallery.querySelector('.theme-gallery__track');
+      const slides = Array.from(gallery.querySelectorAll('.theme-gallery__slide'));
+      const prevBtn = gallery.querySelector('.theme-gallery__btn--prev');
+      const nextBtn = gallery.querySelector('.theme-gallery__btn--next');
+      const dotsContainer = gallery.querySelector('.theme-gallery__dots');
+      const captionEl = gallery.querySelector('.theme-gallery__caption');
+      if (!viewport || slides.length === 0) return;
+
+      let activeIndex = 0;
+      let slideWidth = 0;
+      let dragStartX = 0;
+      let dragScrollLeft = 0;
+      let isDragging = false;
+      let touchStartX = 0;
+      let scrollSnapTimer;
+
+      if (dotsContainer) {
+        slides.forEach((_, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'theme-gallery__dot' + (index === 0 ? ' is-active' : '');
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `Image ${index + 1} of ${slides.length}`);
+          dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+          dot.addEventListener('click', () => goTo(index));
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.theme-gallery__dot')) : [];
+
+      function layoutSlides() {
+        slideWidth = Math.round(viewport.clientWidth);
+        if (slideWidth <= 0) return;
+        slides.forEach((slide) => {
+          slide.style.flex = `0 0 ${slideWidth}px`;
+          slide.style.width = `${slideWidth}px`;
+        });
+        if (track) {
+          track.style.width = `${slideWidth * slides.length}px`;
+        }
+        syncViewportHeight();
+      }
+
+      function syncViewportHeight() {
+        const slide = slides[activeIndex];
+        if (!slide) return;
+        const height = Math.round(slide.getBoundingClientRect().height);
+        if (height > 0) {
+          viewport.style.height = `${height}px`;
+        }
+      }
+
+      function refreshGallery() {
+        layoutSlides();
+        goTo(activeIndex);
+        updateState();
+      }
+
+      function slideOffset(index) {
+        return index * slideWidth;
+      }
+
+      function snapToActiveSlide() {
+        if (isDragging || slideWidth <= 0) return;
+        const target = slideOffset(activeIndex);
+        if (Math.abs(viewport.scrollLeft - target) > 1) {
+          viewport.scrollLeft = target;
+        }
+      }
+
+      function goTo(index) {
+        activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+        const target = slideOffset(activeIndex);
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) {
+          viewport.scrollLeft = target;
+          updateState();
+          return;
+        }
+        viewport.scrollTo({ left: target, behavior: 'smooth' });
+      }
+
+      function updateState() {
+        if (slideWidth <= 0) return;
+        activeIndex = Math.round(viewport.scrollLeft / slideWidth);
+        activeIndex = Math.max(0, Math.min(activeIndex, slides.length - 1));
+
+        dots.forEach((dot, index) => {
+          const isActive = index === activeIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-selected', String(isActive));
+        });
+
+        viewport.classList.toggle('can-scroll-prev', activeIndex > 0);
+        viewport.classList.toggle('can-scroll-next', activeIndex < slides.length - 1);
+        syncViewportHeight();
+
+        if (captionEl) {
+          const caption = slides[activeIndex]?.dataset.caption || '';
+          captionEl.textContent = caption;
+          captionEl.hidden = !caption;
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+
+      viewport.addEventListener('scroll', () => {
+        updateState();
+        clearTimeout(scrollSnapTimer);
+        scrollSnapTimer = setTimeout(snapToActiveSlide, 80);
+      }, { passive: true });
+      window.addEventListener('resize', refreshGallery);
+
+      viewport.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          goTo(activeIndex - 1);
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          goTo(activeIndex + 1);
+        }
+      });
+
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse') {
+          isDragging = true;
+          dragStartX = event.clientX;
+          dragScrollLeft = viewport.scrollLeft;
+          viewport.classList.add('is-dragging');
+          viewport.setPointerCapture(event.pointerId);
+        }
+      });
+
+      viewport.addEventListener('pointermove', (event) => {
+        if (!isDragging) return;
+        const delta = event.clientX - dragStartX;
+        viewport.scrollLeft = dragScrollLeft - delta;
+      });
+
+      function endDrag(event) {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
+        if (event.pointerId !== undefined && viewport.hasPointerCapture(event.pointerId)) {
+          viewport.releasePointerCapture(event.pointerId);
+        }
+        const targetIndex = slideWidth > 0 ? Math.round(viewport.scrollLeft / slideWidth) : activeIndex;
+        goTo(targetIndex);
+      }
+
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      viewport.addEventListener('touchstart', (event) => {
+        touchStartX = event.touches[0].clientX;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', (event) => {
+        const delta = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(delta) > 40) {
+          goTo(activeIndex + (delta < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      gallery.querySelectorAll('img').forEach((img) => {
+        if (!img.complete) {
+          img.addEventListener('load', refreshGallery, { once: true });
+        }
+      });
+
+      refreshGallery();
+      requestAnimationFrame(refreshGallery);
+      window.addEventListener('load', refreshGallery);
+    });
+
+    const prototypeVideo = document.querySelector('#solution .solution-prototype video');
+    if (prototypeVideo) {
+      prototypeVideo.muted = true;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        prototypeVideo.pause();
+        prototypeVideo.removeAttribute('autoplay');
+      } else {
+        prototypeVideo.play().catch(() => {});
+      }
+    }
+
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      const icon = toggle.querySelector('[data-lucide]');
+      icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    menu.querySelectorAll('.nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+          menu.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open menu');
+          const icon = toggle.querySelector('[data-lucide]');
+          icon.setAttribute('data-lucide', 'menu');
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

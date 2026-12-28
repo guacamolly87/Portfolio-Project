@@ -479,6 +479,10 @@
     }
 
     .project-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
       margin-top: var(--space-5);
     }
 
@@ -1677,6 +1681,24 @@
                   </span>
                   <span class="project-tool__name type-caption text-muted">Grok Build</span>
                 </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/html.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">HTML</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/javascript.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">JavaScript</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/github.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Git/GitHub</span>
+                </li>
               </ul>
             </dd>
           </div>
@@ -1700,6 +1722,11 @@
             </dd>
           </div>
         </dl>
+        <p class="project-hero__actions">
+          <a href="https://leaf-and-loan-library.netlify.app/" class="btn btn--default btn--primary" target="_blank" rel="noopener noreferrer">
+            Open published app
+          </a>
+        </p>
       </div>
     </section>
 
@@ -1880,7 +1907,8 @@
               <div class="solution-features">
                 <figure class="solution-prototype">
                   <div class="solution-prototype__phone">
-                    <video autoplay loop muted playsinline preload="metadata" src="./leaf-loan-demo.mov" aria-label="Interactive prototype walkthrough of the Leaf and Loan Library app">
+                    <video autoplay loop muted playsinline preload="metadata" aria-label="Interactive prototype walkthrough of the Leaf and Loan Library app">
+                      <source src="./leaf-loan-demo.mp4" type="video/mp4">
                       Your browser does not support the video tag.
                     </video>
                   </div>
@@ -1945,6 +1973,9 @@
         <p class="project-hero__actions">
           <a href="https://leaf-and-loan-library.netlify.app/" class="btn btn--default btn--primary" target="_blank" rel="noopener noreferrer">
             Open published app
+          </a>
+          <a href="https://drive.google.com/file/d/1yrnVuNGnGShVKh4y8VnFBh7-KB6LSFv2/preview" class="btn btn--default btn--secondary" target="_blank" rel="noopener noreferrer">
+            View full slide deck
           </a>
         </p>
       </div>

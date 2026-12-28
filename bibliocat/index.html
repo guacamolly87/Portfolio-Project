@@ -398,7 +398,7 @@
     @media (min-width: 768px) {
       .project-meta {
         display: grid;
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--space-6) var(--space-8);
         text-align: left;
       }
@@ -414,7 +414,88 @@
     }
 
     .project-meta__value {
-      margin-top: var(--space-1);
+      margin: var(--space-1) 0 0;
+    }
+
+    .project-meta__item--tools,
+    .project-meta__item--assets {
+      flex: 1 1 100%;
+    }
+
+    .project-meta__item--assets {
+      order: 1;
+    }
+
+    @media (min-width: 768px) {
+      .project-meta__item--assets {
+        grid-column: 1;
+        grid-row: 2;
+        order: 0;
+      }
+
+      .project-meta__item--tools {
+        grid-column: 2 / -1;
+        grid-row: 2;
+      }
+    }
+
+    .project-tools {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-5);
+      max-width: 26rem;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-tools--assets {
+      grid-template-columns: repeat(2, minmax(0, 7.5rem));
+      max-width: 16rem;
+    }
+
+    @media (min-width: 768px) {
+      .project-tools--assets {
+        grid-template-columns: minmax(0, 7.5rem);
+        max-width: 7.5rem;
+      }
+    }
+
+    .project-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .project-tool__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .project-tool__icon img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .project-tool__icon--light {
+      background: var(--color-violet-100);
+      border-radius: var(--radius-md);
+    }
+
+    .project-tool__icon--light img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .project-tool__name {
+      max-width: 7.5rem;
     }
 
     .project-hero__actions {
@@ -1263,12 +1344,70 @@
             <dd class="project-meta__value type-body text-muted">1 week · 2026</dd>
           </div>
           <div class="project-meta__item">
-            <dt class="project-meta__label type-label">Tools</dt>
-            <dd class="project-meta__value type-body text-muted">React, Tailwind CSS, JavaScript, Figma, Flaticon, Netlify, Gemini, Git/GitHub</dd>
-          </div>
-          <div class="project-meta__item">
             <dt class="project-meta__label type-label">Team</dt>
             <dd class="project-meta__value type-body text-muted">Solo independent project</dd>
+          </div>
+          <div class="project-meta__item project-meta__item--tools">
+            <dt class="project-meta__label type-label">Tools</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools" aria-label="Tools used">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/react.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">React</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/javascript.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">JavaScript</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/figma.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Figma</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/netlify.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Netlify</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/gemini.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Gemini</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/github.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Git/GitHub</span>
+                </li>
+              </ul>
+            </dd>
+          </div>
+          <div class="project-meta__item project-meta__item--assets">
+            <dt class="project-meta__label type-label">UI Assets</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools project-tools--assets" aria-label="UI assets">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/flaticon.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Flaticon</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/tailwind.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Tailwind CSS</span>
+                </li>
+              </ul>
+            </dd>
           </div>
         </dl>
         <p class="project-hero__actions">

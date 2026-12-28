@@ -364,26 +364,32 @@
     }
 
     .project-meta {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-5);
       margin-top: var(--space-6);
     }
 
     .project-meta__item {
-      min-width: 140px;
+      min-width: 0;
+    }
+
+    .project-meta__item:first-child,
+    .project-meta__item--tools,
+    .project-meta__item--ui-tools,
+    .project-meta__item--assets {
+      grid-column: 1 / -1;
     }
 
     @media (min-width: 768px) {
       .project-meta {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--space-6) var(--space-8);
         text-align: left;
       }
 
-      .project-meta__item {
-        min-width: 0;
+      .project-meta__item:first-child {
+        grid-column: auto;
       }
     }
 
@@ -394,6 +400,77 @@
 
     .project-meta__value {
       margin-top: var(--space-1);
+    }
+
+    .project-tools {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-5);
+      max-width: 26rem;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-tools--ui,
+    .project-tools--assets {
+      grid-template-columns: repeat(2, minmax(0, 7.5rem));
+      max-width: 16rem;
+    }
+
+    @media (min-width: 1024px) {
+      .project-meta__item--tools,
+      .project-meta__item--ui-tools,
+      .project-meta__item--assets {
+        grid-column: auto;
+      }
+
+      .project-tools,
+      .project-tools--ui,
+      .project-tools--assets {
+        grid-template-columns: repeat(2, minmax(0, 7.5rem));
+        max-width: 16rem;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .project-tools {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 26rem;
+      }
+
+      .project-tools--ui,
+      .project-tools--assets {
+        grid-template-columns: repeat(2, minmax(0, 7.5rem));
+        max-width: 16rem;
+      }
+    }
+
+    .project-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .project-tool__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .project-tool__icon img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .project-tool__name {
+      max-width: 7.5rem;
     }
 
     .project-hero__actions {
@@ -850,6 +927,10 @@
       margin-top: var(--space-7);
     }
 
+    #process > .container > .case-study-visual .theme-card__figure--contain img {
+      width: 100%;
+    }
+
     #process > .container > .section__list {
       margin-top: var(--space-4);
     }
@@ -1179,12 +1260,71 @@
             <dd class="project-meta__value type-body text-muted">2 weeks · 2026</dd>
           </div>
           <div class="project-meta__item">
-            <dt class="project-meta__label type-label">Tools</dt>
-            <dd class="project-meta__value type-body text-muted">HTML/CSS, JavaScript, Tailwind CSS, Cursor, Lucid icons, Unsplash API, and Git/GitHub</dd>
-          </div>
-          <div class="project-meta__item">
             <dt class="project-meta__label type-label">Team</dt>
             <dd class="project-meta__value type-body text-muted">Solo independent project</dd>
+          </div>
+          <div class="project-meta__item project-meta__item--tools">
+            <dt class="project-meta__label type-label">Tools</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools" aria-label="Tools used">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/cursor.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Cursor</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/unsplash.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Unsplash API</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/github.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Git/GitHub</span>
+                </li>
+              </ul>
+            </dd>
+          </div>
+          <div class="project-meta__item project-meta__item--ui-tools">
+            <dt class="project-meta__label type-label">UI Tools</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools project-tools--ui" aria-label="UI tools">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/html-css.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">HTML/CSS</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/javascript.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">JavaScript</span>
+                </li>
+              </ul>
+            </dd>
+          </div>
+          <div class="project-meta__item project-meta__item--assets">
+            <dt class="project-meta__label type-label">UI Assets</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools project-tools--assets" aria-label="UI assets">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/lucide.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Lucid icons</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/tailwind.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Tailwind CSS</span>
+                </li>
+              </ul>
+            </dd>
           </div>
         </dl>
         <p class="project-hero__actions">
@@ -1223,7 +1363,7 @@
         <p class="section__body type-body text-muted">I began by establishing a site map comprised of four main pages: home (/), new (/new), my plants (/my_plants), and the leaf library (/library). I used Vibe coding to build out these sections.</p>
         <div class="case-study-visual case-study-visual--night">
           <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 1.</span> Application site map</p>
-          <figure class="theme-card__figure theme-card__figure--full-width">
+          <figure class="theme-card__figure theme-card__figure--contain">
             <img src="assets/site-map-plant-watering.png" alt="Site map for the Glass Botanist app showing home, new plant, my plants, and leaf library pages">
           </figure>
         </div>
