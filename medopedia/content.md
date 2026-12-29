@@ -17,29 +17,37 @@ team: "Solo Independent Project"
 
 ## Challenge
 
-Patients and caregivers struggle to interpret dense medical reports and complex terminology, making it harder to distinguish side effects from symptoms or bring focused questions to rushed appointments.
+Consumers often turn to digital search platforms to research symptoms, diagnoses, and medical treatment options. In fact, a recent Pew research study by Pasquini et al. (2026) reported that “about a third (36%) of Americans say they get health information from social media at least sometimes, and 22% say this about artificial intelligence (AI) chatbots,” although most of these individuals tend to be younger adults.
 
-- **Complex clinical language** – Specialized terms are hard for non-clinicians to parse.
-- **Impenetrable lab results** – Raw values lack visual context and normal-range cues.
-- **Causality confusion** – Users struggle to separate medication side effects from evolving symptoms.
+Insert image:
+- `assets/medopedia-research-collage.png` — Making clinical evidence accessible: CHIS librarian framing and Pew Research benchmarks
+
+Furthermore, “Most Americans come across conflicting health information. And when they do, 54% say it is at least somewhat difficult to know which information to trust” (Pasquini et al., 2026). To me, this presents a unique opportunity: to develop a free mobile application that provides unbiased, trustworthy medical information that is conveyed using plain, accessible language.
+
+Insert image:
+- `assets/medopedia-problem-statment.png` — Problem statement: patients and caregivers struggle to interpret dense medical reports and complex terminology, with three pillars for language, lab results, and causality.
 
 <!-- theme: lavender -->
 
 ## Process
 
-### Research & discovery
-While supervising the library at Baptist Health Sciences University for nearly five years, I earned my Level II Consumer Health Information Specialist (CHIS) certification and saw firsthand how overwhelming complex medical databases can be, even for doctoral-level nursing students. That insight inspired Medopedia: everyday patients deserve an intuitive interface that translates confusing clinical evidence into clear, individualized health insights.
+### Exploratory Research
 
-**Figure 1.** Research overview, exploratory findings & affinity synthesis
+The goals of my exploratory research included the following:
+
+- Determine what platforms individuals use to seek health information online, as well as what does and does not work well when doing so.
+- Test if my current assumptions are correct - do people know how to effectively evaluate health information online or lack confidence when approaching health care providers with questions?
+- Collect stories from users about seeking health information online to assess which features should be prioritized when developing the Medopedia app.
+
+**Figure 1.** Exploratory findings & affinity synthesis
 Insert scrollable gallery with:
-- `medopedia-research-collage.png` — Making clinical evidence accessible: CHIS librarian framing and Pew Research benchmarks
 - `medopedia-exploratory-research.png` — Target participants, key findings, and participant quotes from exploratory interviews
 - `medopedia-affinity-map.png` — Affinity mapping across authority, lab confusion, and side effects
 
 [View exploratory research questions, interview transcripts, and key findings.](https://drive.google.com/drive/folders/1-54WZKmWwJ_Il70gDy8yqDIfgo3xL5xK?usp=drive_link)
 
 ### Competitive analysis
-Audited four adjacent health and caregiving tools to spot gaps in plain-language translation and multi-user care:
+Furthermore, I audited four adjacent health and caregiving tools to spot gaps in plain-language translation and multi-user care:
 
 | App | Strengths | Key Gaps for Medopedia |
 | --- | --- | --- |

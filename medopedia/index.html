@@ -628,6 +628,10 @@
       margin-top: var(--space-6);
     }
 
+    .prose-card .theme-card__body > p.type-body + .theme-card__figure {
+      margin-top: var(--space-6);
+    }
+
     .demo-panel {
       background: transparent;
       border: none;
@@ -1704,12 +1708,14 @@
         <div class="demo-panel">
           <div class="theme-card theme-card--lavender prose-card">
             <div class="theme-card__body">
-              <p class="type-body">Patients and caregivers struggle to interpret dense medical reports and complex terminology, making it harder to distinguish side effects from symptoms or bring focused questions to rushed appointments.</p>
-              <ul class="section__list type-body">
-                <li><strong>Complex clinical language</strong> – Specialized terms are hard for non-clinicians to parse.</li>
-                <li><strong>Impenetrable lab results</strong> – Raw values lack visual context and normal-range cues.</li>
-                <li><strong>Causality confusion</strong> – Users struggle to separate medication side effects from evolving symptoms.</li>
-              </ul>
+              <p class="type-body">Consumers often turn to digital search platforms to research symptoms, diagnoses, and medical treatment options. In fact, a recent Pew research study by Pasquini et al. (2026) reported that “about a third (36%) of Americans say they get health information from social media at least sometimes, and 22% say this about artificial intelligence (AI) chatbots,” although most of these individuals tend to be younger adults.</p>
+              <figure class="theme-card__figure theme-card__figure--slide">
+                <img src="assets/medopedia-research-collage.png?v=8" alt="Research and discovery slide titled Making Clinical Evidence Accessible, with CHIS-certified medical librarian background and Pew Research Center 2026 findings that 72% of Americans want health information that is easy to understand and 54% have difficulty determining which information to trust.">
+              </figure>
+              <p class="type-body">Furthermore, “Most Americans come across conflicting health information. And when they do, 54% say it is at least somewhat difficult to know which information to trust” (Pasquini et al., 2026). To me, this presents a unique opportunity: to develop a free mobile application that provides unbiased, trustworthy medical information that is conveyed using plain, accessible language.</p>
+              <figure class="theme-card__figure theme-card__figure--slide">
+                <img src="assets/medopedia-problem-statment.png?v=1" alt="Problem statement slide. Patients and caregivers struggle to interpret dense medical reports and complex medical terminology. Without plain-language translation tools, users are uncertain about their care plans and leave rushed doctor's visits with unanswered questions. Three problem areas: 1. Language — Complex Clinical Language: specialized medical language is inaccessible to non-clinicians. 2. Lab Reports — Impenetrable Lab Results: raw data and complex metrics are difficult to interpret and overwhelming without clear visual indicators. 3. Causality — Confusion over side effects vs. symptoms: without timeline tracking, users struggle to distinguish advancing health conditions from prescription side effects. A phone mockup shows an attention screen noting a correlation between Imitrex 50 mg and dizziness.">
+              </figure>
             </div>
           </div>
         </div>
@@ -1722,20 +1728,22 @@
           <h2 class="type-display-md case-caps">Process</h2>
         </header>
 
-        <h3 class="type-subheading">Research &amp; discovery</h3>
-        <p class="section__body type-body text-muted">While supervising the library at Baptist Health Sciences University for nearly five years, I earned my Level II Consumer Health Information Specialist (CHIS) certification and saw firsthand how overwhelming complex medical databases can be, even for doctoral-level nursing students. That insight inspired Medopedia: everyday patients deserve an intuitive interface that translates confusing clinical evidence into clear, individualized health insights.</p>
-        <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 1.</span> Research overview, exploratory findings &amp; affinity synthesis</p>
+        <h3 class="type-subheading">Exploratory Research</h3>
+        <p class="section__body type-body text-muted">The goals of my exploratory research included the following:</p>
+        <ul class="section__list type-body text-muted">
+          <li>Determine what platforms individuals use to seek health information online, as well as what does and does not work well when doing so.</li>
+          <li>Test if my current assumptions are correct - do people know how to effectively evaluate health information online or lack confidence when approaching health care providers with questions?</li>
+          <li>Collect stories from users about seeking health information online to assess which features should be prioritized when developing the Medopedia app.</li>
+        </ul>
+        <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 1.</span> Exploratory findings &amp; affinity synthesis</p>
         <div class="theme-gallery" data-gallery>
           <p class="theme-gallery__hint type-caption">
             <i data-lucide="move-horizontal" aria-hidden="true"></i>
             Swipe or drag to browse
           </p>
           <div class="theme-gallery__frame">
-            <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Research overview, exploratory findings, and affinity synthesis" aria-roledescription="carousel">
+            <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Exploratory findings and affinity synthesis" aria-roledescription="carousel">
               <div class="theme-gallery__track">
-                      <figure class="theme-gallery__slide" data-caption="Making clinical evidence accessible: CHIS librarian framing and Pew Research benchmarks.">
-                        <img src="assets/medopedia-research-collage.png?v=7" alt="Research and discovery slide titled Making Clinical Evidence Accessible, with CHIS-certified medical librarian background and Pew Research Center 2026 findings that 72% of Americans want health information that is easy to understand and 54% have difficulty determining which information to trust.">
-                      </figure>
                       <figure class="theme-gallery__slide" data-caption="Target participants, key findings, and participant quotes from exploratory interviews.">
                         <img src="assets/medopedia-exploratory-research.png?v=6" alt="Exploratory research slide with target participants, key findings, and participant quotes from interviews with adult family health decision makers and caregivers.">
                       </figure>
@@ -1757,7 +1765,7 @@
         <p class="section__body type-body text-muted"><a href="https://drive.google.com/drive/folders/1-54WZKmWwJ_Il70gDy8yqDIfgo3xL5xK?usp=drive_link" target="_blank" rel="noopener noreferrer">View exploratory research questions, interview transcripts, and key findings.</a></p>
 
         <h3 class="type-subheading">Competitive analysis</h3>
-        <p class="section__body type-body text-muted">Audited four adjacent health and caregiving tools to spot gaps in plain-language translation and multi-user care:</p>
+        <p class="section__body type-body text-muted">Furthermore, I audited four adjacent health and caregiving tools to spot gaps in plain-language translation and multi-user care:</p>
         <div class="section__table-wrap">
           <table class="section__table">
             <thead>
