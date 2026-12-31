@@ -398,7 +398,7 @@
     @media (min-width: 768px) {
       .project-meta {
         display: grid;
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--space-6) var(--space-8);
         text-align: left;
       }
@@ -415,6 +415,99 @@
 
     .project-meta__value {
       margin-top: var(--space-1);
+    }
+
+    .project-meta__item--tools,
+    .project-meta__item--assets {
+      flex: 1 1 100%;
+    }
+
+    .project-meta__item--assets {
+      order: 1;
+    }
+
+    @media (min-width: 768px) {
+      .project-meta__item--assets {
+        grid-column: 1;
+        grid-row: 2;
+        order: 0;
+      }
+
+      .project-meta__item--tools {
+        grid-column: 2 / -1;
+        grid-row: 2;
+      }
+    }
+
+    .project-tools {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-5);
+      max-width: 34rem;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-tools--assets {
+      grid-template-columns: repeat(2, minmax(0, 7.5rem));
+      max-width: 16rem;
+    }
+
+    @media (min-width: 768px) {
+      .project-tools--assets {
+        grid-template-columns: minmax(0, 7.5rem);
+        max-width: 7.5rem;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .project-tools {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 26rem;
+      }
+
+      .project-tools--assets {
+        grid-template-columns: repeat(2, minmax(0, 7.5rem));
+        max-width: 16rem;
+      }
+    }
+
+    .project-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .project-tool__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .project-tool__icon img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .project-tool__icon--light {
+      background: var(--color-violet-100);
+      border-radius: var(--radius-md);
+    }
+
+    .project-tool__icon--light img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .project-tool__name {
+      max-width: 7.5rem;
     }
 
     .project-hero__actions {
@@ -1241,7 +1334,7 @@
         <p class="project-hero__tagline type-subheading">Craft Your Comfort</p>
         <p class="project-hero__summary type-body text-muted">Precision in every pixel. Configure your ideal office space with photorealistic designs.</p>
         <figure class="project-hero__media">
-          <img src="assets/mockup_hero-dream-desk-new.png" alt="The Dream Desk Visualizer allows users to personalize (select your dream background, desk, chair, and computer), share (save your custom image and send it to friends), and switch between light and dark modes.">
+          <img src="assets/mockup-hero-dream_desk.png" alt="The Dream Desk Visualizer allows users to personalize (select your dream background, desk, chair, and computer), share (save your custom image and send it to friends), and switch between light and dark modes.">
         </figure>
         <dl class="project-meta">
           <div class="project-meta__item">
@@ -1253,12 +1346,94 @@
             <dd class="project-meta__value type-body text-muted">1 week · 2026</dd>
           </div>
           <div class="project-meta__item">
-            <dt class="project-meta__label type-label">Tools</dt>
-            <dd class="project-meta__value type-body text-muted">React, TypeScript, CSS/Tailwind CSS, Figma Make, Cursor, Node.js/npm, Radix, Lucide, Motion, Recharts, &amp; Git/GitHub</dd>
-          </div>
-          <div class="project-meta__item">
             <dt class="project-meta__label type-label">Team</dt>
             <dd class="project-meta__value type-body text-muted">Solo independent project</dd>
+          </div>
+          <div class="project-meta__item project-meta__item--tools">
+            <dt class="project-meta__label type-label">Tools</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools" aria-label="Tools used">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/react.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">React</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/typescript.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">TypeScript</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/css.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">CSS</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/figma.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Figma Make</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/cursor.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Cursor</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/nodejs.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Node.js/npm</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/radix.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Radix</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/motion.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Motion</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/recharts.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Recharts</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/github.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Git/GitHub</span>
+                </li>
+              </ul>
+            </dd>
+          </div>
+          <div class="project-meta__item project-meta__item--assets">
+            <dt class="project-meta__label type-label">UI Assets</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools project-tools--assets" aria-label="UI assets">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/lucide.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Lucide</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/tailwind.png" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Tailwind CSS</span>
+                </li>
+              </ul>
+            </dd>
           </div>
         </dl>
         <p class="project-hero__actions">
@@ -1333,41 +1508,22 @@
             <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Design iteration images" aria-roledescription="carousel">
               <div class="theme-gallery__track">
                 <figure class="theme-gallery__slide">
-                  <div class="theme-gallery__slide-media theme-gallery__slide-media--stack">
-                    <img src="assets/figma-gamer-ex.png" alt="Gamer theme with modern standing desk using Figma flat CSS-generated images">
-                    <img src="assets/figma-midcentury-ex.png" alt="Boho theme with light natural wood desk using Figma flat CSS-generated images">
+                  <div class="theme-gallery__slide-media">
+                    <img src="assets/early-iterations-1.png" alt="Early vector explorations slide comparing CSS-generated gamer and boho office themes, with critiques that the flat silhouettes lacked loading clarity and physical depth">
                   </div>
-                  <figcaption class="theme-gallery__slide-caption type-body">Examples of the gamer theme with a modern standing desk and the boho theme with a light natural wood desk, both using Figma&rsquo;s flat, CSS-generated images.</figcaption>
+                  <figcaption class="theme-gallery__slide-caption type-body">Early vector explorations: testing thematic CSS images before pivoting to photography.</figcaption>
                 </figure>
                 <figure class="theme-gallery__slide">
                   <div class="theme-gallery__slide-media">
-                    <img src="assets/missing-legs.png" alt="Layered desk asset with missing legs and floating furniture rendering errors">
+                    <img src="assets/early-iterations-2.png" alt="Ineffective layering slide showing boho accessory bleed into a mid-century office and stray boho decor leaking into a gamer scene">
                   </div>
-                  <figcaption class="theme-gallery__slide-caption type-body">Early attempts to layer isolated desk assets resulted in significant rendering errors, including missing legs and &lsquo;floating&rsquo; furniture.</figcaption>
+                  <figcaption class="theme-gallery__slide-caption type-body">Ineffective layering: stacking disparate room assets broke spatial realism.</figcaption>
                 </figure>
                 <figure class="theme-gallery__slide">
                   <div class="theme-gallery__slide-media">
-                    <img src="assets/desks_w_accessories.png" alt="Failed image layering with boho background bleeding into mid-century modern setup">
+                    <img src="assets/early-iterations-3.png" alt="Scaling and perspective slide showing an oversized monitor overlay and a chair that fails to hold proper workspace proportions">
                   </div>
-                  <figcaption class="theme-gallery__slide-caption type-body">Additionally, stacking images using the live preview was unsuccessful, as shown by the boho office background bleeding into the mid-century modern setup.</figcaption>
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <div class="theme-gallery__slide-media">
-                    <img src="assets/desks_w_accessories.png" alt="Failed image layering with boho background bleeding into mid-century modern setup">
-                  </div>
-                  <figcaption class="theme-gallery__slide-caption type-body">Another attempt to layer disparate assets, resulting in poor chair-to-floor blending and distracting artifact leakage from the boho accessory set into the gamer background.</figcaption>
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <div class="theme-gallery__slide-media">
-                    <img src="assets/giant-chair.png" alt="Oversized chair asset illustrating scaling and perspective failures">
-                  </div>
-                  <figcaption class="theme-gallery__slide-caption type-body">A clear example of the scaling and perspective issues encountered during the initial layering phase, where independent assets failed to maintain proper proportions relative to the workspace.</figcaption>
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <div class="theme-gallery__slide-media">
-                    <img src="assets/giant-screen.png" alt="Disproportionately large computer screen asset in workspace preview">
-                  </div>
-                  <figcaption class="theme-gallery__slide-caption type-body">Another instance of scaling failure where the computer asset&rsquo;s dimensions were disproportionately large, illustrating the lack of control over perspective when using independent transparent overlays.</figcaption>
+                  <figcaption class="theme-gallery__slide-caption type-body">Scaling and perspective: transparent overlays broke room proportions and depth.</figcaption>
                 </figure>
               </div>
             </div>

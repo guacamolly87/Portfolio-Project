@@ -931,6 +931,22 @@
       width: 100%;
     }
 
+    #process .case-study-visual .theme-card__placeholder {
+      aspect-ratio: 16 / 9;
+      margin: 0;
+      width: 100%;
+      background: rgba(202, 200, 243, 0.06);
+      border: 1px dashed rgba(202, 200, 243, 0.25);
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-5);
+    }
+
     #process > .container > .section__list {
       margin-top: var(--space-4);
     }
@@ -1217,6 +1233,70 @@
       }
     }
   </style>
+  <style>
+    /* Solution card: dark grey surface; type matches Reflection body */
+    #solution .theme-card.theme-card--lavender.prose-card {
+      background: #16161E;
+      color: var(--color-text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body p,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list li {
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: var(--leading-relaxed);
+    }
+
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .theme-gallery__figure-title,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .theme-gallery__figure-label {
+      color: var(--color-violet-100);
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .type-subheading {
+      color: var(--color-text-primary);
+      font-family: var(--font-display);
+      font-size: var(--type-subheading);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list strong {
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: var(--type-body);
+      font-weight: 700;
+      line-height: var(--leading-relaxed);
+    }
+
+    @media (min-width: 768px) {
+      #solution .theme-card.theme-card--lavender.prose-card {
+        background: #16161E;
+        color: var(--color-text-muted);
+      }
+
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body,
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body p,
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list li {
+        color: var(--color-text-muted);
+      }
+
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .type-subheading {
+        color: var(--color-text-primary);
+      }
+
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list strong {
+        color: var(--color-text-muted);
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -1431,22 +1511,10 @@
             <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Design system preview page images" aria-roledescription="carousel">
               <div class="theme-gallery__track">
                 <figure class="theme-gallery__slide">
-                  <img src="assets/design1.png" alt="Coastal Enterprise Design System hero section with headline and call-to-action buttons">
+                  <img src="assets/design1.png" alt="Design test file showing the Pacific gradient background, typography scale, spacing tokens, and color palette">
                 </figure>
                 <figure class="theme-gallery__slide">
-                  <img src="assets/design2.png" alt="Design system color tokens and typography scale">
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <img src="assets/design3.png" alt="Design system typography styles and spacing tokens">
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <img src="assets/design4.png" alt="Design system buttons, tags, and content card components">
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <img src="assets/design5.png" alt="Coastal Enterprise Design System hero section with partner logos">
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <img src="assets/design6.png" alt="Design system color palette and typography tokens overview">
+                  <img src="assets/design2.png" alt="Design test file showing buttons, tags, content cards, testimonial, FAQ accordion, and layout grid">
                 </figure>
               </div>
             </div>
@@ -1461,37 +1529,11 @@
         </div>
 
         <p class="section__body type-body text-muted">I applied the new color palette and manually modified the plant icons because the new design clashed with the initial earth-tone color scheme. Please see the various iterations displayed below.</p>
-        <div class="theme-gallery theme-gallery--compact" data-gallery>
-          <p class="theme-gallery__hint type-caption">
-            <i data-lucide="move-horizontal" aria-hidden="true"></i>
-            Swipe or drag to browse
-          </p>
+        <div class="case-study-visual case-study-visual--night">
           <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 5.</span> Plant icon iterations</p>
-          <div class="theme-gallery__frame">
-            <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Plant icon iteration images" aria-roledescription="carousel">
-              <div class="theme-gallery__track">
-                <figure class="theme-gallery__slide">
-                  <img src="assets/plant1.png" alt="Early plant icon iteration for Glass Botanist">
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <img src="assets/plant2.png" alt="Mid plant icon iteration for Glass Botanist">
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <img src="assets/plant3.png" alt="Later plant icon iteration for Glass Botanist">
-                </figure>
-                <figure class="theme-gallery__slide">
-                  <img src="assets/plant4.png" alt="Final plant icon iteration for Glass Botanist">
-                </figure>
-              </div>
-            </div>
-            <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
-              <i data-lucide="chevron-left" aria-hidden="true"></i>
-            </button>
-            <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
-              <i data-lucide="chevron-right" aria-hidden="true"></i>
-            </button>
-          </div>
-          <div class="theme-gallery__dots"></div>
+          <figure class="theme-card__figure theme-card__figure--contain">
+            <img src="assets/plant-icon-iterations.png" alt="Plant icon iterations slide showing four stages: geometric block wireframes, minimal botanical vectors, refined card hierarchy, and expressive faces">
+          </figure>
         </div>
 
         <p class="section__body type-body text-muted">I was also able to restore the happy, neutral, and distressed faces that appeared on the pots at this time, ultimately discovering that the sad and happy mouths were too similar (Q28 24 vs Q28 25). Updating the PLANT_POT_EXPRESSIONS to happy (Q28 25) and sad (Q28 19) resolved the issue, at last. Additionally, I used Awaad to find a website with a liquid glass effect. I decided to apply this effect to my plant card containers.</p>

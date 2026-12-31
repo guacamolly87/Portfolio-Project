@@ -398,7 +398,7 @@
     @media (min-width: 768px) {
       .project-meta {
         display: grid;
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--space-6) var(--space-8);
         text-align: left;
       }
@@ -415,6 +415,61 @@
 
     .project-meta__value {
       margin-top: var(--space-1);
+    }
+
+    .project-meta__item--tools {
+      flex: 1 1 100%;
+    }
+
+    @media (min-width: 768px) {
+      .project-meta__item--tools {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+
+    .project-tools {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-5);
+      max-width: 34rem;
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (max-width: 479px) {
+      .project-tools {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 26rem;
+      }
+    }
+
+    .project-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .project-tool__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .project-tool__icon img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .project-tool__name {
+      max-width: 7.5rem;
     }
 
     .project-hero__actions {
@@ -1249,12 +1304,39 @@
             <dd class="project-meta__value type-body text-muted">1 week · 2026</dd>
           </div>
           <div class="project-meta__item">
-            <dt class="project-meta__label type-label">Tools</dt>
-            <dd class="project-meta__value type-body text-muted">Cursor, HTML, CSS, &amp; JavaScript</dd>
-          </div>
-          <div class="project-meta__item">
             <dt class="project-meta__label type-label">Team</dt>
             <dd class="project-meta__value type-body text-muted">Solo independent project</dd>
+          </div>
+          <div class="project-meta__item project-meta__item--tools">
+            <dt class="project-meta__label type-label">Tools</dt>
+            <dd class="project-meta__value">
+              <ul class="project-tools" aria-label="Tools used">
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/cursor.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">Cursor</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/html.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">HTML</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/css.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">CSS</span>
+                </li>
+                <li class="project-tool">
+                  <span class="project-tool__icon">
+                    <img src="assets/icons/javascript.svg" alt="" width="40" height="40">
+                  </span>
+                  <span class="project-tool__name type-caption text-muted">JavaScript</span>
+                </li>
+              </ul>
+            </dd>
           </div>
         </dl>
         <p class="project-hero__actions">

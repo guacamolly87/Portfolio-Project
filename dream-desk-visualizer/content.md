@@ -6,12 +6,13 @@ cardDescription: "Craft your comfort. Visualize your dream workspace in seconds.
 coverImage: "assets/cover-dream-desk.svg"
 coverAlt: "The Dream Desk Visualizer interface showing a Mid-Century themed office background, chair, desk, and laptop."
 summary: "Precision in every pixel. Configure your ideal office space with photorealistic designs."
-heroImage: "assets/mockup_hero-dream-desk-new.png"
+heroImage: "assets/mockup-hero-dream_desk.png"
 heroAlt: "The Dream Desk Visualizer allows users to personalize (select your dream background, desk, chair, and computer), share (save your custom image and send it to friends), and switch between light and dark modes."
 externalUrl: "https://griffin-dream-desk-visualizer.netlify.app/"
 role: "UX Designer & Full-Stack Developer"
 timeline: "1 week · 2026"
-tools: "React, TypeScript, CSS/Tailwind CSS, Figma Make, Cursor, Node.js/npm, Radix, Lucide, Motion, Recharts, & Git/GitHub"
+tools: "React, TypeScript, CSS, Figma Make, Cursor, Node.js/npm, Radix, Motion, Recharts, Git/GitHub"
+uiAssets: "Lucide, Tailwind CSS"
 team: "Solo independent project"
 ---
 
@@ -56,16 +57,12 @@ The primary challenge in developing the Dream Desk Visualizer was enabling users
 
 Unfortunately, continuing to stack images in the live preview proved to be challenging. I experimented with using PNG files with transparent backgrounds, but I encountered issues with jagged edges, lighting, and sizing relative to other objects on the screen. Even after manually tweaking the object sizes in chairAssets.ts to fine-tune the CSS width, it proved unsuccessful, as placement was also a significant factor (for example, chairs must be partially tucked under the desk). 
 
-**Figure 2. Design Iterations ** 
-Insert a swipeable photo gallery: 
+**Figure 2. Design Iterations**
+Insert a swipeable photo gallery:
 
-`figma-gamer-ex.png` - please add the caption: “An example of the gamer theme and modern standing desk using Figma’s flat, CSS-generated images.”
-`figma-midcentury-ex.png` - please add the caption: “An example of the boho theme and light natural wood desk using Figma’s flat, CSS-generated images.”
-`missing-legs.png` Please add “Early attempts to layer isolated desk assets resulted in significant rendering errors, including missing legs and 'floating' furniture.”
-`desks_w_accessories.png` - please add the caption: “Additionally, stacking images using the live preview was unsuccessful, as shown by the boho office background bleeding into the mid-century modern setup.”
-`desks_w_accessories2.png` - please add the caption: “Another attempt to layer disparate assets, resulting in poor chair-to-floor blending and distracting artifact leakage from the boho accessory set into the gamer background.”
-`giant-chair.png` - please add the caption “A clear example of the scaling and perspective issues encountered during the initial layering phase, where independent assets failed to maintain proper proportions relative to the workspace.”
-`giant-screen.png` - please add the caption “Another instance of scaling failure where the computer asset's dimensions were disproportionately large, illustrating the lack of control over perspective when using independent transparent overlays.”
+`early-iterations-1.png` — Early vector explorations
+`early-iterations-2.png` — Ineffective layering
+`early-iterations-3.png` — Scaling and perspective
 
 Ultimately, I discovered that relying on Cursor to generate pre-composed, full-scene composite images was the most time-consuming, but also the most successful approach. 
 
@@ -107,7 +104,7 @@ The most critical lesson I learned was that using pre-composed full-scene compos
 
 Available assets in `assets/`:
 - `cover-dream-desk.svg` — homepage card cover
-- `mockup_hero-dream-desk-new.png` — hero mockup
+- `mockup-hero-dream_desk.png` — hero mockup
 - `home-page-no_choices.png` — home page before selections
 - `home_page-dream-desk-data.png` — home page with data
 - `academic-setup.png` — academic desk setup

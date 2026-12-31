@@ -64,21 +64,13 @@ However, I was able to continue iterating later, refining my design and troubles
 
 **Figure 4.** Design system preview pages
 Insert scrollable gallery with:
-- `design1.png` — Coastal Enterprise Design System hero section with headline and call-to-action buttons
-- `design2.png` — Design system color tokens and typography scale
-- `design3.png` — Design system typography styles and spacing tokens
-- `design4.png` — Design system buttons, tags, and content card components
-- `design5.png` — Coastal Enterprise Design System hero section with partner logos
-- `design6.png` — Design system color palette and typography tokens overview
+- `design1.png` — Design test file showing the Pacific gradient background, typography scale, spacing tokens, and color palette
+- `design2.png` — Design test file showing buttons, tags, content cards, testimonial, FAQ accordion, and layout grid
 
 I applied the new color palette and manually modified the plant icons because the new design clashed with the initial earth-tone color scheme. Please see the various iterations below.
 
 **Figure 5.** Plant icon iterations
-Insert scrollable gallery with:
-- `plant1.png` — Early plant icon iteration for Glass Botanist
-- `plant2.png` — Mid plant icon iteration for Glass Botanist
-- `plant3.png` — Later plant icon iteration for Glass Botanist
-- `plant4.png` — Final plant icon iteration for Glass Botanist
+Insert: `plant-icon-iterations.png`
 
 I was also able to restore the happy, neutral, and distressed faces to the pots at this time, ultimately discovering that the sad and happy mouths were too similar (Q28 24 vs Q28 25). Updating the PLANT_POT_EXPRESSIONS to happy (Q28 25) and sad (Q28 19) resolved the issue at last. Furthermore, I used Awaad to find a website with a liquid glass effect. I decided to apply this to my plant card containers.
 
@@ -141,12 +133,12 @@ Available assets in `assets/`:
 - `manage-plants-user-flow.png` — user flow for plant management and archiving
 - `quick-water_user-flow.png` — user flow for the quick water feature on the home page
 - `initial-launch-plant.png` — initial home page at first launch with earth-tone color scheme
-- `design1.png` — design system preview: hero section with headline and CTAs
-- `design2.png` — design system preview: color tokens and typography scale
-- `design3.png` — design system preview: typography styles and spacing tokens
-- `design4.png` — design system preview: buttons, tags, and content card components
-- `design5.png` — design system preview: hero section with partner logos
-- `design6.png` — design system preview: color palette and typography overview
+- `design1.png` — design test file: gradient background, typography, spacing, and colors
+- `design2.png` — design test file: buttons, cards, components, and layout
+- `design3.png` — unused; content is included in `design1.png`
+- `design4.png` — unused; content is included in `design2.png`
+- `design5.png` — unused; content is included in `design2.png`
+- `design6.png` — unused; content is included in `design2.png`
 - `plant1.png` — early plant icon iteration
 - `plant2.png` — mid plant icon iteration
 - `plant3.png` — later plant icon iteration

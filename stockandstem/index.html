@@ -1241,6 +1241,66 @@
       }
     }
   </style>
+  <style>
+    /* Solution card matches the Leaf & Loan Challenge card surface and type colors */
+    #final-concept .theme-card.theme-card--lavender.prose-card,
+    #solution .theme-card.theme-card--lavender.prose-card {
+      background: #16161E;
+      color: #D4D4DC;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body,
+    #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body p,
+    #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list li,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body p,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list li {
+      color: #D4D4DC;
+    }
+
+    #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body .theme-gallery__figure-title,
+    #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body .theme-gallery__figure-label,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .theme-gallery__figure-title,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .theme-gallery__figure-label {
+      color: var(--color-violet-100);
+      font-family: var(--font-body);
+      font-size: var(--type-label);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body .type-subheading,
+    #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list strong,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .type-subheading,
+    #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list strong {
+      color: #F4F4F6;
+    }
+
+    @media (min-width: 768px) {
+      #final-concept .theme-card.theme-card--lavender.prose-card,
+      #solution .theme-card.theme-card--lavender.prose-card {
+        background: #16161E;
+        color: #D4D4DC;
+      }
+
+      #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body,
+      #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body p,
+      #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list li,
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body,
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body p,
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list li {
+        color: #D4D4DC;
+      }
+
+      #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body .type-subheading,
+      #final-concept .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list strong,
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .type-subheading,
+      #solution .theme-card.theme-card--lavender.prose-card .theme-card__body .feature-list strong {
+        color: #F4F4F6;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -1484,11 +1544,30 @@
           <li><strong>Tokenization:</strong> I translated the design system into tokens.json and tokens.css files, creating a developer-ready structure that enforced strict adherence to the visual language.</li>
           <li><strong>Iterative Validation:</strong> By using my DESIGN.md as a constraint for generating test pages, I was able to rapidly audit and refine the UI, eliminating design drift in real-time.</li>
         </ul>
-        <div class="case-study-visual case-study-visual--night">
+        <div class="theme-gallery" data-gallery>
+          <p class="theme-gallery__hint type-caption">
+            <i data-lucide="move-horizontal" aria-hidden="true"></i>
+            Swipe or drag to browse
+          </p>
           <p class="theme-gallery__figure-title"><span class="theme-gallery__figure-label">Figure 5.</span> Mood Board</p>
-          <figure class="theme-card__figure theme-card__figure--contain">
-            <img src="assets/stock&stem2.png" alt="Stock and Stem moodboard with cozy retro-inspired aesthetic, deep purple and teal accents">
-          </figure>
+          <div class="theme-gallery__frame">
+            <div class="theme-gallery__viewport" tabindex="0" role="region" aria-label="Mood board and design system images" aria-roledescription="carousel">
+              <div class="theme-gallery__track">
+                <figure class="theme-gallery__slide">
+                  <img src="assets/stock&stem2.png" alt="Stock and Stem moodboard with cozy retro-inspired aesthetic, deep purple and teal accents">
+                </figure>
+                <figure class="theme-gallery__slide">
+                  <img src="assets/stock&stem3.png" alt="Stock and Stem design system slide showing heading and body typography scales and UI control mapping">
+                </figure>
+              </div>
+            </div>
+            <button class="theme-gallery__btn theme-gallery__btn--prev" type="button" aria-label="Previous image">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="theme-gallery__btn theme-gallery__btn--next" type="button" aria-label="Next image">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
 
         <h3 class="type-subheading">Design Iterations</h3>

@@ -51,7 +51,7 @@ Please insert “prompt3.png”
 
 The design iterations for the loading status are displayed below.
 
-Please insert “cat-themed loading” then “alice-themed-loading.png”, and finally “down-the-rabbit-hole.png” in a gallery box.
+Insert: loading-states.png
 
 It was important for me to have paw print stamps throughout the theme to emulate footprints. This video showcases the loading state in action, featuring the custom paw-print animation.
 
@@ -62,14 +62,14 @@ It was important for me to have paw print stamps throughout the theme to emulate
 Please insert “prompt4.png”.
 
 Design iterations for the empty state.
-Please insert a gallery box with the following photos: “library-quiet.png”, “oh-dear1.png”, and “oh-dear2.png”.
+Insert: empty-state-iterations.png
 
 **Error State:** I implemented error handling to provide helpful feedback when network interruptions or API downtime occur, enabling users to retry their requests easily.
 
 Please insert “prompt5.png”
 
 Design iterations for the error state.
-Please insert “error-state1.png” and “error-state2.png” in a gallery box.
+Insert: error-states.png
 
 **Success State:** I optimized the delivery and presentation of the search results, ensuring a seamless transition from the user’s query to displaying the actual results.
 
