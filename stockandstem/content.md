@@ -36,6 +36,7 @@ What did you build/design? Describe the key parts of the final result.
 List of visuals to show, one per line.
 
 ## Deployment
+Autoplay looping walkthrough: `stock&stem deployment.MP4`
 Has the product been used? Re-list the link. 
 
 ## Reflection

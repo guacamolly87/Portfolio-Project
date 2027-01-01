@@ -514,6 +514,26 @@
 
     .section__header { margin-bottom: var(--space-6); }
 
+    .deployment-video {
+      margin: 0 0 var(--space-6);
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .deployment-video__media {
+      overflow: hidden;
+      border-radius: var(--radius-image);
+      background: var(--color-ink-900);
+    }
+
+    .deployment-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-image);
+      background: var(--color-ink-900);
+    }
+
     .section__body + .section__body { margin-top: var(--space-4); }
 
     .section__list {
@@ -1689,6 +1709,14 @@
         <header class="section__header">
           <h2 class="type-display-md case-caps">Deployment</h2>
         </header>
+        <figure class="deployment-video">
+          <div class="deployment-video__media">
+            <video autoplay loop muted playsinline controls preload="auto" aria-label="Stock and Stem app walkthrough">
+              <source src="assets/stock-stem-deployment.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </figure>
         <p class="section__body type-body text-muted">By applying Human-Computer Interaction (HCI) principles to reactive state management, Stock &amp; Stem successfully translates complex kitchen logistical challenges into a zero-friction front-end interface. Consolidating the daily planning workflows into a single calendar view significantly reduced task fragmentation.</p>
         <p class="section__body type-body text-muted">The live, responsive application achieves a glanceable hierarchy, allowing meal planners to successfully manage their schedule, track meal prep progress, and audit inventory with intermittent attention.</p>
         <p class="project-hero__actions">
@@ -1920,6 +1948,17 @@
       requestAnimationFrame(refreshGallery);
       window.addEventListener('load', refreshGallery);
     });
+
+    const deploymentVideo = document.querySelector('#outcome .deployment-video video');
+    if (deploymentVideo) {
+      deploymentVideo.muted = true;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        deploymentVideo.pause();
+        deploymentVideo.removeAttribute('autoplay');
+      } else {
+        deploymentVideo.play().catch(() => {});
+      }
+    }
 
     if (typeof lucide !== 'undefined') {
       lucide.createIcons();

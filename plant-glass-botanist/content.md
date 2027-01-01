@@ -115,6 +115,8 @@ Insert: `glass-botanist-ipad.png`
 This approach lowers the cognitive burden of plant maintenance, ensuring that the interface adapts to the user's reality in real-time, making consistent care an effortless part of their daily routine.
 
 ## Deployment
+Insert looping walkthrough video: `glass-botanist-video.MP4`
+
 The Glass Botanist translates the anxiety of plant care into a low-friction, intuitive interface. Dynamic status modeling replaces reactive guesswork, allowing the user to interpret plant maintenance using clear, glanceable health indicators.
 
 The live, responsive application prioritizes proactive habit formation, allowing new plant owners to manage care schedules, monitor moisture levels, and maintain overall plant health with minimal cognitive load.
@@ -160,6 +162,7 @@ Available assets in `assets/`:
 - `prompt16.png` — Cursor prompt to update liquid-blob colors to Pacific theme palette
 - `glass-botanist-phones.png` — key screens on iPhone (My Plants, New Plant, Home)
 - `glass-botanist-ipad.png` — finished app on iPad and iPhone
+- `glass-botanist-video.MP4` — looping app walkthrough in the Deployment section
 - `leaf-library-lg.png` — leaf library screen
 - `home_plant-glass-botanist.png` — home screen
 - `my-plants-page.png` — my plants view

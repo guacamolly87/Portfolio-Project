@@ -106,6 +106,7 @@ Insert scrollable gallery with:
 
 ## Deployment
 Access Prototypes:
+- Combined autoplay walkthrough of `User-flow #1.MP4`, `User-flow #2a.MP4`, `User-flow 3.MP4`, and `User-flow #4.MP4` — User Flows #1–#4
 - [Launch User Flow #1 (Upload Lab Results)](https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=929-19593&viewport=148%2C1040%2C0.26&t=vJpOuXb6qsITkWrA-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=929%3A19593&show-proto-sidebar=1&page-id=)
 - [Launch User Flow #2 (Add Symptoms/Questions)](https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=889-4149&viewport=180%2C637%2C0.17&t=HgMYGFvPwxhmfPZa-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=889%3A4149&show-proto-sidebar=1&page-id=)
 - [Launch User Flow #3 (Switch User Profile)](https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=929-19238&viewport=74%2C695%2C0.29&t=Aq1bEKIn5fS3Anqu-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=929%3A19238&show-proto-sidebar=1&page-id=)

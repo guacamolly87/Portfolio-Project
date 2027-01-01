@@ -514,6 +514,34 @@
 
     .section__list li + li { margin-top: var(--space-3); }
 
+    .deployment-video {
+      margin: var(--space-5) 0 0;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .deployment-video__media {
+      overflow: hidden;
+      border-radius: var(--radius-image);
+      background: var(--color-ink-900);
+    }
+
+    .deployment-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-image);
+      background: var(--color-ink-900);
+    }
+
+    .deployment-video figcaption {
+      margin: var(--space-3) 0 0;
+    }
+
+    #deployment > .container > .deployment-video + .section__list {
+      margin-top: var(--space-6);
+    }
+
     .section__list--numbered {
       list-style: decimal;
       padding-left: 1.5em;
@@ -1962,6 +1990,15 @@
           <h2 class="type-display-md case-caps">Deployment</h2>
         </header>
         <p class="section__body type-body text-muted">Access Prototypes:</p>
+        <figure class="deployment-video">
+          <div class="deployment-video__media">
+            <video autoplay loop muted playsinline controls preload="auto" aria-label="Combined Medopedia user-flow walkthrough: Upload Lab Results, Add Symptoms and Questions, Switch User Profile, then Navigate Doctor Planner Tool">
+              <source src="assets/user-flows-combined.mp4?v=2" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <figcaption class="type-caption text-muted">User Flows #1–#4 — Upload Lab Results, Add Symptoms/Questions, Switch User Profile, and Navigate Doctor Planner Tool</figcaption>
+        </figure>
         <ul class="section__list type-body text-muted">
           <li><a href="https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=929-19593&amp;viewport=148%2C1040%2C0.26&amp;t=vJpOuXb6qsITkWrA-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=929%3A19593&amp;show-proto-sidebar=1&amp;page-id=" target="_blank" rel="noopener noreferrer">Launch User Flow #1 (Upload Lab Results)</a></li>
           <li><a href="https://www.figma.com/proto/8IRLPbx3D8LccFokelLDNf/Molly_Griffin-ARTGR5300-2-Project-1?node-id=889-4149&amp;viewport=180%2C637%2C0.17&amp;t=HgMYGFvPwxhmfPZa-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=889%3A4149&amp;show-proto-sidebar=1&amp;page-id=" target="_blank" rel="noopener noreferrer">Launch User Flow #2 (Add Symptoms/Questions)</a></li>
@@ -2183,8 +2220,7 @@
       window.addEventListener('load', refreshGallery);
     });
 
-    const prototypeVideo = document.querySelector('#solution .solution-prototype video');
-    if (prototypeVideo) {
+    document.querySelectorAll('#solution .solution-prototype video, #deployment .deployment-video video').forEach((prototypeVideo) => {
       prototypeVideo.muted = true;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         prototypeVideo.pause();
@@ -2192,7 +2228,7 @@
       } else {
         prototypeVideo.play().catch(() => {});
       }
-    }
+    });
 
     if (typeof lucide !== 'undefined') {
       lucide.createIcons();

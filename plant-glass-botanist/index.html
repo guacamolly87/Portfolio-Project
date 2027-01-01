@@ -492,6 +492,26 @@
 
     .section__header { margin-bottom: var(--space-6); }
 
+    .deployment-video {
+      margin: 0 0 var(--space-6);
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .deployment-video__media {
+      overflow: hidden;
+      border-radius: var(--radius-image);
+      background: var(--color-ink-900);
+    }
+
+    .deployment-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-image);
+      background: var(--color-ink-900);
+    }
+
     .section__body + .section__body { margin-top: var(--space-4); }
 
     .section__list {
@@ -1643,6 +1663,14 @@
         <header class="section__header">
           <h2 class="type-display-md case-caps">Deployment</h2>
         </header>
+        <figure class="deployment-video">
+          <div class="deployment-video__media">
+            <video autoplay loop muted playsinline controls preload="auto" aria-label="Glass Botanist app walkthrough">
+              <source src="assets/glass-botanist-video.MP4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </figure>
         <p class="section__body type-body text-muted">The Glass Botanist translates the anxiety of plant care into a low-friction, intuitive interface. Dynamic status modeling replaces reactive guesswork, allowing the user to interpret plant maintenance using clear, glanceable health indicators.</p>
         <p class="section__body type-body text-muted">The live, responsive application prioritizes proactive habit formation, allowing new plant owners to manage care schedules, monitor moisture levels, and maintain overall plant health with minimal cognitive load.</p>
         <p class="project-hero__actions">
@@ -1875,6 +1903,17 @@
       requestAnimationFrame(refreshGallery);
       window.addEventListener('load', refreshGallery);
     });
+
+    const deploymentVideo = document.querySelector('#outcome .deployment-video video');
+    if (deploymentVideo) {
+      deploymentVideo.muted = true;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        deploymentVideo.pause();
+        deploymentVideo.removeAttribute('autoplay');
+      } else {
+        deploymentVideo.play().catch(() => {});
+      }
+    }
 
     if (typeof lucide !== 'undefined') {
       lucide.createIcons();
